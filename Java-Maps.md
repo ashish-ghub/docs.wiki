@@ -43,11 +43,12 @@ https://dzone.com/articles/concurrenthashmap-isnt-always-enough
 
 A much better approach should be using Java 8  Map's  computeIfAbsent(K key, Function mappingFunction), which, in  ConcurrentHashMap's implementation runs atomically:
 
-public class Foo {
 	private Map<String, Object> theMap = new ConcurrentHashMap<>();
+
 	public Object getOrCreate(String key) {
 		return theMap.computeIfAbsent(key, k -> new Object());
 	}
-}
+
+
 The atomicity of  computeIfAbsent(..) assures that only one new  Object will be created and put into theMap, and it'll be the exact same instance of  Object that will be returned to all threads calling the  getOrCreate function.
 Here, not only the code is correct, it's also cleaner and much shorter. 
