@@ -18,3 +18,9 @@ If using Executor framework, you may shutdown the ExecutorService by calling the
 How to make a task responsive to such a finish request?
 
 Handle interruption request, which in most of the cases is done by handling InterruptedException. Also preserve the interruption status by calling Thread.currentThread().interrupt().
+
+### Java 8 LongAdders: The Right Way To Manage Concurrent Counters:
+https://blog.overops.com/java-8-longadders-the-fastest-way-to-add-numbers-concurrently/
+
+### Java 8 StampedLocks vs. ReadWriteLocks and Synchronized
+https://blog.overops.com/java-8-stampedlocks-vs-readwritelocks-and-synchronized/
