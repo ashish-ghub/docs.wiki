@@ -24,3 +24,6 @@ https://blog.overops.com/java-8-longadders-the-fastest-way-to-add-numbers-concur
 
 ### Java 8 StampedLocks vs. ReadWriteLocks and Synchronized
 https://blog.overops.com/java-8-stampedlocks-vs-readwritelocks-and-synchronized/
+
+### Java Concurrency: Read / Write Locks
+https://dzone.com/articles/java-concurrency-read-write-lo
