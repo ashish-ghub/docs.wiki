@@ -86,3 +86,6 @@ public Date getDateOfBirth() {
 public List<Integer> getSomeIds() {
     return Collections.unmodifiableList(someIds);
 }
+
+
+Q. Create a imutable employee class has name, doj , salary, Hobbies list
