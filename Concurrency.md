@@ -105,3 +105,44 @@ public List<Integer> getSomeIds() {
 
 
 ## Q. Create a imutable employee class has name, doj , salary, Hobbies list
+
+
+### Choosing between synchronized and ReentrantLock
+
+ReentrantLock provides the same locking and memory semantics as intrinsic
+locking, as well as additional features such as timed lock waits, interruptible
+lock waits, fairness, and the ability to implement non-block-structured locking.
+The performance of ReentrantLock appears to dominate that of intrinsic locking,
+winning slightly on Java 6 and dramatically on Java 5.0. So why not deprecate
+synchronized and encourage all new concurrent code to use ReentrantLock?
+Some authors have in fact suggested this, treating synchronized as a “legacy”
+construct. But this is taking a good thing way too far.
+
+Intrinsic locks still have significant advantages over explicit locks. The notation
+is familiar and compact, and many existing programs already use intrinsic
+locking—and mixing the two could be confusing and error-prone. Reentrant-
+Lock is definitely a more dangerous tool than synchronization; if you forget to
+wrap the unlock call in a finally block, your code will probably appear to run
+properly, but you’ve created a time bomb that may well hurt innocent bystanders.
+Save ReentrantLock for situations in which you need something ReentrantLock
+provides that intrinsic locking doesn’t.
+
+ReentrantLock is an advanced tool for situations where intrinsic locking
+is not practical. Use it if you need its advanced features: timed, polled,
+or interruptible lock acquisition, fair queueing, or non-block-structured
+locking. Otherwise, prefer synchronized.
+
+Under Java 5.0, intrinsic locking has another advantage over ReentrantLock:
+
+thread dumps show which call frames acquired which locks and can detect and
+identify deadlocked threads. The JVM knows nothing about which threads hold
+ReentrantLocks and therefore cannot help in debugging threading problems using
+ReentrantLock. This disparity is addressed in Java 6 by providing a management
+and monitoring interface with which locks can register, enabling locking
+information for ReentrantLocks to appear in thread dumps and through other
+management and debugging interfaces. The availability of this information for
+debugging is a substantial, if mostly temporary, advantage for synchronized;
+locking information in thread dumps has saved many programmers from utter
+consternation. The non-block-structured nature of ReentrantLock still means that
+lock acquisitions cannot be tied to specific stack frames, as they can with intrinsic
+locks.
