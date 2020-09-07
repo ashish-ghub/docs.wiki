@@ -9,6 +9,25 @@ Trouble shooting
 
 -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/opt/com/data/heapdump/heapdump-reporter-pm-23-9ptwc.dump -XX:InitialHeapSize=14000000000 -XX:MaxHeapSize=14000000000 -XX:+PrintCommandLineFlags -XX:+PrintGC -XX:+PrintGCApplicationConcurrentTime -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintHeapAtGC -XX:+PrintSafepointStatistics -XX:+PrintTenuringDistribution -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseParallelGC
 
+
+- Create a imutable employee class has name, doj , salary, Hobbies list
+- add clone functionality 
+- what changes needs be done in this class to use it as key in hashmap
+- want to sort employee basis on salary
+
+Employee implements Comparable<Employee > 
+{ 
+    
+    private String name; 
+    private int salary; 
+  
+    // Used to sort movies by year (desc order)
+    public int compareTo(Employee m) 
+    { 
+        return this.salary- m.salary; 
+    } 
+}
+ 
 ### solid-design-principle
 https://stackify.com/solid-design-open-closed-principle/
 
