@@ -40,6 +40,8 @@ https://stackify.com/solid-design-open-closed-principle/
 
 https://github.com/xoraus/CrackingTheSQLInterview
  
+## XML :
+https://www.tutorialspoint.com/java_xml/java_xml_parsers.htm
  
 1. ACID Properties in DBMS transaction
 -----------------------------
@@ -99,3 +101,17 @@ A database operation (SERVERERROR , LOGON , LOGOFF , STARTUP , or SHUTDOWN).
 Action and Event are two main components of SQL triggers when certain actions are performed the event occurs in response to that action.
 
 
+----------------------------
+### XML Parser:
+
+Dom Parser − Parses an XML document by loading the complete contents of the document and creating its complete hierarchical tree in memory.
+
+SAX Parser − Parses an XML document on event-based triggers. Does not load the complete document into the memory.
+
+JDOM Parser − Parses an XML document in a similar fashion to DOM parser but in an easier way.
+
+StAX Parser − Parses an XML document in a similar fashion to SAX parser but in a more efficient way.
+
+XPath Parser − Parses an XML document based on expression and is used extensively in conjunction with XSLT.
+
+DOM4J Parser − A java library to parse XML, XPath, and XSLT using Java Collections Framework. It provides support for DOM, SAX, and JAXP.
