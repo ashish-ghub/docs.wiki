@@ -1,29 +1,74 @@
-# Understanding Thread Interruption in Java
 
-https://praveer09.github.io/technology/2015/12/06/understanding-thread-interruption-in-java/#:~:text=In%20Java%2C%20one%20thread%20cannot,as%20true%20on%20the%20instance.
+## https://github.com/learning-zone/java-interview-questions
 
-### In Java, one thread cannot stop the other thread. A thread can only request the other thread to stop. The request is made in the form of an interruption. Calling the interrupt() method on an instance of a Thread sets the interrupt status state as true on the instance.
+Trouble shooting 
+- Deadlock identification, mitigations
+- Application slow analysis
+- Memory leaks identification
 
-Summary
 
-The answers to the two questions that I had set out to answer are:
+-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/opt/com/data/heapdump/heapdump-reporter-pm-23-9ptwc.dump -XX:InitialHeapSize=14000000000 -XX:MaxHeapSize=14000000000 -XX:+PrintCommandLineFlags -XX:+PrintGC -XX:+PrintGCApplicationConcurrentTime -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintHeapAtGC -XX:+PrintSafepointStatistics -XX:+PrintTenuringDistribution -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseParallelGC
 
-How to request a task, running on a separate thread, to finish early?
 
-Use interruption. If using Thread directly in your code, you may call interrupt() on the instance of thread.
-If using Executor framework, you may cancel each task by calling cancel() on Future
 
-If using Executor framework, you may shutdown the ExecutorService by calling the shutdownNow() method.
+https://github.com/xoraus/CrackingTheSQLInterview
+ 
+ 
+1. ACID Properties in DBMS transaction
+-----------------------------
+ 
+Atomicity
+Atomicity requires that each transaction be "all or nothing": if one part of the transaction fails, then the entire transaction fails,
+ and the database state is left unchanged. An atomic system must guarantee atomicity in each and every situation, including power failures,
+ errors and crashes. To the outside world, a committed transaction appears (by its effects on the database) to be indivisible ("atomic"), and an aborted transaction does not happen.
+ 
+Consistency
+The consistency property ensures that any transaction will bring the database from one valid state to another.
+Any data written to the database must be valid according to all defined rules, including constraints, cascades, triggers, and any combination thereof.
+This does not guarantee correctness of the transaction in all ways the application programmer might have wanted (that is the responsibility of application-level code),
+ but merely that any programming errors cannot result in the violation of any defined rules.
+ 
+Isolation
+The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed sequentially, i.e., one after the other. Providing isolation is the main goal of concurrency control. Depending on the concurrency control method (i.e., if it uses strict - as opposed to relaxed - serializability), the effects of an incomplete transaction might not even be visible to another transaction.
+ 
+Durability
+The durability property ensures that once a transaction has been committed, it will remain so, even in the event of power loss, crashes, or errors. In a relational database, for instance, once a group of SQL statements execute, the results need to be stored permanently (even if the database crashes immediately thereafter). To defend against power loss, transactions (or their effects) must be recorded in a non-volatile memory.
+ 
+ 
+ 
+2. Which operator is used to search for a specified text pattern in a column?
+-----------------------------
+ 
+The LIKE operator is used in a WHERE clause to search for a specified pattern in a column.
+There are two wildcards used in conjunction with the LIKE operator:
+% - The percent sign represents zero, one, or multiple characters
+_ - The underscore represents a single character
+ 
+Examples:
+ 
+WHERE CustomerName LIKE 'a%' -- Finds any values that starts with "a"
+WHERE CustomerName LIKE '%a' -- Finds any values that ends with "a"
+WHERE CustomerName LIKE '%or%' -- Finds any values that have "or" in any position
+WHERE CustomerName LIKE '_r%' -- Finds any values that have "r" in the second position
+WHERE CustomerName LIKE 'a_%_%' -- Finds any values that starts with "a" and are at least 3 characters in length
+WHERE ContactName LIKE 'a%o' -- Finds any values that starts with "a" and ends with "o"
+ 
+ 
+3. How to write a query to show the details of a student from Students table whose FirstName starts with 'K'?
+---------------------------------
+ 
+SELECT * FROM Students WHERE FirstName LIKE 'K%'.
+ 
+Explanation from previous question applies.
+ 
+4. performance tuning of oracle
+ 
+5.  What is a trigger?
+Triggers in SQL is kind of stored procedures used to create a response to a specific action performed on the table. You can invoke triggers explicitly on the table in the database.
+Triggers are, in fact, written to be executed in response to any of the following events:
+A database manipulation (DML) statement (DELETE , INSERT , or UPDATE )
+A database definition (DDL) statement (CREATE , ALTER , or DROP ).
+A database operation (SERVERERROR , LOGON , LOGOFF , STARTUP , or SHUTDOWN).
+Action and Event are two main components of SQL triggers when certain actions are performed the event occurs in response to that action.
 
-How to make a task responsive to such a finish request?
 
-Handle interruption request, which in most of the cases is done by handling InterruptedException. Also preserve the interruption status by calling Thread.currentThread().interrupt().
-
-### Java 8 LongAdders: The Right Way To Manage Concurrent Counters:
-https://blog.overops.com/java-8-longadders-the-fastest-way-to-add-numbers-concurrently/
-
-### Java 8 StampedLocks vs. ReadWriteLocks and Synchronized
-https://blog.overops.com/java-8-stampedlocks-vs-readwritelocks-and-synchronized/
-
-### Java Concurrency: Read / Write Locks
-https://dzone.com/articles/java-concurrency-read-write-lo
