@@ -10,3 +10,283 @@ public static void largestAndSmallest(int[] numbers) {
         { smallest = number; }
  }
 
+
+
+
+
+
+- Deadlock identification, mitigations
+- Application slow analysis
+- Memory leaks identification
+
+-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/opt/mycom/data/heapdump/heapdump-eaa-proptima-web-reporter-pm-23-9ptwc.dump -XX:InitialHeapSize=14000000000 -XX:MaxHeapSize=14000000000 -XX:+PrintCommandLineFlags -XX:+PrintGC -XX:+PrintGCApplicationConcurrentTime -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintHeapAtGC -XX:+PrintSafepointStatistics -XX:+PrintTenuringDistribution -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseParallelGC
+String intern() method ?
+This example demonstrates the use of intern() method. This method searches the memory pool for the mentioned String, if the string is found then it returns the reference of it, else it allocates a new memory space for the string and assign a reference to it.
+Threading:
+https://www.geeksforgeeks.org/thread-pools-java/?ref=lbp
+- safe singleton
+- thread safe / immutable
+- Atomic variables: are finer-grained and lighter-weight than locks, and are critical
+for implementing high-performance concurrent code on multiprocessor systems.
+Atomic variables limit the scope of contention to a single variable; this is as finegrained
+as you can get (assuming your algorithm can even be implemented using
+such fine granularity).
+Collection:
+unit test : mokito vs power mokito:
+
+SQL : 10
+https://github.com/xoraus/CrackingTheSQLInterview
+
+
+1. ACID Properties in DBMS transaction
+-----------------------------
+
+Atomicity
+Atomicity requires that each transaction be "all or nothing": if one part of the transaction fails, then the entire transaction fails,
+ and the database state is left unchanged. An atomic system must guarantee atomicity in each and every situation, including power failures,
+ errors and crashes. To the outside world, a committed transaction appears (by its effects on the database) to be indivisible ("atomic"), and an aborted transaction does not happen.
+
+Consistency
+The consistency property ensures that any transaction will bring the database from one valid state to another. 
+Any data written to the database must be valid according to all defined rules, including constraints, cascades, triggers, and any combination thereof. 
+This does not guarantee correctness of the transaction in all ways the application programmer might have wanted (that is the responsibility of application-level code),
+ but merely that any programming errors cannot result in the violation of any defined rules.
+
+Isolation
+The isolation property ensures that the concurrent execution of transactions results in a system state that would be obtained if transactions were executed sequentially, i.e., one after the other. Providing isolation is the main goal of concurrency control. Depending on the concurrency control method (i.e., if it uses strict - as opposed to relaxed - serializability), the effects of an incomplete transaction might not even be visible to another transaction.
+
+Durability
+The durability property ensures that once a transaction has been committed, it will remain so, even in the event of power loss, crashes, or errors. In a relational database, for instance, once a group of SQL statements execute, the results need to be stored permanently (even if the database crashes immediately thereafter). To defend against power loss, transactions (or their effects) must be recorded in a non-volatile memory.
+
+
+
+2. Which operator is used to search for a specified text pattern in a column?
+-----------------------------
+
+The LIKE operator is used in a WHERE clause to search for a specified pattern in a column.
+There are two wildcards used in conjunction with the LIKE operator:
+% - The percent sign represents zero, one, or multiple characters
+_ - The underscore represents a single character
+
+Examples:
+
+WHERE CustomerName LIKE 'a%' -- Finds any values that starts with "a"
+WHERE CustomerName LIKE '%a' -- Finds any values that ends with "a"
+WHERE CustomerName LIKE '%or%' -- Finds any values that have "or" in any position
+WHERE CustomerName LIKE '_r%' -- Finds any values that have "r" in the second position
+WHERE CustomerName LIKE 'a_%_%' -- Finds any values that starts with "a" and are at least 3 characters in length
+WHERE ContactName LIKE 'a%o' -- Finds any values that starts with "a" and ends with "o"
+
+
+3. How to write a query to show the details of a student from Students table whose FirstName starts with 'K'?
+---------------------------------
+
+SELECT * FROM Students WHERE FirstName LIKE 'K%'.
+
+Explanation from previous question applies.
+
+4. performance tuning of oracle
+
+5.  What is a trigger?
+Triggers in SQL is kind of stored procedures used to create a response to a specific action performed on the table. You can invoke triggers explicitly on the table in the database.
+Triggers are, in fact, written to be executed in response to any of the following events:
+A database manipulation (DML) statement (DELETE , INSERT , or UPDATE )
+A database definition (DDL) statement (CREATE , ALTER , or DROP ).
+A database operation (SERVERERROR , LOGON , LOGOFF , STARTUP , or SHUTDOWN).
+Action and Event are two main components of SQL triggers when certain actions are performed the event occurs in response to that action.
+
+
+
+
+Linux: 5 mins
+Symbolic link
+ln -s src folderpath linkname
+
+Listing java process:
+ps -eaf| grep java | grep extr
+
+checking free memory :
+free -g 
+
+check size of directory 
+du -sh path
+
+Heap dums:
+jmap :
+jmap -dump:format=b,file=<file-path> <pid> 
+Example:
+    jmap -dump:format=b,file=/opt/tmp/heapdump.bin 37320
+
+jcmd
+1.	jcmd  GC.heap_dump  
+2.	where
+3.	pid: is the Java Process Id, whose heap dump should be captured
+4.	file-path: is the file path where heap dump will be written in to.
+5.	Example:
+6.	1  jcmd 37320 GC.heap_dump /opt/tmp/heapdump.bin
+
+XML : 2 mins
+
+https://www.softwaretestinghelp.com/xml-interview-questions/
+
+Coding :
+Producer consumer :
+
+import java.util.LinkedList; 
+  
+public class Threadexample { 
+    public static void main(String[] args) 
+        throws InterruptedException 
+    { 
+        // Object of a class that has both produce() 
+        // and consume() methods 
+        final PC pc = new PC(); 
+  
+        // Create producer thread 
+        Thread t1 = new Thread(new Runnable() { 
+            @Override
+            public void run() 
+            { 
+                try { 
+                    pc.produce(); 
+                } 
+                catch (InterruptedException e) { 
+                    e.printStackTrace(); 
+                } 
+            } 
+        }); 
+  
+        // Create consumer thread 
+        Thread t2 = new Thread(new Runnable() { 
+            @Override
+            public void run() 
+            { 
+                try { 
+                    pc.consume(); 
+                } 
+                catch (InterruptedException e) { 
+                    e.printStackTrace(); 
+                } 
+            } 
+        }); 
+  
+        // Start both threads 
+        t1.start(); 
+        t2.start(); 
+  
+        // t1 finishes before t2 
+        t1.join(); 
+        t2.join(); 
+    } 
+  
+
+    // This class has a list, producer (adds items to list 
+    // and consumber (removes items). 
+    public static class PC { 
+  
+        // Create a list shared by producer and consumer 
+        // Size of list is 2. 
+        LinkedList<Integer> list = new LinkedList<>(); 
+        int capacity = 2; 
+  
+        // Function called by producer thread 
+        public void produce() throws InterruptedException 
+        { 
+            int value = 0; 
+            while (true) { 
+                synchronized (this) 
+                { 
+                    // producer thread waits while list 
+                    // is full 
+                    while (list.size() == capacity) 
+                        wait(); 
+  
+                    System.out.println("Producer produced-"
+                                       + value); 
+  
+                    // to insert the jobs in the list 
+                    list.add(value++); 
+  
+                    // notifies the consumer thread that 
+                    // now it can start consuming 
+                    notify(); 
+  
+                    // makes the working of program easier 
+                    // to  understand 
+                    Thread.sleep(1000); 
+                } 
+            } 
+        } 
+  
+        // Function called by consumer thread 
+        public void consume() throws InterruptedException 
+        { 
+            while (true) { 
+                synchronized (this) 
+                { 
+                    // consumer thread waits while list 
+                    // is empty 
+                    while (list.size() == 0) 
+                        wait(); 
+  
+                    // to retrive the ifrst job in the list 
+                    int val = list.removeFirst(); 
+  
+                    System.out.println("Consumer consumed-"
+                                       + val); 
+  
+                    // Wake up producer thread 
+                    notify(); 
+  
+                    // and sleep 
+                    Thread.sleep(1000); 
+                } 
+            } 
+        } 
+    } 
+} 
+
+
+. 
+
+
+
+
+
+Q. query to retrieve duplicate records from a table.
+
+SELECT EmpID, EmpFname, Department COUNT(*) 
+FROM EmployeeInfo GROUP BY EmpID, EmpFname, Department 
+HAVING COUNT(*) > 1;
+
+Q. Write a query to retrieve the list of employees working in the same department.
+
+Select DISTINCT E.EmpID, E.EmpFname, E.Department 
+FROM EmployeeInfo E, Employee E1 
+WHERE E.Department = E1.Department AND E.EmpID != E1.EmpID;
+
+Q24. Write a query to retrieve the last 3 records from the EmployeeInfo table.
+
+SELECT * FROM EmployeeInfo WHERE
+EmpID <=3 UNION SELECT * FROM
+(SELECT * FROM EmployeeInfo E ORDER BY E.EmpID DESC) 
+AS E1 WHERE E1.EmpID <=3;
+
+Q25. Write a query to find the third-highest salary from the EmpPosition table.
+
+SELECT TOP 1 salary
+FROM(
+SELECT TOP 3 salary
+FROM employee_table
+ORDER BY salary DESC) AS emp
+ORDER BY salary ASC;
+
+
+
+How to display employee records who gets more salary than the average salary in the department?
+This can be done by this query –
+
+1 Select * from employee where salary>(select avg(salary) from dept, employee where dept.deptno = employee.deptno;
+
+Employee( empid, salary, departId,)
+Department(departId, deparment name )
