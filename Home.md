@@ -15,6 +15,8 @@ Trouble shooting
 - what changes needs be done in this class to use it as key in hashmap
 - want to sort employee basis on salary
 
+https://medium.com/@pulapaphani/why-overriding-equals-and-hashcode-in-java-b5f869f985d2
+
 Employee implements Comparable<Employee > 
 { 
     
