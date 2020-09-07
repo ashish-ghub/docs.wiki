@@ -12,11 +12,11 @@ Trouble shooting
 ### solid-design-principle
 https://stackify.com/solid-design-open-closed-principle/
 
-Single Responsibility Principle
-Open/Closed Principle
-Liskov Substitution Principle
-Interface Segregation Principle
-Dependency Inversion
+1.  Single Responsibility Principle
+1. Open/Closed Principle
+1.  Liskov Substitution Principle
+1.  Interface Segregation Principle
+1. Dependency Inversion
 
 
 https://github.com/xoraus/CrackingTheSQLInterview
