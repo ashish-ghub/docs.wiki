@@ -54,19 +54,41 @@ The atomicity of  computeIfAbsent(..) assures that only one new  Object will be 
 Here, not only the code is correct, it's also cleaner and much shorter. 
 
 
+### ArrayList Vs CopyOnWriteArray 
+
+Both ArrayList and CopyOnWriteArray implement List interface. But There are lots of differences between ArrayList and CopyOnWriteArrayList:
+
+CopyOnWriteArrayList creates a Cloned copy of underlying ArrayList, for every update operation at certain point both will synchronized automatically which is takes care by JVM. Therefore there is no effect for threads which are performing read operation. Therefore thread-safety is not there in ArrayList whereas CopyOnWriteArrayList is thread-safe.
+While Iterating ArrayList object by one thread if other thread try to do modification then we will get Runt-time exception saying ConcurrentModificationException. Where as We won’t get any Exception in the case of CopyOnWriteArrayList.
+ArrayList is introduced in JDK 1.2 whereas CopyOnWriteArrayList is introduced by SUN people in JDK 1.5.
+Iterator of ArrayList can perform remove operation while iteration. But Iterator of CopyOnWriteArrayList cant perform remove operation while iteration, otherwise it will throw run-time exception UnsupportedOperationException.
+Below is the implementation of this point.
 
 
- 	            ArrayList	                       CopyOnWriteArrayList
+// Java program to illustrate ArrayList 
 
-Synchronized	    ArrayList is not synchronized.	CopyOnWriteArrayList is synchronized.
-Thread Safe	    ArrayList is not thread safe.	CopyOnWriteArrayList is thread safe.
 
-Iterator type	    ArrayList iterator is fail-fast and ArrayList throws ConcurrentModificationException if concurrent modification happens during 
-                     iteration.CopyOnWriteArrayList is fail-safe and it will never throw ConcurrentModificationException during iteration. The reason 
-                     behind the it that CopyOnWriteArrayList creates a new arraylist every time it is modified.
+`import java.util.*; `
 
-Remove Opearation   ArrayList iterator supports removal of element during iteration.	CopyOnWriteArrayList.remove() method throws exception if 
-                                                                                                 elements are tried to be removed during iteration.
-
-Performance	      ArrayList is faster.	CopyOnWriteArrayList is slower than ArrayList.
-Since Java Version	1.2	                                    1.5
+`class CopyDemo `
+`{`
+    `public static void main(String[] args)  `
+    `{ `
+        `ArrayList l = new ArrayList(); `
+        `l.add("A"); `
+        `l.add("B"); `
+        `l.add("C"); `
+        `Iterator itr = l.iterator(); `
+          
+        `while (itr.hasNext())  `
+        `{ `
+            `String s = (String)itr.next(); `
+              
+            `if (s.equals("B")) `
+            `{ `
+                `// Can remove `
+                `itr.remove(); `
+            `} `
+        `} `
+        `System.out.println(l); `
+    `} `
