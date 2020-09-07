@@ -23,6 +23,22 @@ How to make a task responsive to such a finish request?
 
 Handle interruption request, which in most of the cases is done by handling InterruptedException. Also preserve the interruption status by calling Thread.currentThread().interrupt().
 
+
+### java-future
+https://www.baeldung.com/java-future
+
+Future class represents a future result of an asynchronous computation – a result that will eventually appear in the Future after the processing is complete.
+
+Let's see how to write methods that create and return a Future instance.
+
+Long running methods are good candidates for asynchronous processing and the Future interface. This enables us to execute some other process while we are waiting for the task encapsulated in Future to complete.
+
+Some examples of operations that would leverage the async nature of Future are:
+1. computational intensive processes (mathematical and scientific calculations)
+1. manipulating large data structures (big data)
+1. remote method calls (downloading files, HTML scrapping, web services).
+
+
 ### Java 8 LongAdders: The Right Way To Manage Concurrent Counters:
 https://blog.overops.com/java-8-longadders-the-fastest-way-to-add-numbers-concurrently/
 
