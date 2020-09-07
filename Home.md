@@ -42,6 +42,35 @@ https://github.com/xoraus/CrackingTheSQLInterview
  
 ## XML :
 https://www.tutorialspoint.com/java_xml/java_xml_parsers.htm
+
+## Linux :
+
+Symbolic link
+ln -s src folderpath linkname
+ 
+Listing java process:
+ps -auxww grep java | grep <>
+ 
+checking free memory :
+free -g
+ 
+check size of directory
+du -sh path
+ 
+Heapdums:
+
+jmap -dump:format=b,file=<file-path> <pid>
+Example:
+	jmap -dump:format=b,file=/opt/tmp/heapdump.bin 37320
+ 
+jcmd
+1.  jcmd  GC.heap_dump 
+2.  where
+3.  pid: is the Java Process Id, whose heap dump should be captured
+4.  file-path: is the file path where heap dump will be written in to.
+5. 	Example:
+6.  1  jcmd 37320 GC.heap_dump /opt/tmp/heapdump.bin
+
  
 1. ACID Properties in DBMS transaction
 -----------------------------
