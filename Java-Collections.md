@@ -1,4 +1,4 @@
-## hashtable-vs-hashmap-vs-concurrenthashmap
+``## hashtable-vs-hashmap-vs-concurrenthashmap
 https://medium.com/@mr.anmolsehgal/hashtable-vs-hashmap-vs-concurrenthashmap-4aa0ff1eecc4
 
 ## java-hashmap-internal-implementation
@@ -56,11 +56,17 @@ Here, not only the code is correct, it's also cleaner and much shorter.
 
 
 
- 	            ArrayList	                 CopyOnWriteArrayList
+ 	            ArrayList	                       CopyOnWriteArrayList
 
-Synchronized	   ArrayList is not synchronized.	CopyOnWriteArrayList is synchronized.
-Thread Safe	   ArrayList is not thread safe.	CopyOnWriteArrayList is thread safe.
-Iterator type	   ArrayList iterator is fail-fast and ArrayList throws ConcurrentModificationException if concurrent modification happens during iteration.	CopyOnWriteArrayList is fail-safe and it will never throw ConcurrentModificationException during iteration. The reason behind the it that CopyOnWriteArrayList creates a new arraylist every time it is modified.
-Remove Opearation	ArrayList iterator supports removal of element during iteration.	CopyOnWriteArrayList.remove() method throws exception if elements are tried to be removed during iteration.
-Performance	ArrayList is faster.	CopyOnWriteArrayList is slower than ArrayList.
-Since Java Version	1.2	1.5
+Synchronized	    ArrayList is not synchronized.	CopyOnWriteArrayList is synchronized.
+Thread Safe	    ArrayList is not thread safe.	CopyOnWriteArrayList is thread safe.
+
+Iterator type	    ArrayList iterator is fail-fast and ArrayList throws ConcurrentModificationException if concurrent modification happens during 
+                     iteration.CopyOnWriteArrayList is fail-safe and it will never throw ConcurrentModificationException during iteration. The reason 
+                     behind the it that CopyOnWriteArrayList creates a new arraylist every time it is modified.
+
+Remove Opearation   ArrayList iterator supports removal of element during iteration.	CopyOnWriteArrayList.remove() method throws exception if 
+                                                                                                 elements are tried to be removed during iteration.
+
+Performance	      ArrayList is faster.	CopyOnWriteArrayList is slower than ArrayList.
+Since Java Version	1.2	                                    1.5
