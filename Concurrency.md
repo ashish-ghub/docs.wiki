@@ -1,0 +1,64 @@
+## Concurrency
+## ------------
+
+
+# Understanding Thread Interruption in Java
+
+https://praveer09.github.io/technology/2015/12/06/understanding-thread-interruption-in-java/#:~:text=In%20Java%2C%20one%20thread%20cannot,as%20true%20on%20the%20instance.
+
+### In Java, one thread cannot stop the other thread. A thread can only request the other thread to stop. The request is made in the form of an interruption. Calling the interrupt() method on an instance of a Thread sets the interrupt status state as true on the instance.
+
+Summary
+
+The answers to the two questions that I had set out to answer are:
+
+How to request a task, running on a separate thread, to finish early?
+
+Use interruption. If using Thread directly in your code, you may call interrupt() on the instance of thread.
+If using Executor framework, you may cancel each task by calling cancel() on Future
+
+If using Executor framework, you may shutdown the ExecutorService by calling the shutdownNow() method.
+
+How to make a task responsive to such a finish request?
+
+Handle interruption request, which in most of the cases is done by handling InterruptedException. Also preserve the interruption status by calling Thread.currentThread().interrupt().
+
+### Java 8 LongAdders: The Right Way To Manage Concurrent Counters:
+https://blog.overops.com/java-8-longadders-the-fastest-way-to-add-numbers-concurrently/
+
+### Java 8 StampedLocks vs. ReadWriteLocks and Synchronized
+https://blog.overops.com/java-8-stampedlocks-vs-readwritelocks-and-synchronized/
+
+### Java Concurrency: Read / Write Locks
+https://dzone.com/articles/java-concurrency-read-write-lo
+
+### Immutable class
+The class must be declared as final (So that child classes can’t be created)
+Data members in the class must be declared as final (So that we can’t change the value of it after object creation)
+A parameterized constructor
+Getter method for all the variables in it
+No setters(To not have the option to change the value of the instance variable)
+Example to create Immutable class
+
+
+
+// An immutable class 
+public final class Student 
+{ 
+    final String name; 
+    final int regNo; 
+  
+    public Student(String name, int regNo) 
+    { 
+        this.name = name; 
+        this.regNo = regNo; 
+    } 
+    public String getName() 
+    { 
+        return name; 
+    } 
+    public int getRegNo() 
+    { 
+        return regNo; 
+    } 
+} 
