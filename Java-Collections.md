@@ -14,6 +14,7 @@ https://medium.com/@itsromiljain/curious-case-of-concurrenthashmap-90249632d335
 https://dzone.com/articles/concurrenthashmap-isnt-always-enough
 
 ### Issue : Race condition when 2 threads try it 
+class A {
 
      private Map<String, Object> theMap = new ConcurrentHashMap<>();
 	public Object getOrCreate(String key) {
@@ -24,7 +25,7 @@ https://dzone.com/articles/concurrenthashmap-isnt-always-enough
 		}
 		return value;
 	}
-
+}
 
 
 ### solution 1: not good
