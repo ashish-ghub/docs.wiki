@@ -11,6 +11,8 @@ So, to answer your question, @Autowired is Spring's own annotation. @Inject is p
 To support automated Java-based configuration, Spring provides additional annotations. While there are numerous, rich annotations that we can use, there are three foundational annotations:
 
 **@Component**: Registers as a class as being managed by Spring.
+
 **@Autowired**: Instructs Spring that a dependency should be injected.
+
 **@ComponentScan**: Instructs Spring where to look for classes annotated with @Component
 
