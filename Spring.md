@@ -23,4 +23,5 @@ The Spring Framework provides you with some special annotations. These annotatio
 
 https://dzone.com/articles/a-guide-to-spring-framework-annotations
 
-
+### bean-lifecycle
+https://reflectoring.io/spring-bean-lifecycle/
