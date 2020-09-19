@@ -31,38 +31,37 @@ https://www.baeldung.com/circular-dependencies-in-spring
 
 **Resolved using Use Setter/Field Injection**
 
-`@Component`
-`public class CircularDependencyA `
-`{`
-    `private CircularDependencyB circB;`
+@Component
+public class CircularDependencyA {
  
-    `@Autowired`
-    `public void setCircB(CircularDependencyB circB) {`
-        `this.circB = circB;`
-    `}`
+    private CircularDependencyB circB;
  
-    `public CircularDependencyB getCircB() {`
-        `return circB;`
-    `}`
-`}`
+    @Autowired
+    public void setCircB(CircularDependencyB circB) {
+        this.circB = circB;
+    }
+ 
+    public CircularDependencyB getCircB() {
+        return circB;
+    }
+}
 
 
-`@Component`
-
-`public class CircularDependencyB `
-`{`
-     `private CircularDependencyA circA;`
+@Component
+public class CircularDependencyB {
  
-    `private String message = "Hi!";`
+    private CircularDependencyA circA;
  
-    `@Autowired`
-    `public void setCircA(CircularDependencyA circA) {`
-        `this.circA = circA;`
-    `}`
+    private String message = "Hi!";
  
-    `public String getMessage() {`
-        `return message;`
-    `}`
-`}`
+    @Autowired
+    public void setCircA(CircularDependencyA circA) {
+        this.circA = circA;
+    }
+ 
+    public String getMessage() {
+        return message;
+    }
+}
 
 
