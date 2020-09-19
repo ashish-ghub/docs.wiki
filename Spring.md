@@ -25,3 +25,44 @@ https://dzone.com/articles/a-guide-to-spring-framework-annotations
 
 ### bean-lifecycle
 https://reflectoring.io/spring-bean-lifecycle/
+
+### Spring Circular dependencies
+https://www.baeldung.com/circular-dependencies-in-spring
+
+**Resolved using Use Setter/Field Injection**
+
+`@Component`
+`public class CircularDependencyA `
+`{`
+    `private CircularDependencyB circB;`
+ 
+    `@Autowired`
+    `public void setCircB(CircularDependencyB circB) {`
+        `this.circB = circB;`
+    `}`
+ 
+    `public CircularDependencyB getCircB() {`
+        `return circB;`
+    `}`
+`}`
+
+
+`@Component`
+
+`public class CircularDependencyB `
+`{`
+     `private CircularDependencyA circA;`
+ 
+    `private String message = "Hi!";`
+ 
+    `@Autowired`
+    `public void setCircA(CircularDependencyA circA) {`
+        `this.circA = circA;`
+    `}`
+ 
+    `public String getMessage() {`
+        `return message;`
+    `}`
+`}`
+
+
