@@ -32,6 +32,7 @@ https://www.baeldung.com/circular-dependencies-in-spring
 **Resolved using Use Setter/Field Injection**
 
 @Component
+
 public class CircularDependencyA {
  
     private CircularDependencyB circB;
@@ -48,6 +49,7 @@ public class CircularDependencyA {
 
 
 @Component
+
 public class CircularDependencyB {
  
     private CircularDependencyA circA;
