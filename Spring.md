@@ -67,3 +67,6 @@ public class CircularDependencyB {
 }
 
 
+
+### @ConfigurationProperties vs. @Value
+The @Value annotation is a core container feature, and it does not provide the same features as type-safe configuration properties. The following table summarizes the features that are supported by @ConfigurationProperties and @Value:
