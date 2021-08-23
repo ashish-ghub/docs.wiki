@@ -57,7 +57,6 @@ No setters(To not have the option to change the value of the instance variable)
 Example to create Immutable class
 
 
-
 public class Immutable {
 
     private final String name;
@@ -81,27 +80,28 @@ public class Immutable {
 
 getName() is fine as it returns immutable object as well. However the getDateOfBirth() method can break immutability because the client code can modify returned object, hence modifying the Immutable object as well:
 
-Immutable imm = new Immutable("John", new Date());
+`Immutable imm = new Immutable("John", new Date());`
 
-imm.getName(); //safe
+`imm.getName(); //safe`
 
-Date dateOfBirth = imm.getDateOfBirth();
+`Date dateOfBirth = imm.getDateOfBirth();`
 
-### //hundreds of lines later
-### dateOfBirth.setTime(0);  //we just modified `imm` object
+`//hundreds of lines later`
+
+`dateOfBirth.setTime(0); //we just modified imm object`
 
 
 It is safe to return immutable objects and primitives (as they are returned by value). However you need to make defensive copies of mutable objects, like Date:
 
-public Date getDateOfBirth() {
-    return new Date(dateOfBirth.getTime());
-}
+`public Date getDateOfBirth() {`
+    `return new Date(dateOfBirth.getTime());`
+`}`
 
 ### and wrap collections in immutable views (if they are mutable), e.g. see Collections.unmodifiableList():
 
-public List<Integer> getSomeIds() {
-    return Collections.unmodifiableList(someIds);
-}
+`public List<Integer> getSomeIds() {`
+    `return Collections.unmodifiableList(someIds);`
+`}`
 
 
 ## Q. Create a imutable employee class has name, doj , salary, Hobbies list
