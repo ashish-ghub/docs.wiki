@@ -11,16 +11,16 @@ accumulation of cache access statistics
 
 Usage example:
 
-   LoadingCache<Key, Graph> graphs = CacheBuilder.newBuilder()
-       .maximumSize(10000)
-       .expireAfterWrite(10, TimeUnit.MINUTES)
-       .removalListener(MY_LISTENER)
-       .build(
-           new CacheLoader<Key, Graph>() {
-             public Graph load(Key key) throws AnyException {
-               return createExpensiveGraph(key);
-             }
-           });
+   `LoadingCache<Key, Graph> graphs = CacheBuilder.newBuilder()`
+       `.maximumSize(10000)`
+       `.expireAfterWrite(10, TimeUnit.MINUTES)`
+       `.removalListener(MY_LISTENER)`
+       `.build(`
+           `new CacheLoader<Key, Graph>() {`
+             `public Graph load(Key key) throws AnyException {`
+               `return createExpensiveGraph(key);`
+             `}`
+           `});`
 
 
 https://guava.dev/releases/17.0/api/docs/com/google/common/cache/CacheBuilder.html
