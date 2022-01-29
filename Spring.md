@@ -68,5 +68,17 @@ public class CircularDependencyB {
 
 
 
+**Spring Session**: (cloud or distributed way of session management)
+-----------------------------------------------------------------
+Spring Session has the simple goal of free up session management from the limitations of the HTTP session stored in the server.
+
+The solution makes it easy to share session data between services in the cloud without being tied to a single container (i.e. Tomcat). Additionally, it supports multiple sessions in the same browser and sending sessions in a header.
+
+1. https://www.baeldung.com/spring-session
+
+2. https://spring.io/projects/spring-session
+
+
+
 ### @ConfigurationProperties vs. @Value
 The @Value annotation is a core container feature, and it does not provide the same features as type-safe configuration properties. The following table summarizes the features that are supported by @ConfigurationProperties and @Value:
