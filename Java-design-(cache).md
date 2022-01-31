@@ -23,3 +23,8 @@ Usage example:
            }); `
 
 https://guava.dev/releases/17.0/api/docs/com/google/common/cache/CacheBuilder.html
+
+
+
+## How to write a chache implementation where keys should expired or removed after N seconds ?
+https://crunchify.com/how-to-create-a-simple-in-memory-cache-in-java-lightweight-cache/ 
