@@ -9,7 +9,7 @@ So, to answer your question, @Autowired is Spring's own annotation. @Inject is p
 ### Spring injection:
 3 types of injection supported 
  - 1)constructor 2) property or class member 3) setter of property
-- https://medium.com/@ilyailin7777/all-dependency-injection-types-spring-336da7baf51b
+- https://www.programmergirl.com/spring-dependency-injection/
 
 
 ### Automated Java-Based Configuration
