@@ -5,6 +5,9 @@ https://zookeeper.apache.org/doc/current/zookeeperStarted.html#sc_Prerequisites
 
 https://zookeeper.apache.org/doc/current/zookeeperProgrammers.html#ch_programStructureWithExample
 
+https://www.youtube.com/watch?v=2RfBHqDWa60
+
+
 ### curator recipes :
 https://curator.apache.org/getting-started.html
 https://curator.apache.org/curator-recipes/index.html
