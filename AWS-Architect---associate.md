@@ -19,3 +19,12 @@ Note: This description applies to most AWS accounts, which are EC2-VPC by defaul
 ## VPC & FAQ:
 https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
 https://aws.amazon.com/vpc/faqs/
+
+Storage:
+https://aws.amazon.com/products/storage/?hp=tile&so-exp=below
+
+S3(Simple storage Service)
+https://aws.amazon.com/s3/?c=s&sec=srv
+
+Server-less:
+https://aws.amazon.com/serverless/?hp=tile&tile=solutions
