@@ -34,6 +34,12 @@ https://aws.amazon.com/elasticloadbalancing/faqs/?nc=sn&loc=5
 
 
 question sets:
+----------------
+
 https://free-braindumps.com/amazon/free-aws-certified-solutions-architect-associate-saa-c02-braindumps.html
+
+25 questions:
+https://www.whizlabs.com/blog/aws-solutions-architect-associate-exam-questions/
+
 10 questions:
 https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions.pdf
