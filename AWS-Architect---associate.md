@@ -28,3 +28,12 @@ https://aws.amazon.com/s3/?c=s&sec=srv
 
 Server-less:
 https://aws.amazon.com/serverless/?hp=tile&tile=solutions
+
+ELB :
+https://aws.amazon.com/elasticloadbalancing/faqs/?nc=sn&loc=5
+
+
+question sets:
+https://free-braindumps.com/amazon/free-aws-certified-solutions-architect-associate-saa-c02-braindumps.html
+10 questions:
+https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions.pdf
