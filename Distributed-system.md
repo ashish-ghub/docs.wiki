@@ -13,3 +13,7 @@ https://curator.apache.org/getting-started.html
 https://curator.apache.org/curator-recipes/index.html
 
 https://www.instaclustr.com/blog/apache-zookeeper-meets-the-dining-philosophers/
+
+
+### saga-pattern-microservices
+https://www.baeldung.com/cs/saga-pattern-microservices
