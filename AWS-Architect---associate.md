@@ -32,6 +32,9 @@ https://aws.amazon.com/serverless/?hp=tile&tile=solutions
 ELB :
 https://aws.amazon.com/elasticloadbalancing/faqs/?nc=sn&loc=5
 
+cloudwatch
+https://aws.amazon.com/cloudwatch/faqs/
+
 
 question sets:
 ----------------
