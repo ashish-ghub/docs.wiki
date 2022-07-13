@@ -16,7 +16,8 @@ When you associate an Elastic IP address with an EC2 instance, it replaces the d
 
 Note: This description applies to most AWS accounts, which are EC2-VPC by default. If your account is EC2-Classic, see Elastic IP Address Differences for EC2-Classic and EC2-VPC.
 
-## VPC & FAQ:
+## FAQ:
+VPC:
 https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
 https://aws.amazon.com/vpc/faqs/
 
