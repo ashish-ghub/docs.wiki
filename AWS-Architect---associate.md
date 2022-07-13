@@ -55,11 +55,8 @@ https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-
 -------------
 
 ##Interesting questions :
-1) Question 16: Incorrect
-A Big Data analytics company writes data and log files in Amazon S3 buckets. The company now wants to stream the existing data files as well as any ongoing file updates from Amazon S3 to Amazon Kinesis Data Streams.
-
+1) Question : A Big Data analytics company writes data and log files in Amazon S3 buckets. The company now wants to stream the existing data files as well as any ongoing file updates from Amazon S3 to Amazon Kinesis Data Streams.
 As a Solutions Architect, which of the following would you suggest as the fastest possible way of building a solution for this requirement?
-
 
 Explanation
 Correct option:
@@ -70,7 +67,8 @@ The given requirement needs the functionality to be implemented in the least pos
 
 AWS DMS supports Amazon S3 as the source and Kinesis as the target, so data stored in an S3 bucket is streamed to Kinesis. Several consumers, such as AWS Lambda, Amazon Kinesis Data Firehose, Amazon Kinesis Data Analytics, and the Kinesis Consumer Library (KCL), can consume the data concurrently to perform real-time analytics on the dataset. Each AWS service in this architecture can scale independently as needed.
 
-Architecture of the proposed solution:  via - https://aws.amazon.com/blogs/big-data/streaming-data-from-amazon-s3-to-amazon-kinesis-data-streams-using-aws-dms/
+Architecture of the proposed solution:  via - 
+https://aws.amazon.com/blogs/big-data/streaming-data-from-amazon-s3-to-amazon-kinesis-data-streams-using-aws-dms/
 
 Incorrect options:
 
@@ -81,8 +79,3 @@ Incorrect options:
 **Configure CloudWatch events for the bucket actions on Amazon S3. An AWS Lambda function can then be triggered from the CloudWatch event that will send the necessary data to Amazon Kinesis Data Streams** - You will need to enable a Cloudtrail trail to use object-level actions as a trigger for CloudWatch events. Also, using Lambda functions would require significant custom development to write the data into Kinesis Data Streams, so this option is not the right fit.
 
 **Leverage S3 event notification to trigger a Lambda function for the file create event. The Lambda function will then send the necessary data to Amazon Kinesis Data Streams **- Using Lambda functions would require significant custom development to write the data into Kinesis Data Streams, so this option is not the right fit.
-
-
-Reference:
-
-https://aws.amazon.com/blogs/big-data/streaming-data-from-amazon-s3-to-amazon-kinesis-data-streams-using-aws-dms/
