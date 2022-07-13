@@ -79,3 +79,41 @@ Incorrect options:
 **3. Configure CloudWatch events for the bucket actions on Amazon S3. An AWS Lambda function can then be triggered from the CloudWatch event that will send the necessary data to Amazon Kinesis Data Streams** - You will need to enable a Cloudtrail trail to use object-level actions as a trigger for CloudWatch events. Also, using Lambda functions would require significant custom development to write the data into Kinesis Data Streams, so this option is not the right fit.
 
 **4. Leverage S3 event notification to trigger a Lambda function for the file create event. The Lambda function will then send the necessary data to Amazon Kinesis Data Streams **- Using Lambda functions would require significant custom development to write the data into Kinesis Data Streams, so this option is not the right fit.
+
+
+------------
+
+2) A file sharing application is used to upload files to an Amazon S3 bucket. Once uploaded, the files are processed to extract metadata, which takes less than 3 seconds. The volume and frequency of the uploads vary from a few files each hour to hundreds of uploads per hour. The company has hired you as an AWS Certified Solutions Architect Associate to design a cost-effective architecture that will meet these requirements.
+
+Which of the following will you recommend?
+
+
+Explanation
+Correct option:
+
+**1. Set up an object-created event notification within the S3 bucket to invoke an AWS Lambda function to process the uploaded files**
+
+You can use the Amazon S3 Event Notifications feature to receive notifications when certain events happen in your S3 bucket. To enable notifications, you must first add a notification configuration that identifies the events you want Amazon S3 to publish and the destinations where you want Amazon S3 to send the notifications.
+
+Currently, Amazon S3 can publish notifications for the following events: New object-created events, Object removal events, Restore object events, Reduced Redundancy Storage (RRS) object lost events, Replication events.
+
+For this use case, we use the New object created event notification to invoke a Lambda function.
+
+Lambda can run custom code in response to Amazon S3 bucket events. When Amazon S3 detects an event of a specific type (for example, an object-created event), it can publish the event to AWS Lambda and invoke your Lambda function.
+
+Incorrect options:
+
+**2. Set up an object-created event notification within the S3 bucket to invoke Amazon Kinesis Data Streams to process the uploaded files **
+- Amazon Kinesis Data Streams cannot be directly invoked from the S3 event notifications. Amazon S3 supports the following destinations where it can publish events: Amazon Simple Notification Service (Amazon SNS), Amazon Simple Queue Service (Amazon SQS) queue, AWS Lambda.
+
+** 3. Set up AWS CloudTrail trails to log S3 API calls. Use AWS AppSync to process the uploaded files **
+- AppSync enables you to manage and update mobile app data in real-time between devices and the cloud and allows apps to interact with the data on the mobile device when it is offline. Even if you enable AWS CloudTrail trails to log S3 API calls, you cannot integrate AppSync to provide a solution for the given use case.
+
+**4. Trigger an SNS topic via an S3 event notification when any file is uploaded to Amazon S3. Invoke an AWS Lambda function to process the files** 
+- As discussed above, SNS, SQS, and AWS Lambda are the only supported destinations for publishing events from S3. So, configuring the Lambda function directly to an S3 event makes more sense than using an SNS topic that will eventually trigger the Lambda function to process the request.
+
+Reference:
+
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html
+
+https://aws.amazon.com/blogs/aws/s3-event-notification/
