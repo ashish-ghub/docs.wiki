@@ -20,6 +20,9 @@ Note: This description applies to most AWS accounts, which are EC2-VPC by defaul
 https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
 https://aws.amazon.com/vpc/faqs/
 
+ec2:
+https://aws.amazon.com/ec2/faqs/
+
 Storage:
 https://aws.amazon.com/products/storage/?hp=tile&so-exp=below
 
