@@ -53,6 +53,11 @@ https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-
 
 
 -------------
+ELB ( elastic load balancer ) 
+
+![ELB](https://d1.awsstatic.com/Digital%20Marketing/House…402x.cb3ce6cfd5dd549c99645ed51eef9e8be8a27aa3.png)
+
+
 
 ##Interesting questions :
 1) Question : A Big Data analytics company writes data and log files in Amazon S3 buckets. The company now wants to stream the existing data files as well as any ongoing file updates from Amazon S3 to Amazon Kinesis Data Streams.
