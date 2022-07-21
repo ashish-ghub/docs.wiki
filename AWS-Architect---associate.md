@@ -35,6 +35,7 @@ https://aws.amazon.com/serverless/?hp=tile&tile=solutions
 
 ELB :
 https://aws.amazon.com/elasticloadbalancing/faqs/?nc=sn&loc=5
+https://docs.aws.amazon.com/elasticloadbalancing/latest
 
 cloudwatch
 https://aws.amazon.com/cloudwatch/faqs/
@@ -55,7 +56,7 @@ https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-
 -------------
 ELB ( elastic load balancer ) 
 
-![ELB](https://d1.awsstatic.com/Digital%20Marketing/House…402x.cb3ce6cfd5dd549c99645ed51eef9e8be8a27aa3.png)
+
 
 
 
