@@ -1,6 +1,6 @@
-https://aws.amazon.com/architecture
-https://aws.amazon.com/solutions
-https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/svoc_data_platform_travel_ra.pdf?did=wp_card&trk=wp_card
+* https://aws.amazon.com/architecture
+* https://aws.amazon.com/solutions
+* https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/svoc_data_platform_travel_ra.pdf?did=wp_card&trk=wp_card
 
 
 
