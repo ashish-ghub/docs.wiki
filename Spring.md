@@ -1,6 +1,15 @@
+Spring Core docs:
+
+https://docs.spring.io/spring-framework/docs/current/reference/html/core.html
+
+Spring Boot docs:
+
+https://docs.spring.io/spring-boot/docs/2.7.3/reference/htmlsingle/#getting-started
+
+
 Spring Basics 
 
-###  difference between @Inject and @Autowired in Spring
+**difference between @Inject and @Autowired in Spring**
 
 Assuming here you're referring to the javax.inject.Inject annotation. @Inject is part of the Java CDI (Contexts and Dependency Injection) standard introduced in Java EE 6 (JSR-299), read more. Spring has chosen to support using the @Inject annotation synonymously with their own @Autowired annotation.
 
