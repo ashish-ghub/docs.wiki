@@ -8,7 +8,9 @@
 https://docs.spring.io/spring-boot/docs/2.7.3/reference/htmlsingle/#getting-started
 
 
-**Spring Basics **
+**Spring Basics**
+***
+
 
 **difference between @Inject and @Autowired in Spring**
 
@@ -16,15 +18,21 @@ Assuming here you're referring to the javax.inject.Inject annotation. @Inject is
 
 So, to answer your question, @Autowired is Spring's own annotation. @Inject is part of a Java technology called CDI that defines a standard for dependency injection similar to Spring. In a Spring application, the two annotations works the same way as Spring has decided to support some JSR-299 annotations in addition to their own.
 
-* Spring injection:
+**Spring injection**
+
  3 types of injection supported 
-   1)constructor 
-   2) property or class member 
-   3) setter of property
+  1) constructor 
+
+  2) property or class member 
+
+  3) setter of property
+
 - https://www.programmergirl.com/spring-dependency-injection/
 
 
-* Automated Java-Based Configuration
+
+**Automated Java-Based Configuration**
+
 To support automated Java-based configuration, Spring provides additional annotations. While there are numerous, rich annotations that we can use, there are three foundational annotations:
 
 **@Component**: Registers as a class as being managed by Spring.
@@ -98,7 +106,8 @@ The solution makes it easy to share session data between services in the cloud w
 
 
 
-### @ConfigurationProperties vs. @Value
+**@ConfigurationProperties vs. @Value**
+
 The @Value annotation is a core container feature, and it does not provide the same features as type-safe configuration properties. The following table summarizes the features that are supported by @ConfigurationProperties and @Value:
 
 
