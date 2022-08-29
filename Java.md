@@ -12,5 +12,5 @@ https://dzone.com/articles/dealing-with-diamond-problem-in-java
 default and static methods
 https://www.baeldung.com/java-static-default-methods
 
-### Java 8 new Local Date Time api to overcome Existing  Date/ Time Apis
+new Local Date Time api to overcome Existing  Date/ Time Apis
 https://www.baeldung.com/java-8-date-time-intro
