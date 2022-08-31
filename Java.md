@@ -17,3 +17,38 @@ https://dzone.com/articles/dealing-with-diamond-problem-in-java
 
 **New Local Date Time api to overcome Existing  Date/ Time Apis**
 - https://www.baeldung.com/java-8-date-time-intro
+
+
+## Java basics:
+
+1. **Polymorphism** is an object-oriented programming concept that refers to the ability of a variable, function, or object to take on multiple forms. In a programming language exhibiting polymorphism, class objects belonging to the same hierarchical tree (inherited from a common parent class) may have functions with the same name, but with different behaviors.
+
+
+Example:
+The classic example is of the Shape class and all the classes that are inherited from it, such as:
+
+Rectangle
+
+Triangle
+
+Circle
+
+Types of polymorphism:
+
+1. Compile time polymorphism
+
+Example: Method overloading
+
+2. Runtime polymorphism
+
+Example: Method overriding
+
+**Static polymorphism**
+
+Java, like many other OOP languages, allows you to implement multiple methods within the same class that use the same name. But, Java uses a different set of parameters called [method overloading](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html) and represents a static form of polymorphism.
+
+The parameter sets have to differ in at least one of the following three criteria:
+
+They need to have a different number of parameters, one method accepting 2 and another one accepting 3 parameters
+The types of the parameters need to be different, one method accepting a String and another one accepting a Long
+They need to expect the parameters in a different order. For example, one method accepts a String and a Long and another one accepts a Long and a String. This kind of overloading is not recommended because it makes the API difficult to understand
