@@ -10,10 +10,10 @@ https://dzone.com/articles/dealing-with-diamond-problem-in-java
 
 ## Java 8
 **default and static methods**
-https://www.baeldung.com/java-static-default-methods
+- https://www.baeldung.com/java-static-default-methods
 
 **Optional**
 - https://www.callicoder.com/java-8-optional-tutorial/
 
 **New Local Date Time api to overcome Existing  Date/ Time Apis**
-https://www.baeldung.com/java-8-date-time-intro
+- https://www.baeldung.com/java-8-date-time-intro
