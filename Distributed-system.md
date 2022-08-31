@@ -25,12 +25,17 @@ https://medium.com/design-microservices-architecture-with-patterns
 
 https://medium.com/design-microservices-architecture-with-patterns/service-registry-pattern-75f9c4e50d09
 
+
 - **multi-tenant-architecture**
 
 https://www.clickittech.com/saas/multi-tenant-architecture/
-example : 1. gitlab.mycom1.com
-          2. https://mycom1.awsapps.com
+
+example : 
+ 1. gitlab.mycom1.com
+ 2. mycom1.awsapps.com
+
 Based on organization providing different url where it seems like it single dedicated system, but underlaying resources are shared among organization there is logical separation ( may be based on identity role or permission)
  
 
 ![Single-tenant-Multy-tenant](https://images.clickittech.com/wp-content/uploads/2020/08/Single-tenant-Multy-tenat-33.png)
+
