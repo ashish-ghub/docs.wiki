@@ -9,8 +9,11 @@ https://www.tutorialspoint.com/what-is-diamond-problem-in-case-of-multiple-inher
 https://dzone.com/articles/dealing-with-diamond-problem-in-java
 
 ## Java 8
-default and static methods
+**default and static methods**
 https://www.baeldung.com/java-static-default-methods
 
-new Local Date Time api to overcome Existing  Date/ Time Apis
+**Optional**
+- https://www.callicoder.com/java-8-optional-tutorial/
+
+**New Local Date Time api to overcome Existing  Date/ Time Apis**
 https://www.baeldung.com/java-8-date-time-intro
