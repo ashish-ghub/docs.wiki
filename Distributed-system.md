@@ -21,6 +21,8 @@ https://www.baeldung.com/cs/saga-pattern-microservices
 
 https://microservices.io/patterns
 
+https://github.com/wuyichen24/microservices-patterns
+
 https://medium.com/design-microservices-architecture-with-patterns
 
 https://medium.com/design-microservices-architecture-with-patterns/service-registry-pattern-75f9c4e50d09
