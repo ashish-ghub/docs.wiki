@@ -52,3 +52,10 @@ The parameter sets have to differ in at least one of the following three criteri
 They need to have a different number of parameters, one method accepting 2 and another one accepting 3 parameters
 The types of the parameters need to be different, one method accepting a String and another one accepting a Long
 They need to expect the parameters in a different order. For example, one method accepts a String and a Long and another one accepts a Long and a String. This kind of overloading is not recommended because it makes the API difficult to understand
+
+
+**The use of Class.forName()**
+-------------------------------
+ Is use to dynamically load a class (object) at runtime without having a direct reference to it anywhere in the code at compile-time. You are using the classloader the same way the language does to load class definitions as needed.
+
+Why would you do this? Dependency injection is a popular use of this feature. A lot of frameworks can allow you to define a class that will contain a implementation that the framework will need. If these references are done in configuration files, this allows you to load a class on-the-fly without knowing what it will be in advance.
