@@ -43,7 +43,7 @@ Example: Method overloading
 
 Example: Method overriding
 
-**Static polymorphism**
+**> Static polymorphism**
 
 Java, like many other OOP languages, allows you to implement multiple methods within the same class that use the same name. But, Java uses a different set of parameters called [method overloading](https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html) and represents a static form of polymorphism.
 
@@ -54,7 +54,7 @@ The types of the parameters need to be different, one method accepting a String 
 They need to expect the parameters in a different order. For example, one method accepts a String and a Long and another one accepts a Long and a String. This kind of overloading is not recommended because it makes the API difficult to understand
 
 
-**The use of Class.forName()**
+**> The use of Class.forName()**
 
  Is use to dynamically load a class (object) at runtime without having a direct reference to it anywhere in the code at compile-time. You are using the classloader the same way the language does to load class definitions as needed.
 
