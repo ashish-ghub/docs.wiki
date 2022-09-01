@@ -54,7 +54,7 @@ The types of the parameters need to be different, one method accepting a String 
 They need to expect the parameters in a different order. For example, one method accepts a String and a Long and another one accepts a Long and a String. This kind of overloading is not recommended because it makes the API difficult to understand
 
 
-**> The use of Class.forName()**
+**2 The use of Class.forName()**
 
  Is use to dynamically load a class (object) at runtime without having a direct reference to it anywhere in the code at compile-time. You are using the classloader the same way the language does to load class definitions as needed.
 
