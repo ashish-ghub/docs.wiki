@@ -17,11 +17,12 @@ https://www.instaclustr.com/blog/apache-zookeeper-meets-the-dining-philosophers/
 
 
 # pattern-microservices
+
+- https://microservices.io/patterns
+- https://martinfowler.com/tags/application%20architecture.html
+- https://github.com/wuyichen24/microservices-patterns
+
 https://www.baeldung.com/cs/saga-pattern-microservices
-
-https://microservices.io/patterns
-
-https://github.com/wuyichen24/microservices-patterns
 
 https://medium.com/design-microservices-architecture-with-patterns
 
