@@ -1,5 +1,8 @@
 ## Java 
 
+* **https://github.com/learning-zone/java-interview-questions**
+
+
 ### diamond-problem
  - This is not present as java does not support multiple inheritance where 2 extended class has same function declaration this will lead to ambiguity.
  - Post Java 8 interface has default method which support interface function with default body(implementation) for all the implemented class.
