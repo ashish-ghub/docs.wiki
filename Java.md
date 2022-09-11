@@ -65,19 +65,19 @@ Why would you do this? Dependency injection is a popular use of this feature. A 
 
 - When we aware we are going to allocation high memory so that time may be we can handle the exception to reduce memory allocation size 
 
-`public class OutOfMemoryErrorExample {`
-    `public void createArray(int size) {`
-        `try {`
-            `Integer[] myArray = new Integer[size];`
-        `} catch (OutOfMemoryError oome) {`
-            `//Log the info`
-            `System.err.println("Array size too large");`
-            `System.err.println("Max JVM memory: " + Runtime.getRuntime().maxMemory());`
-        `}`
-    `}`
+`public class OutOfMemoryErrorExample {
+    public void createArray(int size) {
+        try {
+            Integer[] myArray = new Integer[size];
+        } catch (OutOfMemoryError oome) {
+            //Log the info
+            System.err.println("Array size too large");
+            System.err.println("Max JVM memory: " + Runtime.getRuntime().maxMemory());
+        }
+    }
 
-    `public static void main(String[] args) {`
-        `OutOfMemoryErrorExample oomee = new OutOfMemoryErrorExample();`
-        `oomee.createArray(1000 * 1000 * 1000);`
-    `}`
-`}`
+    public static void main(String[] args) {
+        OutOfMemoryErrorExample oomee = new OutOfMemoryErrorExample();
+        oomee.createArray(1000 * 1000 * 1000);
+    }
+}`
