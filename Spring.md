@@ -45,6 +45,18 @@ To support automated Java-based configuration, Spring provides additional annota
 
 The Spring Framework provides you with some special annotations. These annotations are used to create Spring beans automatically in the application context. The main stereotype annotation is **@Component**. By using this annotation, Spring provides more Stereotype meta annotations such as **@Service**, used to create Spring beans at the Service layer, **@Repository**, which is used to create Spring beans for the repositories at the DAO layer, and **@Controller**, which is used to create Spring beans at the controller layer. This is depicted in the following diagram:
 
+
+ThreadPoolTaskExecutor is a java bean that allows for configuring a ThreadPoolExecutor in a bean style as below
+
+@Bean
+public TaskExecutor threadPoolTaskExecutor() {
+   ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+   executor.setCorePoolSize(5);
+   executor.setMaxPoolSize(10);
+   executor.initialize();
+   return executor;
+}
+
 **All Annotation is spring:**
 
 https://dzone.com/articles/a-guide-to-spring-framework-annotations
