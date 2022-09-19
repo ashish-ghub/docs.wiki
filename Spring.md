@@ -48,13 +48,13 @@ The Spring Framework provides you with some special annotations. These annotatio
 
 ThreadPoolTaskExecutor is a java bean that allows for configuring a ThreadPoolExecutor in a bean style as below
 
-@Bean
-public TaskExecutor threadPoolTaskExecutor() {
-   ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-   executor.setCorePoolSize(5);
-   executor.setMaxPoolSize(10);
-   executor.initialize();
-   return executor;
+     @Bean
+     public TaskExecutor threadPoolTaskExecutor() {
+       ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+       executor.setCorePoolSize(5);
+       executor.setMaxPoolSize(10);
+       executor.initialize();
+       return executor;
 }
 
 **All Annotation is spring:**
