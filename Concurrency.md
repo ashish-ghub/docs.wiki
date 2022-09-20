@@ -146,20 +146,10 @@ lock acquisitions cannot be tied to specific stack frames, as they can with intr
 locks.
 
 
+
 **Semaphore :  Semaphore limit the number of concurrent threads accessing a specific resource.** 
-Acquires a permit from this semaphore, blocking until one is available, or the thread is interrupted. 
 
-Acquires a permit, if one is available and returns immediately, reducing the number of available permits by one. 
-
-If no permit is available then the current thread becomes disabled for thread scheduling purposes and lies dormant until one of two things happens: 
-•Some other thread invokes the release method for this semaphore and the current thread is next to be assigned a permit; or 
-•Some other thread interruptsthe current thread. 
-
-If the current thread: 
-•has its interrupted status set on entry to this method; or 
-•is interrupted while waitingfor a permit, 
-then InterruptedException is thrown and the current thread'sinterrupted status is cleared.Throws:InterruptedException - if the current thread is interrupted
-
+acquire() : Acquires a permit from this semaphore, blocking until one is available, or the thread is interrupted. 
 
 
 package com.concurrent;
