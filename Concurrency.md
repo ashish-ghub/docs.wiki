@@ -144,3 +144,6 @@ locking information in thread dumps has saved many programmers from utter
 consternation. The non-block-structured nature of ReentrantLock still means that
 lock acquisitions cannot be tied to specific stack frames, as they can with intrinsic
 locks.
+
+
+**Semaphore :**
