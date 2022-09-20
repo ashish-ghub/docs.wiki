@@ -35,8 +35,8 @@ Long running methods are good candidates for asynchronous processing and the Fut
 
 Some examples of operations that would leverage the async nature of Future are:
 1. computational intensive processes (mathematical and scientific calculations)
-1. manipulating large data structures (big data)
-1. remote method calls (downloading files, HTML scrapping, web services).
+2. manipulating large data structures (big data)
+3. remote method calls (downloading files, HTML scrapping, web services).
 
 
 ### Java 8 LongAdders: The Right Way To Manage Concurrent Counters:
@@ -146,4 +146,75 @@ lock acquisitions cannot be tied to specific stack frames, as they can with intr
 locks.
 
 
-**Semaphore :**
+**Semaphore :  Semaphore limit the number of concurrent threads accessing a specific resource.** 
+Acquires a permit from this semaphore, blocking until one is available, or the thread is interrupted. 
+
+Acquires a permit, if one is available and returns immediately, reducing the number of available permits by one. 
+
+If no permit is available then the current thread becomes disabled for thread scheduling purposes and lies dormant until one of two things happens: 
+•Some other thread invokes the release method for this semaphore and the current thread is next to be assigned a permit; or 
+•Some other thread interruptsthe current thread. 
+
+If the current thread: 
+•has its interrupted status set on entry to this method; or 
+•is interrupted while waitingfor a permit, 
+then InterruptedException is thrown and the current thread'sinterrupted status is cleared.Throws:InterruptedException - if the current thread is interrupted
+
+
+
+package com.concurrent;
+
+`import java.util.Map;`
+
+`import java.util.concurrent.ConcurrentHashMap;`
+
+`import java.util.concurrent.Semaphore;`
+
+public class SemaphoreBounded {
+
+    private final Map<String, String> lockMap = new ConcurrentHashMap<>();
+    private final Semaphore semaphore;
+
+    public SemaphoreBounded(int maxComputation)
+    {
+      this.semaphore = new Semaphore(maxComputation);
+    }
+
+    public interface Task<T>
+    {
+      T execute();
+    }
+
+    public <T> T process(String specIdLock, Task<T> task)
+    {
+      String lockId = lockMap.putIfAbsent(specIdLock, specIdLock);
+      String localLock = lockId != null?lockId:specIdLock;
+
+      synchronized (localLock)
+      {
+         try
+         {
+            semaphore.acquire();
+            task.execute();
+         }
+         catch (InterruptedException e)
+         {
+            // TODO log error here
+         }
+         finally
+         {
+            semaphore.release();
+         }
+
+      }
+
+      return null;
+
+   }
+
+    public void removeFromCache(String specId)
+    {
+      lockMap.remove(specId);
+    }
+
+}
