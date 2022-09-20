@@ -147,7 +147,9 @@ locks.
 
 
 
-**Semaphore :  Semaphore limit the number of concurrent threads accessing a specific resource.** 
+**Semaphore :  Semaphore limit the number of concurrent threads accessing a specific resource.**
+ 
+Use-case : To limit the resource utilization 1) allow N no of parallel computation  or 2) allow N user to login to system
 
 acquire() : Acquires a permit from this semaphore, blocking until one is available, or the thread is interrupted. 
 
