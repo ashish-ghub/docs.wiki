@@ -107,3 +107,72 @@ Checked Exceptions should be handled in the code using try-catch block or else t
 Exception is the superclass of all checked exceptions whereas RuntimeException is the superclass of all unchecked exceptions. Note that RuntimeException is the child class of Exception.
 
 Checked exceptions are error scenarios that require to be handled in the code, or else you will get compile time error. For example, if you use FileReader to read a file, it throws FileNotFoundException and we must catch it in the try-catch block or throw it again to the caller method. Unchecked exceptions are mostly caused by poor programming, for example, NullPointerException when invoking a method on an object reference without making sure that it’s not null. For example, I can write a method to remove all the vowels from the string. It’s the caller’s responsibility to make sure not to pass a null string. I might change the method to handle these scenarios but ideally, the caller should take care of this.
+
+5. Basic notes
+-  A java file can have one public class and and other non public external class(s) without access specifier (i.e. default access specifier)
+-  A Java class can have public structure like interface, enum , class  
+-  Abstract class does not need to implement interface method it can be done by class extending abstract class
+
+
+package com.basic;
+
+public class BasicClass
+{
+
+    public interface Task<T>
+    {
+       T execute();
+    }
+    public enum Gender
+    {
+       MALE, FEMALE;
+    }
+    public class Test1
+    {
+       public Test1()
+       {
+          System.out.println("public inner class");
+       }
+    }
+}
+
+
+class Test {
+    
+    Test()
+      {
+       System.out.println("public outer non public class");
+      }
+}
+
+//end of java file BasicClass.java
+
+------------------------
+
+`package com.test;`
+
+import com.basic.BasicClass;
+
+import com.basic.BasicClass.Gender;
+
+import com.basic.BasicClass.Task;
+
+public class BasicTest implements Task<String>{
+
+    public static void main(String[] args)
+     {
+       //inner public class can not be created without outer class
+       BasicClass.Test1 t1 = new BasicClass().new Test1();
+       System.out.println("print a gender value;" + Gender.MALE);
+
+       // not allowed as differnet package
+       // Test t = new Test();
+     }
+
+    @Override
+    public String execute()
+    {
+       return null;
+    }
+
+}
