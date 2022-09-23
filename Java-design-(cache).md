@@ -34,11 +34,11 @@ https://crunchify.com/how-to-create-a-simple-in-memory-cache-in-java-lightweight
 Decorator design pattern 
 -----------------------------
 
-Collections 
-{
- public static <K,V> Map<K,V> synchronizedMap(Map<K,V> m) {
+    **Collections **
+     {
+        public static <K,V> Map<K,V> synchronizedMap(Map<K,V> m) {
         return new SynchronizedMap<>(m);
-    }
+        }
 
     /**
      * @serial include
@@ -183,16 +183,16 @@ Collections
             synchronized (mutex) {s.defaultWriteObject();}
         }
     }
-}
-
----------------------------------
 
 
-  public static <T> List<T> unmodifiableList(List<? extends T> list) {
-        return (list instanceof RandomAccess ?
+   //##### ---------------------------------
+
+
+     public static <T> List<T> unmodifiableList(List<? extends T> list) {
+         return (list instanceof RandomAccess ?
                 new UnmodifiableRandomAccessList<>(list) :
                 new UnmodifiableList<>(list));
-    }
+      }
 
     /**
      * @serial include
@@ -271,21 +271,10 @@ Collections
             return new UnmodifiableList<>(list.subList(fromIndex, toIndex));
         }
 
-        /**
-         * UnmodifiableRandomAccessList instances are serialized as
-         * UnmodifiableList instances to allow them to be deserialized
-         * in pre-1.4 JREs (which do not have UnmodifiableRandomAccessList).
-         * This method inverts the transformation.  As a beneficial
-         * side-effect, it also grafts the RandomAccess marker onto
-         * UnmodifiableList instances that were serialized in pre-1.4 JREs.
-         *
-         * Note: Unfortunately, UnmodifiableRandomAccessList instances
-         * serialized in 1.4.1 and deserialized in 1.4 will become
-         * UnmodifiableList instances, as this method was missing in 1.4.
-         */
         private Object readResolve() {
             return (list instanceof RandomAccess
                     ? new UnmodifiableRandomAccessList<>(list)
                     : this);
         }
     }
+ } // end of Collections
