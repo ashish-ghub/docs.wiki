@@ -31,7 +31,7 @@ https://crunchify.com/how-to-create-a-simple-in-memory-cache-in-java-lightweight
 
 
 -------------------
-Decoration design pattern 
+Decorator design pattern 
 -----------------------------
 
 Collections 
