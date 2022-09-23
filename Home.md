@@ -3,9 +3,25 @@
 
 https://github.com/wuyichen24
 
-
+**Java:**
 ## https://github.com/learning-zone/java-interview-questions
 
+**spring-security**
+https://www.interviewbit.com/spring-security-interview-questions/
+
+**Owasp:**
+https://owasp.org/www-project-top-ten/
+https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
+
+**Spring:**
+https://www.interviewbit.com/spring-interview-questions/
+
+**SQL**
+https://www.interviewbit.com/sql-interview-questions/
+
+**Linux**
+https://www.interviewbit.com/linux-interview-questions/
+---------------------------------------------
 Trouble shooting 
 - Deadlock identification, mitigations
 - Application slow analysis
