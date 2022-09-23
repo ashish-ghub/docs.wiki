@@ -34,11 +34,11 @@ https://crunchify.com/how-to-create-a-simple-in-memory-cache-in-java-lightweight
 Decorator design pattern 
 -----------------------------
 
-    **Collections **
-     {
-        public static <K,V> Map<K,V> synchronizedMap(Map<K,V> m) {
-        return new SynchronizedMap<>(m);
-        }
+      Collections
+      {
+         public static <K,V> Map<K,V> synchronizedMap(Map<K,V> m) {
+           return new SynchronizedMap<>(m);
+         }
 
     /**
      * @serial include
