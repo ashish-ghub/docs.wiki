@@ -22,19 +22,40 @@ https://www.interviewbit.com/sql-interview-questions/
 **Linux**
 https://www.interviewbit.com/linux-interview-questions/
 ---------------------------------------------
+1. What is dynamic polymorphism ?
+2. What is immutable class ? example , use cases
+3. Write a immutable class for a Employee has String name, int id, Date doj, Float salary, hobbies List<String>
+4. what changes needs be done in this class to use it as key in hashmap
+5. want to sort employee basis on salary
+6. add clone functionality to Employee
+7. What is concurrent hash map ? how it works ?
+
+Security : 
+What is micro service architecture ?
+
+What are the various security feature provided by spring ?
+
+What is CSRF? how would you design a solution to apply it across microservices?
+
+How would you design a solution where you need to enable you customer's employee  can login with same username and password from our application login page ?
+
+How would you design a solution where you need to enable, authentication from customer's portal and based on users role defined at customer end we need to map roles in our product for authorization ?
+
+How would you develop a system or procedure to eliminate vulnerabilities across products in a systematic way may initially targeting only critical then in next sprint major and so on ? 
+
+
+
 Trouble shooting 
 - Deadlock identification, mitigations
 - Application slow analysis
 - Memory leaks identification
+- what you do to remote debug a docker running container 
 
 
 -XX:+**HeapDumpOnOutOfMemoryError** -**XX:HeapDumpPath**=/opt/com/data/heapdump/heapdump-reporter-pm-23-9ptwc.dump -XX:InitialHeapSize=14000000000 -XX:MaxHeapSize=14000000000 -XX:+PrintCommandLineFlags -XX:+PrintGC -XX:+PrintGCApplicationConcurrentTime -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintHeapAtGC -XX:+PrintSafepointStatistics -XX:+PrintTenuringDistribution -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseParallelGC
 
 
-- Create a imutable employee class has name, doj , salary, Hobbies list
-- add clone functionality 
-- what changes needs be done in this class to use it as key in hashmap
-- want to sort employee basis on salary
+
 
 https://medium.com/@pulapaphani/why-overriding-equals-and-hashcode-in-java-b5f869f985d2
 
