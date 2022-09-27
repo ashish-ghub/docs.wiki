@@ -6,6 +6,10 @@ https://github.com/wuyichen24
 **Java:**
 ## https://github.com/learning-zone/java-interview-questions
 
+**java 8 **
+
+https://www.interviewbit.com/java-8-interview-questions/
+
 **spring-security**
 https://www.interviewbit.com/spring-security-interview-questions/
 
