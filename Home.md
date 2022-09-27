@@ -31,9 +31,14 @@ https://www.interviewbit.com/linux-interview-questions/
 7. What is concurrent hash map ? how it works ?
 
 Security : 
+What is a vulnerability? how many types of them you have addressed ?
+
 What is micro service architecture ?
 
 What are the various security feature provided by spring ?
+
+What is Directory traversal/ path-traversal sequences ? How to prevent a directory traversal attack?
+https://portswigger.net/web-security/file-path-traversal
 
 What is oauth2 ? what is different grant type in oauth2 ?
  
@@ -48,7 +53,6 @@ How would you design a solution where you need to enable, authentication from cu
 What is Oidc ?
 
 How would you develop a system or procedure to eliminate vulnerabilities across products in a systematic way may initially targeting only critical then in next sprint major and so on ? 
-
 
 
 Trouble shooting 
@@ -120,6 +124,21 @@ jcmd
 4.  file-path: is the file path where heap dump will be written in to.
 5. 	Example:
 6.  1  jcmd 37320 GC.heap_dump /opt/tmp/heapdump.bin
+
+---------------------------------
+
+What is a vulnerability?
+A vulnerability is a hole or a weakness in the application, which can be a design flaw or an implementation bug, that allows an attacker to cause harm to the stakeholders of an application. Stakeholders include the application owner, application users, and other entities that rely on the application.
+
+Please do not post any actual vulnerabilities in products, services, or web applications. Those disclosure reports should be posted to bugtraq or full-disclosure mailing lists.
+
+Examples of vulnerabilities
+Lack of input validation on user input
+Lack of sufficient logging mechanism
+Fail-open error handling
+Not closing the database connection properly
+
+https://owasp.org/www-project-top-ten/
 
  
 1. ACID Properties in DBMS transaction
