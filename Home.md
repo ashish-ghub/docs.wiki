@@ -35,11 +35,17 @@ What is micro service architecture ?
 
 What are the various security feature provided by spring ?
 
+What is oauth2 ? what is different grant type in oauth2 ?
+ 
 What is CSRF? how would you design a solution to apply it across microservices?
+
+What is XSS ?  how do you fix them ?
 
 How would you design a solution where you need to enable you customer's employee  can login with same username and password from our application login page ?
 
 How would you design a solution where you need to enable, authentication from customer's portal and based on users role defined at customer end we need to map roles in our product for authorization ?
+
+What is Oidc ?
 
 How would you develop a system or procedure to eliminate vulnerabilities across products in a systematic way may initially targeting only critical then in next sprint major and so on ? 
 
