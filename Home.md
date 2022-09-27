@@ -22,6 +22,8 @@ https://www.interviewbit.com/sql-interview-questions/
 **Linux**
 https://www.interviewbit.com/linux-interview-questions/
 ---------------------------------------------
+**Java **
+
 1. What is dynamic polymorphism ?
 2. What is immutable class ? example , use cases
 3. Write a immutable class for a Employee has String name, int id, Date doj, Float salary, hobbies List<String>
@@ -30,7 +32,8 @@ https://www.interviewbit.com/linux-interview-questions/
 6. add clone functionality to Employee
 7. What is concurrent hash map ? how it works ?
 
-Security : 
+**Security : **
+
 What is a vulnerability? how many types of them you have addressed ?
 
 What is micro service architecture ?
@@ -55,7 +58,8 @@ What is Oidc ?
 How would you develop a system or procedure to eliminate vulnerabilities across products in a systematic way may initially targeting only critical then in next sprint major and so on ? 
 
 
-Trouble shooting 
+**Trouble shooting **
+
 - Deadlock identification, mitigations
 - Application slow analysis
 - Memory leaks identification
@@ -64,6 +68,12 @@ Trouble shooting
 
 -XX:+**HeapDumpOnOutOfMemoryError** -**XX:HeapDumpPath**=/opt/com/data/heapdump/heapdump-reporter-pm-23-9ptwc.dump -XX:InitialHeapSize=14000000000 -XX:MaxHeapSize=14000000000 -XX:+PrintCommandLineFlags -XX:+PrintGC -XX:+PrintGCApplicationConcurrentTime -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintHeapAtGC -XX:+PrintSafepointStatistics -XX:+PrintTenuringDistribution -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseParallelGC
 
+
+**GWT / java script: **
+
+What GWT ? its feature?
+How do you debug GWT application ?
+https://www.tutorialspoint.com/gwt/gwt_interview_questions.htm  
 
 
 
