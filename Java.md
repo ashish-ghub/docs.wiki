@@ -346,32 +346,30 @@ public void whenCustomSerializingAndDeserializing_ThenObjectIsTheSame()
 In this code, we can see how to save some unserializable attributes by serializing Address with custom serialization. Note that we must mark the unserializable attributes as transient to avoid the NotSerializableException.
 
 
-**Why Do We Need Serialization in Java**
-
+_**Why Do We Need Serialization in Java**_
+    
 Some use-cases for serialization in Java include:
 
-**Cross-machine synchronization**
+** a) Cross-machine synchronization**
 
 The serialization protocol generates byte streams that work across different architectures and operating systems, allowing for synchronization between different JVMs. Like **RMI, Socket communication between two java process**
 
 
-**Caching**
+**b) Caching**
 
 Object serialization saves the state of an object, whereas deserialization takes little time to recreate the original object compared to building it from a Java class, saving time when accessing objects from cache memory.
 
-**Replication**
+**c) Replication**
 
 Byte streams can easily be shared across Java Virtual Machines that serialize them in little time. This allows for the provision of multiple object clones across different machines/environments for simple replication.
 
-**Multi-tenant communication**
+**d) Multi-tenant communication**
 
 Once the original object has been serialized, data structures can be transferred efficiently through a network of machines, allowing for exchanging information between different environments.
 
-**Persistence**
+**e) Persistence**
 
 After applying serialization, Java can store the state of any object in a database or a file system that can be used later.
-
-
 
 
 **Stop That Serialization!**
@@ -404,4 +402,65 @@ An example situation for that alternate type of serialization: read and write PD
 **If you know how to write and read PDF (the sequence of bytes required), you could provide the PDF-specific protocol in the writeExternal and readExternal methods.**
 
 Just as before, though, there is no difference in how a class that implements Externalizable is used. Just call writeObject() or readObject and, voila, those externalizable methods will be called automatically.
+
+
+**Serialization Vulnerabilities**
+
+            ----
+The serialization process is crucial for Java applications since it provides a standard data structure and enables objects portability. Despite the benefits serialization in Java offers, such applications are susceptible to serialization vulnerabilities where attackers can insert malicious objects into the runtime environment to compromise user or system data. These objects typically include payloads and private methods that run executable code on target JVMs. Once the attacker can control the data being serialized and deserialized, they can control program objects and in-memory variables, influencing the code flow within the application. The application is also susceptible to attacks if the object contains classes whose behavior can be altered during the deserialization process. In such cases, attackers can exploit existing data structures, change their contents, overwrite existing variables and exploit other vulnerabilities within the serialization mechanism.
+
+ **Insecure Serialization Attacks – Risk Factors**
+Serialization attacks are less likely to be performed automatically, as plenty of manual work is required to create a malicious object that the serialization mechanism considers valid. Once the hacker has successfully compiled the exploit on one JVM, they can execute malicious code remotely on all other machines hosting the same application. Once attackers gain control over the source code, they assume a complete host takeover of the vulnerable application. In such cases, detecting a successful exploit is highly complex.
+
+**Potential factors that cause serialization attacks in Java include:**
+
+**a) Deserializing objects from untrusted sources**
+Most attacks occur since development and operations teams fail to validate user-supplied data before deserializing an object. For applications that rely on the binary serialization format, developers assume that users cannot effectively read and manipulate object data, so they deem all deserialized objects trustworthy. With some effort, an attacker can craft exploits and inject malicious payloads into binary serialized objects, allowing them to abuse the application’s logic.
+
+** b) A large number of dependencies **
+Typical Java applications/websites implement numerous libraries, each having its dependencies. Therefore, an application comprises many methods and classes that can be difficult to manage securely. This makes it difficult to predict and prevent a serialization attack since a hacker can replicate any class and invoke one method to execute their malicious payload. [Hackers](https://crashtest-security.com/7-signs-that-your-website-has-been-hacked/) can also connect several unexpected method invocations, so the final data parsed into the sink (file system, database, etc.) is entirely different from the initial input. Since developers can not anticipate the flow of data in the application, it is almost impossible to address every security gap opened by the serialization vulnerability.
+
+
+**Java Serialization Attack Approaches**
+
+There are multiple ways to exploit insecure serialization vulnerabilities in Java. These include:
+
+a) Modifying object attributes
+If the attacker preserves a valid serialized object while tampering with its static fields, the deserialization process creates a server-side object with altered attribute values. Hackers mainly use this technique to identify and modify user access permissions in HTTP requests, allowing for [unauthorized privilege escalation](https://crashtest-security.com/privilege-escalation-guide/). 
+
+b) **Modifying data types**
+Attackers leverage serialization flaws to supply unexpected data types to abuse Java application logic. In such a case, the hacker builds malicious code that leverages loose comparisons to manipulate the machine into accepting user-supplied data from a deserialized object. The hacker can then use this data to bypass security controls such as authorization and session authentication mechanisms. 
+
+**c) Extending application functionality**
+This approach involves using a Java website/application’s functionality to execute malicious processes on a data set in a deserialized object. This functionality is entirely user-accessible, and the hacker could manually or automatically pass data into risky methods. 
+
+
+
+**Preventing Serialization Attacks in Java**
+
+Some best practices to prevent serialization vulnerabilities include:
+
+**a) Use non-native formats**
+
+Developers should use standard data formats such as XML and JSON, eliminating the chances of attackers repurposing custom deserialization logic for remote code execution. These non-native formats implement a secure data transfer pattern that creates a separate serialization protocol for objects and state transfer, making the serialization algorithm unavailable to external entities.
+
+**b) Use RASP to prevent remote code execution**
+
+[Runtime Application Self-Protection (RASP)](https://crashtest-security.com/sast-dast-iast-rasp/) tools are deployed into application servers to intercept all communications between the host and client machines and detect attacks in real-time. These tools continuously monitor data flows, systems, and user behavior to detect malicious activity. These tools also identify patterns in data structures and serializable objects to build context for regular user and application behavior. Any out-of-context data input is considered a potential threat. RASP tools can be configured to alert teams of attack attempts in diagnostic mode or mitigate the attacks in protection mode. 
+
+**c) Implement checks for data integrity/Deserialize signed data**
+
+Complement blacklisting and pattern-matching techniques with signature-based positive validation techniques to ensure user-provided data is trustworthy. Additionally, implement sufficient authorization/authentication checks to verify the source of the input byte-stream before deserializing it. 
+
+**d) Use custom deserialization methods**
+
+OWASP provides a [cheat sheet with guidelines](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) on building custom serialization and deserialization code to enumerate safe validation methods. These guidelines can be used to ensure the application is free of untrusted data. 
+
+**e) Restrict classes to be serialized by subclassing java.io.ObjectInputStream**
+
+The java.io.ObjectInputStream class deserializes objects whose security can be hardened by sub-classing them. This is achieved by overriding the ObjectInputStream.html#resolveClass(), which restricts the classes that can be deserialized. Security teams can also deploy an agent that secures all usage of the java.io.ObjectInputStream class to harden applications against unknown malicious data types. 
+
+**f) Use a vulnerability detection tool**
+
+Deploy a security testing tool that identifies static and dynamic applications vulnerabilities through continuous scanning and testing. The Crashtest Security Suite helps scan APIs and web applications to identify serialization vulnerabilities before attackers exploit them. [Sign up](https://crashtest.cloud/registration) for a free trial to begin a quick and efficient vulnerability scanning.
 
