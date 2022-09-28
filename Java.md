@@ -346,6 +346,11 @@ public void whenCustomSerializingAndDeserializing_ThenObjectIsTheSame()
 In this code, we can see how to save some unserializable attributes by serializing Address with custom serialization. Note that we must mark the unserializable attributes as transient to avoid the NotSerializableException.
 
 
+**What happens if you try to send non-serialized Object over network?**
+
+When traversing a graph, an object may be encountered that does not support the Serializable interface. In this case the NotSerializableException will be thrown and will identify the class of the non-serializable object.
+
+
 _**Why Do We Need Serialization in Java**_
     
 Some use-cases for serialization in Java include:
@@ -370,6 +375,13 @@ Once the original object has been serialized, data structures can be transferred
 **e) Persistence**
 
 After applying serialization, Java can store the state of any object in a database or a file system that can be used later.
+
+** do all dtos need to be serialized in rest call **  (https://stackoverflow.com/questions/37731728/do-all-dtos-need-to-be-serialized-in-rest-call)
+
+To strictly answer your question, No. you do not need to serialize the DTO, since serialization is relevant where an object is serialized/de-serialized to/from byte stream, in your case json serialization first happens to a string and then byte stream. So as long as the String class (or whatever native classes) that your Json parser library uses, is serialized, you are safe.
+
+However it is always best practice to serialize a deeply normalized dto/entity/pojo since you never know where it might be used tomorrow.
+
 
 
 **Stop That Serialization!**
