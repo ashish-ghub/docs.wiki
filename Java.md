@@ -464,3 +464,8 @@ The java.io.ObjectInputStream class deserializes objects whose security can be h
 
 Deploy a security testing tool that identifies static and dynamic applications vulnerabilities through continuous scanning and testing. The Crashtest Security Suite helps scan APIs and web applications to identify serialization vulnerabilities before attackers exploit them. [Sign up](https://crashtest.cloud/registration) for a free trial to begin a quick and efficient vulnerability scanning.
 
+
+
+Must read blogs om Serialization:
+
+https://www.digitalocean.com/community/tutorials/serialization-in-java#serialization-with-inheritance
