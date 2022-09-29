@@ -69,33 +69,35 @@ How would you develop a system or procedure to eliminate vulnerabilities across 
 
 What is issue with this below code ?
 1) XSS
+
+     <script>
+       var x = '<%= token %>';
+       var d = document.createElement('div');
+       d.innerHTML = x;
+       document.body.appendChild(d);
+     </script>
+
 2) Open redirection issue
 
-
-    	<script>
-	 var x = '<%= token %>';
-	 var d = document.createElement('div');
-	 d.innerHTML = x;
-	 document.body.appendChild(d);
-	</script>
-
-   #---------------------
-     protected void doGet(HttpServletRequest request, HttpServletResponse response)throws ServletException, IOException
-      {
-        String query = request.getQueryString();
-        if (query.contains("fwd"))
-        {
-          String fwd = request.getParameter("fwd");
-          try
+       
+        
+       protected void doGet(HttpServletRequest request, HttpServletResponse response)throws ServletException, IOException
+       {
+         String query = request.getQueryString();
+         if (query.contains("fwd"))
           {
-            request.getRequestDispatcher(fwd).forward(request, response);
+             String fwd = request.getParameter("fwd");
+             try
+             {
+               request.getRequestDispatcher(fwd).forward(request, response);
+             }
+             catch (ServletException e)
+             {
+               e.printStackTrace();
+             }
           }
-          catch (ServletException e)
-          {
-            e.printStackTrace();
-          }
-        }
-      }
+       }
+
 
 **Trouble shooting **
 
