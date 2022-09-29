@@ -54,6 +54,10 @@ What is CSRF? how would you design a solution to apply it across microservices?
 
 What is XSS ?  how do you fix them ?
 
+What is brute force attack ? How would you protect it for authentication ? How would you design this feature ?
+( good password policy with password size at least 8 or more chars, IP blocking, ( when ip is common like citrix or load balancer ip), MFA)
+ 
+
 How would you design a solution where you need to enable you customer's employee  can login with same username and password from our application login page ?
 
 How would you design a solution where you need to enable, authentication from customer's portal and based on users role defined at customer end we need to map roles in our product for authorization ?
@@ -61,6 +65,35 @@ How would you design a solution where you need to enable, authentication from cu
 What is Oidc ?
 
 How would you develop a system or procedure to eliminate vulnerabilities across products in a systematic way may initially targeting only critical then in next sprint major and so on ? 
+
+
+What is issue with this below code ?
+
+1) Open redirection issue
+
+     String query = request.getQueryString();
+       if (query.contains("fwd"))
+       {
+         String fwd = request.getParameter("fwd");
+         try
+         {
+           request.getRequestDispatcher(fwd).forward(request, response);
+         }
+         catch (ServletException e)
+         {
+           e.printStackTrace();
+         }
+       }
+
+2> 
+
+    	<script>
+	 var x = '<%= token %>';
+	 var d = document.createElement('div');
+	 d.innerHTML = x;
+	 document.body.appendChild(d);
+	</script>
+
 
 
 **Trouble shooting **
