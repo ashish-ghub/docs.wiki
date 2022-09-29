@@ -68,24 +68,9 @@ How would you develop a system or procedure to eliminate vulnerabilities across 
 
 
 What is issue with this below code ?
+1) XSS
+2) Open redirection issue
 
-1) Open redirection issue
-
-      String query = request.getQueryString();
-       if (query.contains("fwd"))
-       {
-         String fwd = request.getParameter("fwd");
-         try
-         {
-           request.getRequestDispatcher(fwd).forward(request, response);
-         }
-         catch (ServletException e)
-         {
-           e.printStackTrace();
-         }
-       }
-
-2> 
 
     	<script>
 	 var x = '<%= token %>';
@@ -94,7 +79,23 @@ What is issue with this below code ?
 	 document.body.appendChild(d);
 	</script>
 
-
+   #---------------------
+     protected void doGet(HttpServletRequest request, HttpServletResponse response)throws ServletException, IOException
+      {
+        String query = request.getQueryString();
+        if (query.contains("fwd"))
+        {
+          String fwd = request.getParameter("fwd");
+          try
+          {
+            request.getRequestDispatcher(fwd).forward(request, response);
+          }
+          catch (ServletException e)
+          {
+            e.printStackTrace();
+          }
+        }
+      }
 
 **Trouble shooting **
 
