@@ -35,6 +35,7 @@ https://www.interviewbit.com/linux-interview-questions/
 5. want to sort employee basis on salary
 6. add clone functionality to Employee
 7. What is concurrent hash map ? how it works ?
+8. What is the difference between thread and process ? inter thread communication  and inter-process communication
 
 **Security : **
 
