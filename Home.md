@@ -71,7 +71,7 @@ What is issue with this below code ?
 
 1) Open redirection issue
 
-     String query = request.getQueryString();
+      String query = request.getQueryString();
        if (query.contains("fwd"))
        {
          String fwd = request.getParameter("fwd");
