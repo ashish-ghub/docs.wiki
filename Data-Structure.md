@@ -17,3 +17,13 @@ So we cannot do a binary search with linked lists efficiently with its default i
 1) Simple Linked List – In this type of linked list, one can move or traverse the linked list in only one direction
 2) Doubly Linked List – In this type of linked list, one can move or traverse the linked list in both directions (Forward and Backward)
 3) Circular Linked List – In this type of linked list, the last node of the linked list contains the link of the first/head node of the linked list in its next pointer and the first/head node contains the link of the last node of the linked list in its prev pointer
+
+
+Java Collection on LinkedList
+a) java.util.LinkedList (doubly linkedlist)
+b) LinkedHashMap : Hash table and linked list implementation of the Map interface, with predictable iteration order.
+c) LinkedHashSet via LinkedHashMap it uses it (main implementation is there in LinkedList & LinkedHashMap)
+
+https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html
+
+
