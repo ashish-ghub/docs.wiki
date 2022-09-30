@@ -7,11 +7,11 @@ https://www.geeksforgeeks.org/what-is-linked-list
 - Dynamic Array.
 - Ease of Insertion/Deletion.
 
-**Drawbacks of Linked Lists: **
-Random access is not allowed. We have to access elements sequentially starting from the first node(head node).
-So we cannot do a [binary search with linked lists efficiently with its default implementation. 
-Extra memory space for a pointer is required with each element of the list. 
-Not cache friendly. Since array elements are contiguous locations, there is locality of reference which is not there in case of linked lists.
+**Drawbacks of Linked Lists:**
+- Random access is not allowed. We have to access elements sequentially starting from the first node(head node).
+So we cannot do a binary search with linked lists efficiently with its default implementation. 
+- Extra memory space for a pointer is required with each element of the list. 
+- Not cache friendly. Since array elements are contiguous locations, there is locality of reference which is not there in case of linked lists.
 
 **Types of Linked Lists:**
 1) Simple Linked List – In this type of linked list, one can move or traverse the linked list in only one direction
