@@ -13,6 +13,11 @@ https://medium.com/@itsromiljain/curious-case-of-concurrenthashmap-90249632d335
 ## ConcurrentHashMap isn't always enough
 https://dzone.com/articles/concurrenthashmap-isnt-always-enough
 
+##Hashing
+
+https://www.baeldung.com/cs/hashing
+
+
 ### Issue : Race condition when 2 threads try it 
 class A {
 
