@@ -18,3 +18,10 @@ Common uses for a reverse proxy server include:
 **- Web acceleration** – Reverse proxies can compress inbound and outbound data, as well as cache commonly requested content, both of which speed up the flow of traffic between clients and servers. They can also perform additional tasks such as SSL encryption to take load off of your web servers, thereby boosting their performance.
 
 **- Security and anonymity** – By intercepting requests headed for your backend servers, a reverse proxy server protects their identities and acts as an additional defense against security attacks. It also ensures that multiple servers can be accessed from a single record locator or URL regardless of the structure of your local area network.
+
+**Nginx : **
+
+- https://www.nginx.com/blog/deploying-nginx-nginx-plus-docker-2/
+
+- Architecting Zero Trust Security for Kubernetes Apps with NGINX
+  https://www.nginx.com/blog/architecting-zero-trust-security-for-kubernetes-apps-with-nginx/
