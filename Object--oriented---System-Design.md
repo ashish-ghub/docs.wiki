@@ -19,7 +19,7 @@ Common uses for a reverse proxy server include:
 
 **- Security and anonymity** – By intercepting requests headed for your backend servers, a reverse proxy server protects their identities and acts as an additional defense against security attacks. It also ensures that multiple servers can be accessed from a single record locator or URL regardless of the structure of your local area network.
 
-**Nginx : **
+**Nginx :**
 
 - https://www.nginx.com/blog/deploying-nginx-nginx-plus-docker-2/
 
