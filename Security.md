@@ -17,3 +17,8 @@ https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
 Java Security:
 https://medium.com/@.midi/java-interview-series-security-826436fbd272
 
+
+- Architecting Zero Trust Security for Kubernetes Apps with NGINX
+
+  https://www.nginx.com/blog/architecting-zero-trust-security-for-kubernetes-apps-with-nginx/
+
