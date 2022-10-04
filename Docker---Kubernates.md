@@ -21,17 +21,17 @@ few useful command for docker :
 
   **a) Because of memory as OOMKilled**
 
-    `Last State:   Terminated`
-    `Reason:       OOMKilled`
-    `Exit Code:    137`
+     Last State:   Terminated
+     Reason:       OOMKilled
+     Exit Code:    137
 
-    https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/
+https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/
 
   **b) because of disk space : ephemeral-storage**
 
-    `Last State:   Terminated`
-    `Reason:       Error`
-    `Exit Code:    137`
+     Last State:   Terminated
+     Reason:       Error
+     Exit Code:    137
 
   https://discuss.kubernetes.io/t/exit-code-137-pods-terminated/9291
 
