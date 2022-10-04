@@ -14,8 +14,19 @@ few useful command for docker :
 
 ## Kubernates:
 
+ 
+**1. Kubernetes best practices**
 
-**- Exit code 137 - Pods terminated**
+https://cloud.google.com/blog/products/containers-kubernetes/your-guide-kubernetes-best-practices
+   
+**2. Commands : 
+
+https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands
+
+
+## Trouble shooting : 
+
+**1. Exit code 137 - Pods terminated**
 
      137 exit code mostly because of memory but found that this is not always true as below 2 cases :
 
@@ -37,6 +48,3 @@ https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/
 
   Found that there was no issue with memory , gc logs was fine but pod got restarted. from application logs found that debug logs were enabled.
   Seems like this might cause to eat up the disk spaces as debug logs are very frequent result to increase log file size.
-
- 
-   
