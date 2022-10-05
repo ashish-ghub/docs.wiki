@@ -1,3 +1,11 @@
+## Session and JWT:
+
+https://machinesaredigging.com/2013/10/29/how-does-a-web-session-work/
+
+https://ponyfoo.com/articles/json-web-tokens-vs-session-cookies
+
+
+
 **Spring Core docs:**
 
 * https://docs.spring.io/spring-framework/docs/current/reference/html/core.html
