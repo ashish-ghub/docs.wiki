@@ -1,3 +1,10 @@
+### Design pattern
+
+https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
+
+
+### Cache
+
 A builder of LoadingCache and Cache instances having any combination of the following features:
 
 * automatic loading of entries into the cache
