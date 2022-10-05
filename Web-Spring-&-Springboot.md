@@ -1,11 +1,11 @@
 ## Web:
 
-## Session and JWT:
+### Session and JWT:
 https://machinesaredigging.com/2013/10/29/how-does-a-web-session-work/
 
 https://ponyfoo.com/articles/json-web-tokens-vs-session-cookies
 
-## SSL
+### SSL
 https://deliciousbrains.com/ssl-certificate-authority-for-local-https-development/
 
 
