@@ -4,7 +4,11 @@ https://machinesaredigging.com/2013/10/29/how-does-a-web-session-work/
 
 https://ponyfoo.com/articles/json-web-tokens-vs-session-cookies
 
+https://deliciousbrains.com/ssl-certificate-authority-for-local-https-development/
 
+
+
+## Spring
 
 **Spring Core docs:**
 
