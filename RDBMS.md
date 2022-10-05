@@ -1,5 +1,7 @@
 - Sharding data partitioning 
 
+   https://www.digitalocean.com/community/tutorials/understanding-database-sharding
+
    https://medium.com/must-know-computer-science/system-design-sharding-data-partitioning-b7201596aafa
 
 - Partitioning types
