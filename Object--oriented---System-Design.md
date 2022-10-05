@@ -32,6 +32,12 @@ Common uses for a reverse proxy server include:
 
 https://medium.com/must-know-computer-science/system-design-consistent-hashing-f66fa9b75f3f
 
+
 ### 3. Storage 
 
  https://medium.com/must-know-computer-science/system-desing-storage-d8ef4a8d952c
+
+
+### 4. Database sharding
+
+https://www.digitalocean.com/community/tutorials/understanding-database-sharding
