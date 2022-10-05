@@ -25,3 +25,13 @@ Common uses for a reverse proxy server include:
 
 - Architecting Zero Trust Security for Kubernetes Apps with NGINX
   https://www.nginx.com/blog/architecting-zero-trust-security-for-kubernetes-apps-with-nginx/
+
+
+
+### 2. Consistent-hashing
+
+https://medium.com/must-know-computer-science/system-design-consistent-hashing-f66fa9b75f3f
+
+### 3. Storage 
+
+ https://medium.com/must-know-computer-science/system-desing-storage-d8ef4a8d952c
