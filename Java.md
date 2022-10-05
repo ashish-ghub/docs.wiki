@@ -2,6 +2,12 @@
 
 * **https://github.com/learning-zone/java-interview-questions**
 
+**Effective Java:**
+
+https://github.com/HugoMatilla/Effective-JAVA-Summary
+
+
+
 ### What is Open JDK:
 
 OpenJDK (Open Java Development Kit) is a [free and open-source] implementation of the Java Platform, Standard Edition (Java SE) of oracle. It is the result of an effort [Sun Microsystems]began in 2006. The implementation is licensed under the [GPL-2.0-only] with a . Were it not for the GPL linking exception, components that linked to the [Java class library] would be subject to the terms of the GPL license. OpenJDK is the official [reference implementation] of Java SE since version 7.
