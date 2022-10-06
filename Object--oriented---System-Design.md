@@ -41,3 +41,20 @@ https://medium.com/must-know-computer-science/system-design-consistent-hashing-f
 ### 4. Database sharding
 
 https://www.digitalocean.com/community/tutorials/understanding-database-sharding
+
+
+### 5. Caching 
+
+https://massivetechinterview.blogspot.com/2017/04/system-design-cache.html
+
+https://medium.com/must-know-computer-science/system-design-caching-acbd1b02ca01
+
+--------------------------------------------------------------------------------------------------
+
+## Object Oriented Design 
+
+**1. Elevator**
+     https://medium.com/geekculture/system-design-elevator-system-design-interview-question-6e8d03ce1b44
+
+**2. ATM**
+     https://medium.com/swlh/atm-an-object-oriented-design-e3a2435a0830
