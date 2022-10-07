@@ -30,3 +30,10 @@ source code java util:
 - https://hg.openjdk.java.net/jdk8/jdk8/jdk/file/687fd7c7986d/src/share/classes/java/util/LinkedList.java 
 - https://hg.openjdk.java.net/jdk8/jdk8/jdk/file/687fd7c7986d/src/share/classes/java/util/LinkedHashMap.java
 
+
+## Queue:
+
+https://www.geeksforgeeks.org/queue-set-1introduction-and-array-implementation/
+
+
+![queue_working](https://media.geeksforgeeks.org/wp-content/uploads/20220816162225/Queue.png)
