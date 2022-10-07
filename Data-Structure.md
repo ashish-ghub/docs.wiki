@@ -33,7 +33,36 @@ source code java util:
 
 ## Queue:
 
-https://www.geeksforgeeks.org/queue-set-1introduction-and-array-implementation/
+- https://www.geeksforgeeks.org/queue-set-1introduction-and-array-implementation/
 
 
 ![queue_working](https://media.geeksforgeeks.org/wp-content/uploads/20220816162225/Queue.png)
+
+
+- Circular Queue
+
+  https://www.geeksforgeeks.org/circular-queue-set-2-circular-linked-list-implementation/?ref=rp
+
+- Deque
+  
+  https://www.geeksforgeeks.org/implement-stack-queue-using-deque/?ref=lbp
+
+
+
+## Binary Tree
+
+- introduction 
+
+https://www.geeksforgeeks.org/introduction-to-binary-tree-data-structure-and-algorithm-tutorials/
+
+- Binary properties 
+
+ https://www.geeksforgeeks.org/binary-tree-set-2-properties/?ref=lbp
+
+- Types of Binary tree
+
+https://www.geeksforgeeks.org/binary-tree-set-3-types-of-binary-tree/?ref=lbp
+
+- Binary tree diameter 
+
+https://www.geeksforgeeks.org/diameter-of-a-binary-tree/?ref=lbp
