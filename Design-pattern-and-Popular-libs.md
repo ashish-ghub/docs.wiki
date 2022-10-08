@@ -13,7 +13,7 @@ https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
 **SOLID Design principles**
  
 The SOLID principles were introduced by Robert C. Martin in 2000 . 
-- **They all serve the same purpose:**
+**They all serve the same purpose:**
    **"To create understandable, readable, and testable code that many developers can collaboratively work on."**
 
 - i.) **S**ingle Responsibility Principle : 
