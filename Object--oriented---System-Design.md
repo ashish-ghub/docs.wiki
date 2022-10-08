@@ -1,11 +1,12 @@
-# System Design : 
+## System Design : 
  
 - https://github.com/donnemartin/system-design-primer/tree/master/solutions/system_design
 
 - https://github.com/tssovi/grokking-the-object-oriented-design-interview/tree/master/object-oriented-design-case-studies
 
 
-## Useful tools and technologies:
+### Useful tools and technologies:
+
 
 ### 1. Reverse proxy : 
 
@@ -58,3 +59,12 @@ https://medium.com/must-know-computer-science/system-design-caching-acbd1b02ca01
 
 **2. ATM**
      https://medium.com/swlh/atm-an-object-oriented-design-e3a2435a0830
+
+**3. Expiry cache**
+
+How to write a cache implementation where keys should expired or removed after N seconds ?
+
+https://crunchify.com/how-to-create-a-simple-in-memory-cache-in-java-lightweight-cache/ 
+https://www.codeproject.com/Articles/12108/Simple-LRU-Caching-with-Expiration
+
+
