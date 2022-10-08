@@ -1,4 +1,6 @@
-Dockerfile
+# Docker 
+
+- Dockerfile
 https://docs.docker.com/engine/reference/builder/
 
 few useful command for docker :
@@ -7,12 +9,16 @@ few useful command for docker :
 
 **docker run --name my-redis -p 6379:6379 -d redis**
 
+2) Because of security and keeping docker image small in size we keep very light version of operating system base image so to debug we need some of the linux command on issue container how to do that :  
 
-----------
+
+
+--------------------------------------------------------------------
+
 **1. https://spring.io/guides/topicals/spring-boot-docker/**
 
 
-## Kubernates:
+# Kubernates:
 
  
 **1. Kubernetes best practices**
@@ -48,3 +54,13 @@ https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/
 
   Found that there was no issue with memory , gc logs was fine but pod got restarted. from application logs found that debug logs were enabled.
   Seems like this might cause to eat up the disk spaces as debug logs are very frequent result to increase log file size.
+
+
+-  To enable access logs on spring boot based running container without code change and rebuild of image 
+
+kubectl set env deployment/eaa-platform-oauth2-pm -c eaa-platform-oauth2 SERVER_TOMCAT_ACCESSLOG_ENABLED=true
+
+- to enable headers to log in access log file 
+
+kubectl set env deployment/eaa-platform-oauth2-pm -c eaa-platform-oauth2 SERVER_TOMCAT_ACCESSLOG_PATTERN='%{X-Forwarded-Proto}i %{X-Forwarded-Prefix}i %{X-Forwarded-Ssl}i %{X-Forwarded-Host}i %{X-Forwarded-Port}i %h %l %u %t "%r" %s %b'
+
