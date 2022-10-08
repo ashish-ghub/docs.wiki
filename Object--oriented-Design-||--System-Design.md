@@ -62,7 +62,7 @@ https://martinfowler.com/bliki/CircuitBreaker.html
 
 - CAP 
 
-https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html
+https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html **[must read]**
 
 https://codahale.com/you-cant-sacrifice-partition-tolerance/
 
