@@ -3,7 +3,12 @@
 https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
 
 
-### Cache
+
+
+
+## Popular Library:
+
+**Cache Lib guava**
 
 A builder of LoadingCache and Cache instances having any combination of the following features:
 
@@ -32,11 +37,6 @@ Usage example:
 https://guava.dev/releases/17.0/api/docs/com/google/common/cache/CacheBuilder.html
 
 
-
-## How to write a chache implementation where keys should expired or removed after N seconds ?
-
-https://crunchify.com/how-to-create-a-simple-in-memory-cache-in-java-lightweight-cache/ 
-https://www.codeproject.com/Articles/12108/Simple-LRU-Caching-with-Expiration
 
 
 -------------------
