@@ -1,14 +1,14 @@
 # Concurrency
 
 
- ### Understanding Thread Interruption in Java
+**Understanding Thread Interruption in Java**
 
 https://praveer09.github.io/technology/2015/12/06/understanding-thread-interruption-in-java/#:~:text=In%20Java%2C%20one%20thread%20cannot,as%20true%20on%20the%20instance.
 
  In Java, one thread cannot stop the other thread. A thread can only request the other thread to stop. The request is made in the form of an interruption. Calling the interrupt() method on an instance of a Thread sets the interrupt status state as true on the instance.
 
 
-Summary
+**Summary**
 
 The answers to the two questions that I had set out to answer are:
 
@@ -24,7 +24,7 @@ How to make a task responsive to such a finish request?
 Handle interruption request, which in most of the cases is done by handling InterruptedException. Also preserve the interruption status by calling Thread.currentThread().interrupt().
 
 
-### The Java Memory Model - The Basics
+**The Java Memory Model - The Basics**
 
 https://www.youtube.com/watch?v=LCSqZyjBwWA&list=PLL8woMHwr36G7eI_3r4-sNKcEVQstTJck&index=0
 
@@ -37,7 +37,8 @@ https://www.youtube.com/watch?v=oY14UyP61F8&list=PLL8woMHwr36G7eI_3r4-sNKcEVQstT
 
 
 
-### java-future
+**Java-future**
+
 https://www.baeldung.com/java-future
 
 Future class represents a future result of an asynchronous computation – a result that will eventually appear in the Future after the processing is complete.
@@ -52,22 +53,31 @@ Some examples of operations that would leverage the async nature of Future are:
 3. remote method calls (downloading files, HTML scrapping, web services).
 
 
-### Java 8 LongAdders: The Right Way To Manage Concurrent Counters:
+**Java 8 LongAdders: The Right Way To Manage Concurrent Counters:**
+
 https://blog.overops.com/java-8-longadders-the-fastest-way-to-add-numbers-concurrently/
 
-### Java 8 StampedLocks vs. ReadWriteLocks and Synchronized
+
+**Java 8 StampedLocks vs. ReadWriteLocks and Synchronized**
+
 https://blog.overops.com/java-8-stampedlocks-vs-readwritelocks-and-synchronized/
 
-### Java Concurrency: Read / Write Locks
+
+**Java Concurrency: Read / Write Locks**
+
 https://dzone.com/articles/java-concurrency-read-write-lo
 
 ### Immutable class
-The class must be declared as final (So that child classes can’t be created)
-Data members in the class must be declared as final (So that we can’t change the value of it after object creation)
-A parameterized constructor
-Getter method for all the variables in it
-No setters(To not have the option to change the value of the instance variable)
+- The class must be declared as final (So that child classes can’t be created)
+- Data members in the class must be declared as final (So that we can’t change the value of it after object creation)
+- A parameterized constructor
+- Getter method for all the variables in it and Getter for object reference needs to be made immutable (see below Date, List as a getter how it can break)
+- No setters(To not have the option to change the value of the instance variable)
+
 Example to create Immutable class
+
+
+ **Q. Create a immutable employee class has name, doj , salary, Hobbies list**
 
 
 public class Immutable {
@@ -76,9 +86,12 @@ public class Immutable {
 
     private Date dateOfBirth;
 
-    public Immutable(String name, Date dateOfBirth) {
+    private List<String> hobbies;
+
+    public Immutable(String name, Date dateOfBirth, List<String> hobbies) {
         this.name = name;
         this.dateOfBirth = dateOfBirth;
+        this.hobbies = hobbies;
     }
 
     public String getName() {
@@ -86,12 +99,18 @@ public class Immutable {
     }
 
     public Date getDateOfBirth() {
-        return dateOfBirth;
+        return dateOfBirth;  // not safe date is not immutable
     }
+  
+   public List<String> hobbies() {
+       return hobbies ;  // not safe as list is not immutable 
+   }
+   
 
 }
 
-getName() is fine as it returns immutable object as well. However the getDateOfBirth() method can break immutability because the client code can modify returned object, hence modifying the Immutable object as well:
+getName() is fine as it returns immutable object as well. 
+However the getDateOfBirth() method can break immutability because the client code can modify returned object, hence modifying the Immutable object as well:
 
 `Immutable imm = new Immutable("John", new Date());`
 
@@ -99,28 +118,25 @@ getName() is fine as it returns immutable object as well. However the getDateOfB
 
 `Date dateOfBirth = imm.getDateOfBirth();`
 
-`//hundreds of lines later`
-
-`dateOfBirth.setTime(0); //we just modified imm object`
+`dateOfBirth.setTime(0); //we just modified imm object not safe`
 
 
-It is safe to return immutable objects and primitives (as they are returned by value). However you need to make defensive copies of mutable objects, like Date:
+1- It is safe to return immutable objects and primitives (as they are returned by value). 
+However you need to make defensive copies of mutable objects, like Date:
 
 `public Date getDateOfBirth() {`
     `return new Date(dateOfBirth.getTime());`
 `}`
 
-### and wrap collections in immutable views (if they are mutable), e.g. see Collections.unmodifiableList():
+- 2 and wrap collections in immutable views (if they are mutable), e.g. see Collections.unmodifiableList():
 
-`public List<Integer> getSomeIds() {`
-    `return Collections.unmodifiableList(someIds);`
+`public List<Integer> getHobbies() {`
+    `return Collections.unmodifiableList(hobbies);`
 `}`
 
 
-## Q. Create a imutable employee class has name, doj , salary, Hobbies list
 
-
-### Choosing between synchronized and ReentrantLock
+**Choosing between synchronized and ReentrantLock**
 
 ReentrantLock is an advanced tool for situations where intrinsic locking is not practical. Use it if you need its advanced features: timed, polled, or interruptible lock acquisition, fair queueing, or non-block-structured locking. Otherwise, prefer synchronized.
 
@@ -215,7 +231,7 @@ public class SemaphoreBounded {
 
       return null;
 
-   }
+    }
 
     public void removeFromCache(String specId)
     {
