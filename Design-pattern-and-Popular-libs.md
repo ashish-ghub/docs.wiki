@@ -32,6 +32,11 @@ The SOLID principles were introduced by Robert C. Martin in 2000 .
      At this point, it might be tempting to just open up the Guitar class and add a flame pattern — but who knows what errors that might throw up in our 
      application. Instead, let's stick to the open-closed principle and simply extend our Guitar class and create a new class and use it.
 
+- iii) **L**iskov substitution Principle (LSP)
+
+This principle states that “Derived or child classes must be substitutable for their base or parent classes”. In other words, if class A is a subtype of class B, then we should be able to replace B with A without interrupting the behavior of the program.
+
+
 
 Ref:
  - https://www.baeldung.com/solid-principles
