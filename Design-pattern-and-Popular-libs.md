@@ -10,6 +10,34 @@ https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
 - Favor composition over inheritance :  HAS-A can be better than IS-A
 
 
+**SOLID Design principles**
+ 
+The SOLID principles were introduced by Robert C. Martin in 2000 . 
+- **They all serve the same purpose:**
+   **"To create understandable, readable, and testable code that many developers can collaboratively work on."**
+
+- i.) **S**ingle Responsibility Principle : 
+    This principle states that a class should only have one responsibility. Furthermore, it should only have one reason to change.
+    
+   Its benefits:
+     - Testing – A class with one responsibility will have far fewer test cases.
+     - Lower coupling – Less functionality in a single class will have fewer dependencies.
+     - Organization – Smaller, well-organized classes are easier to search than monolithic ones.
+
+- ii.) **O**pen-closed principle (Open for Extension, Closed for Modification) : 
+     We stop ourselves from modifying existing code and causing potential new bugs in an otherwise happy application.
+
+     **example :** As part of a new project, imagine we've implemented a Guitar class. But after a few months, we decide the Guitar is a little boring and 
+     could use a cool flame pattern to make it look more rock and roll.
+     At this point, it might be tempting to just open up the Guitar class and add a flame pattern — but who knows what errors that might throw up in our 
+     application. Instead, let's stick to the open-closed principle and simply extend our Guitar class and create a new class and use it.
+
+
+Ref:
+ - https://www.baeldung.com/solid-principles
+ - https://medium.com/@javatechie/solid-design-principle-java-ae96a48db97
+
+
 
 **1. Strategy Pattern :**
 
