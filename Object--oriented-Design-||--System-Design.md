@@ -56,6 +56,39 @@ https://medium.com/must-know-computer-science/system-design-caching-acbd1b02ca01
 - CircuitBreaker
 https://martinfowler.com/bliki/CircuitBreaker.html
 
+
+
+### Basics:
+
+- CAP 
+
+https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html
+
+https://codahale.com/you-cant-sacrifice-partition-tolerance/
+
+![cap](https://martin.kleppmann.com/2015/05/cap-availability.png)
+
+ Introduction : 
+     Eric Brewer, states that any distributed data store can provide only two of the following three guarantees:
+
+- Consistency :
+Every read receives the most recent write or an error.
+
+- Availability :
+Every request receives a (non-error) response, without the guarantee that it contains the most recent write.
+
+- Partition tolerance :
+The system continues to operate despite an arbitrary number of messages being dropped (or delayed) by the network between nodes.
+
+**When a network partition failure happens**, it must be decided whether to
+ - cancel the operation and thus decrease the availability but ensure consistency or to
+ - proceed with the operation and thus provide availability but risk inconsistency.
+
+ - Example : 
+
+   **ZooKeeper** is a CP system with regard to the CAP theorem. This implies that it sacrifices availability in order to achieve consistency and partition tolerance. In other words, if it cannot guarantee correct behavior it will not respond to queries.
+
+
 --------------------------------------------------------------------------------------------------
 
 -----------------------------------------------------------------------------------------------
