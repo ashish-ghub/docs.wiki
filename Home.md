@@ -6,7 +6,7 @@ https://github.com/wuyichen24
 **Java:**
 ## https://github.com/learning-zone/java-interview-questions
 
-**java 8 **
+**java 8**
 
 https://www.interviewbit.com/java-8-interview-questions/
 
@@ -25,8 +25,11 @@ https://www.interviewbit.com/sql-interview-questions/
 
 **Linux**
 https://www.interviewbit.com/linux-interview-questions/
+
+
 ---------------------------------------------
-**Java **
+
+**Java**
 
 1. What is dynamic polymorphism ?
 2. What is immutable class ? example , use cases
