@@ -12,7 +12,13 @@
 
 - https://microservices.io/patterns
 - https://martinfowler.com/tags/application%20architecture.html
-- https://github.com/wuyichen24/microservices-patterns
+- [Microservices-patterns : git link](https://github.com/wuyichen24/microservices-patterns)
+
+
+- [Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
+
+https://martinfowler.com/bliki/CircuitBreaker.html
+
 
 https://www.baeldung.com/cs/saga-pattern-microservices
 
@@ -96,15 +102,7 @@ https://massivetechinterview.blogspot.com/2017/04/system-design-cache.html
 
 https://medium.com/must-know-computer-science/system-design-caching-acbd1b02ca01
 
-
-- 6. CircuitBreaker
-https://martinfowler.com/bliki/CircuitBreaker.html
-
-
-
-### Basics:
-
-- CAP 
+- 6. CAP 
 
 https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html **[must read]**
 
