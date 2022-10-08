@@ -2,7 +2,19 @@
 
 https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
 
+ **Design Principle:(head first book)**
+ - Program to an interface, not an implementation.
+ - Identify the aspects of your application that vary and separate them from what stays the same.
 
+    take the parts that vary and encapsulate them, so that later you can alter or extend the parts that vary without affecting those that don’t.
+- Favor composition over inheritance :  HAS-A can be better than IS-A
+
+
+
+**1. Strategy Pattern :**
+
+The Strategy Pattern defines a family of algorithms, encapsulates each one, and makes them interchangeable.
+Strategy lets the algorithm vary independently from clients that use it.
 
 
 
