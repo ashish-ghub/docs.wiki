@@ -10,7 +10,7 @@
 ### Useful tools and technologies:
 
 
-- 1. Reverse proxy : 
+- 1. **Reverse proxy :** 
 
 A proxy server is a go‑between or intermediary server that forwards requests for content from multiple clients to different servers across the Internet. A reverse proxy server is a type of proxy server that typically sits behind the firewall in a private network and directs client requests to the appropriate backend server. A reverse proxy provides an additional level of abstraction and control to ensure the smooth flow of network traffic between clients and servers.
 
@@ -53,7 +53,7 @@ https://massivetechinterview.blogspot.com/2017/04/system-design-cache.html
 https://medium.com/must-know-computer-science/system-design-caching-acbd1b02ca01
 
 
-- CircuitBreaker
+- 6. CircuitBreaker
 https://martinfowler.com/bliki/CircuitBreaker.html
 
 
