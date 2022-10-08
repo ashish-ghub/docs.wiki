@@ -10,17 +10,14 @@
 
  ## pattern-microservices
 
-- https://microservices.io/patterns
+- [All about microservices](https://microservices.io/patterns)
 - https://martinfowler.com/tags/application%20architecture.html
 - [Microservices-patterns : git link](https://github.com/wuyichen24/microservices-patterns)
 
-
 - [Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
 
-https://martinfowler.com/bliki/CircuitBreaker.html
+- [Saga-pattern](https://www.baeldung.com/cs/saga-pattern-microservices)
 
-
-https://www.baeldung.com/cs/saga-pattern-microservices
 
 https://medium.com/design-microservices-architecture-with-patterns
 
