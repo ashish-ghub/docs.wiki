@@ -1,8 +1,7 @@
-## Concurrency
-## ------------
+# Concurrency
 
 
-# Understanding Thread Interruption in Java
+ ### Understanding Thread Interruption in Java
 
 https://praveer09.github.io/technology/2015/12/06/understanding-thread-interruption-in-java/#:~:text=In%20Java%2C%20one%20thread%20cannot,as%20true%20on%20the%20instance.
 
@@ -22,6 +21,19 @@ If using Executor framework, you may shutdown the ExecutorService by calling the
 How to make a task responsive to such a finish request?
 
 Handle interruption request, which in most of the cases is done by handling InterruptedException. Also preserve the interruption status by calling Thread.currentThread().interrupt().
+
+
+### The Java Memory Model - The Basics
+
+https://www.youtube.com/watch?v=LCSqZyjBwWA&list=PLL8woMHwr36G7eI_3r4-sNKcEVQstTJck&index=0
+
+what is thread stack?
+- a thread consist of own copy of local variable and local object references which is not shared between the threads.
+- local variables are thread safe 
+
+Java Happens Before Guarantee - Java Memory Model - Part 2
+https://www.youtube.com/watch?v=oY14UyP61F8&list=PLL8woMHwr36G7eI_3r4-sNKcEVQstTJck&index=2
+
 
 
 ### java-future
