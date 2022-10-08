@@ -102,14 +102,13 @@ public class Immutable {
         return dateOfBirth;  // not safe date is not immutable
     }
   
-   public List<String> hobbies() {
+    public List<String> hobbies() {
        return hobbies ;  // not safe as list is not immutable 
-   }
+    }
    
-
 }
 
-getName() is fine as it returns immutable object as well. 
+- 1 getName() is fine as it returns immutable object as well. 
 However the getDateOfBirth() method can break immutability because the client code can modify returned object, hence modifying the Immutable object as well:
 
 `Immutable imm = new Immutable("John", new Date());`
@@ -121,14 +120,14 @@ However the getDateOfBirth() method can break immutability because the client co
 `dateOfBirth.setTime(0); //we just modified imm object not safe`
 
 
-1- It is safe to return immutable objects and primitives (as they are returned by value). 
+- 2 It is safe to return immutable objects and primitives (as they are returned by value). 
 However you need to make defensive copies of mutable objects, like Date:
 
 `public Date getDateOfBirth() {`
     `return new Date(dateOfBirth.getTime());`
 `}`
 
-- 2 and wrap collections in immutable views (if they are mutable), e.g. see Collections.unmodifiableList():
+- 3 and wrap collections in immutable views (if they are mutable), e.g. see Collections.unmodifiableList():
 
 `public List<Integer> getHobbies() {`
     `return Collections.unmodifiableList(hobbies);`
