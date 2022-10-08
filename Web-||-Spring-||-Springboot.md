@@ -1,16 +1,19 @@
-## Web:
+# Web:
 
-### Session and JWT:
+- Session and JWT:
 https://machinesaredigging.com/2013/10/29/how-does-a-web-session-work/
 
 https://ponyfoo.com/articles/json-web-tokens-vs-session-cookies
 
-### SSL
+- SSL
 https://deliciousbrains.com/ssl-certificate-authority-for-local-https-development/
 
 
 
-## Spring
+---------------------------------------------------------------
+
+
+# Spring core 
 
 **Spring Core docs:**
 
@@ -143,3 +146,14 @@ The @Value annotation is a core container feature, and it does not provide the s
 
 ## Spring boot interview question:
 https://www.mygreatlearning.com/blog/spring-boot-interview-questions/
+
+
+
+
+----------------------------------------------------------------------------------------------------------------
+
+# Spring flux
+
+- https://docs.spring.io/spring-framework/docs/current/reference/html/web-reactive.html#webflux
+- https://www.reactive-streams.org/
+- https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.html
