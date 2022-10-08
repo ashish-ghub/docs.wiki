@@ -1,14 +1,16 @@
-## System Design : 
+# System Design : 
  
 - https://github.com/donnemartin/system-design-primer/tree/master/solutions/system_design
 
 - https://github.com/tssovi/grokking-the-object-oriented-design-interview/tree/master/object-oriented-design-case-studies
 
+- https://github.com/wuyichen24/system-design-knowledge
+
 
 ### Useful tools and technologies:
 
 
-### 1. Reverse proxy : 
+- 1. Reverse proxy : 
 
 A proxy server is a go‑between or intermediary server that forwards requests for content from multiple clients to different servers across the Internet. A reverse proxy server is a type of proxy server that typically sits behind the firewall in a private network and directs client requests to the appropriate backend server. A reverse proxy provides an additional level of abstraction and control to ensure the smooth flow of network traffic between clients and servers.
 
@@ -29,30 +31,39 @@ Common uses for a reverse proxy server include:
 
 
 
-### 2. Consistent-hashing
+- 2. Consistent-hashing
 
 https://medium.com/must-know-computer-science/system-design-consistent-hashing-f66fa9b75f3f
 
 
-### 3. Storage 
+- 3. Storage 
 
  https://medium.com/must-know-computer-science/system-desing-storage-d8ef4a8d952c
 
 
-### 4. Database sharding
+- 4. Database sharding
 
 https://www.digitalocean.com/community/tutorials/understanding-database-sharding
 
 
-### 5. Caching 
+- 5. Caching 
 
 https://massivetechinterview.blogspot.com/2017/04/system-design-cache.html
 
 https://medium.com/must-know-computer-science/system-design-caching-acbd1b02ca01
 
+
+- CircuitBreaker
+https://martinfowler.com/bliki/CircuitBreaker.html
+
 --------------------------------------------------------------------------------------------------
 
-## Object Oriented Design 
+-----------------------------------------------------------------------------------------------
+
+
+# Object Oriented Design 
+
+
 
 **1. Elevator**
      https://medium.com/geekculture/system-design-elevator-system-design-interview-question-6e8d03ce1b44
