@@ -241,7 +241,7 @@ public class SemaphoreBounded {
 
 ----------------------------------------------------------------------------------------------------------------------------------
 
-#Collection
+# Collection
 
 
 - hashtable-vs-hashmap-vs-concurrenthashmap**
@@ -270,7 +270,8 @@ https://dzone.com/articles/concurrenthashmap-isnt-always-enough
 https://www.baeldung.com/cs/hashing
 
 
-** Issue : Race condition when 2 threads try it **
+**Issue : Race condition when 2 threads try it**
+
 class A {
 
      private Map<String, Object> theMap = new ConcurrentHashMap<>();
