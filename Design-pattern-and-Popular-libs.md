@@ -219,11 +219,11 @@ If you observe this is **wrong design** of coding , now ShoppingMall class **tig
 
 because to follow DIP we need to design our application in such a way so that my shopping mall payment system should accept any type of ATM Card (it shouldn’t care whether it is debit or credit card)
 
-To simplify this designing principle further i am creating a interface called Bankcards like bellow
+To simplify this designing principle further i am creating a interface called Bankcards like bellow and Credit and Debit care class should implement BankCard.
 
-   public interface BankCard {
-     public void doTransaction(int amount);
-   }
+    public interface BankCard {
+       public void doTransaction(int amount);
+    }
 
 
 
