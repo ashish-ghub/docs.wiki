@@ -3,11 +3,11 @@
 https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
 
  **Design Principle:(head first book)**
- - Program to an interface, not an implementation.
- - Identify the aspects of your application that vary and separate them from what stays the same.
+ - 1. Program to an interface, not an implementation.
+ - 2. Identify the aspects of your application that vary and separate them from what stays the same.
 
     take the parts that vary and encapsulate them, so that later you can alter or extend the parts that vary without affecting those that don’t.
-- Favor composition over inheritance :  HAS-A can be better than IS-A
+- 3. Favor composition over inheritance :  HAS-A can be better than IS-A
 
 
 **SOLID Design principles**
@@ -35,6 +35,196 @@ The SOLID principles were introduced by Robert C. Martin in 2000 .
 - iii) **L**iskov substitution Principle (LSP)
 
 This principle states that “Derived or child classes must be substitutable for their base or parent classes”. In other words, if class A is a subtype of class B, then we should be able to replace B with A without interrupting the behavior of the program.
+
+To better understand it with below example:
+  Let’s consider I have an abstract class called SocialMedia , who supported all social media activity for user to entertain them like below
+
+    public interface SocialMedia {
+    
+       public void chatWithFriend();
+    
+       public void publishPost(Object post);
+    
+       public void sendPhotosAndVideos();
+    
+    }
+
+
+Social media can have multiple implementation or can have multiple child like Facebook, WhatsApp ,instagram and Twitter etc..
+now let’s assume Facebook want to use this features or functionality .
+
+
+
+    public class Facebook implements SocialMedia {
+
+       public void chatWithFriend() {
+        //logic  
+       }
+
+       public void publishPost(Object post) {
+        //logic  
+       }
+
+       public void sendPhotosAndVideos() {
+        //logic  
+       }
+    }
+
+
+We can consider Facebook is complete substitute of SocialMedia class , both can be replaced without any interrupt .
+
+let’s discuss **WhatsApp** class
+
+    public class WhatsApp extends SocialMedia {
+       public void chatWithFriend() {
+        //logic
+       }
+
+      public void publishPost(Object post) {
+        //Not Applicable
+         throw new Exception("can not publish a post!");
+      }
+
+      public void sendPhotosAndVideos() {
+      //logic
+      }
+    }
+
+Due to publishPost() method whatsapp child is not substitute of parents SocialMedia so it doesn’t follow LSP .
+
+create a Social media interface and SocialPostManager  for publish . 
+
+    public interface SocialMedia {  
+       public void chatWithFriend();
+       public void sendPhotosAndVideos()
+    }
+
+    public interface SocialPostManager { 
+        public void publishPost(Object post);
+    }
+
+
+So Facebook class can be fixed as below :
+
+    public class Facebook implements SocialMedia, SocialPostManager  {
+
+       public void chatWithFriend() {
+        //logic  
+       }
+
+       public void publishPost(Object post) {
+        //logic  
+       }
+
+       public void sendPhotosAndVideos() {
+        //logic  
+       }
+    }
+
+**Note**: Here this rule LSP seems like it to follow above design principal rule 2 , here we are separating out varying part across the Childs.
+
+- Vi :**I**nterface Segregation Principle (ISP)
+
+Segregation means keeping things separated, and the Interface Segregation Principle is about separating the interfaces.
+
+The principle states that many client-specific interfaces are better than one general-purpose interface. Clients should not be forced to implement a function they do no need.
+
+This is a simple principle to understand and apply, so let's see an example.
+
+    public interface ParkingLot {
+    
+    	void parkCar();	// Decrease empty spot count by 1
+    	void unparkCar(); // Increase empty spots by 1
+    	void getCapacity();	// Returns car capacity
+    	double calculateFee(Car car); // Returns the price based on number of hours
+    	void doPayment(Car car);
+    }
+
+
+We modeled a very simplified parking lot. It is the type of parking lot where you pay an hourly fee. Now consider that we want to implement a parking lot that is free.
+
+    public class FreeParking implements ParkingLot {
+
+	@Override
+	public void parkCar() {
+		
+	}
+        //other method here
+	.......
+
+	@Override
+	public double calculateFee(Car car) {
+		return 0;
+	}
+
+	@Override
+	public void doPayment(Car car) {
+		throw new Exception("Parking lot is free");
+	}
+    }
+
+But it is too specific. Because of that, our FreeParking class was forced to implement payment-related methods that are irrelevant. Let's separate or segregate the interfaces.
+
+![better design](https://erinc.io/wp-content/uploads/2020/08/SOLID-Tutorial-1024x432.png)
+
+
+
+- V. **D**ependency Inversion Principle (DIP)
+
+The principle states that we must use abstraction (abstract classes and interfaces) instead of concrete implementations. High-level modules should not depend on the low-level module but both should depend on the abstraction
+
+let’s consider an best use case
+
+
+let’s assume you have two option to do payments Debit card and Credit card
+
+    public class DebitCard{
+      public void doTransaction(int amount){
+        System.out.println("tx done with DebitCard");
+      }
+   }
+
+Credit Card
+
+     public class CreditCard{
+       public void doTransaction(int amount){
+        System.out.println("tx done with CreditCard");
+      }
+     }
+
+
+Now with this two card you went to shopping mall and purchased some order and decided to pay using CreditCard
+
+    public class ShoppingMall {
+	
+    private DebitCard debitCard;
+    
+	public ShoppingMall(DebitCard debitCard) {
+            this.debitCard = debitCard;
+       }
+	   
+    public void doPayment(Object order, int amount){              
+	    debitCard.doTransaction(amount); 
+     }
+	 
+    public static void main(String[] args) {
+         DebitCard debitCard=new DebitCard();
+         ShoppingMall shoppingMall=new ShoppingMall(debitCard);
+         shoppingMall.doPayment("some order",5000);
+        }
+    }
+
+
+If you observe this is **wrong design** of coding , now ShoppingMall class **tightly coupled with DebitCard**
+
+because to follow DIP we need to design our application in such a way so that my shopping mall payment system should accept any type of ATM Card (it shouldn’t care whether it is debit or credit card)
+
+To simplify this designing principle further i am creating a interface called Bankcards like bellow
+
+   public interface BankCard {
+     public void doTransaction(int amount);
+   }
+
 
 
 
