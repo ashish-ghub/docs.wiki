@@ -1,6 +1,9 @@
 ## Design pattern
 
-https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
+- https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
+- https://ronnieschaniel.medium.com/object-oriented-design-patterns-explained-using-practical-examples-84807445b092
+
+
 
  **Design Principle:(head first book)**
  - 1. Program to an interface, not an implementation.
@@ -239,6 +242,12 @@ Ref:
 The Strategy Pattern defines a family of algorithms, encapsulates each one, and makes them interchangeable.
 Strategy lets the algorithm vary independently from clients that use it.
 
+
+
+
+- **Object Orient Design**
+
+https://www.tutorialspoint.com/object_oriented_analysis_design/index.htm
 
 
 ## Popular Library:
