@@ -245,7 +245,7 @@ Strategy lets the algorithm vary independently from clients that use it.
 
 **2. Factory:**
 
-- Factory Method is to creating objects as Template Method is to implementing an algorithm. A superclass specifies all standard and generic behavior (using pure virtual "placeholders" for creation steps), and then delegates the creation details to subclasses that are supplied by the client.
+- The Factory Method Pattern defines an interface for creating an object, but lets subclasses decide which class to instantiate. Factory Method lets a class defer instantiation to subclasses. A superclass specifies all standard and generic behavior (using pure virtual "placeholders" for creation steps), and then delegates the creation details to subclasses that are supplied by the client.
 
 - logic for object creation needs to encapsulated, as remove code duplication , central place to manage and in future if need to add new Implementation type only one place to change , client logic remains same
 
