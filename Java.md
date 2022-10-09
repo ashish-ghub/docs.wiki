@@ -183,6 +183,23 @@ public class BasicTest implements Task<String>{
 
 }
 
+
+**Coupling  and Cohesion** 
+
+**Coupling** is the degree to which each program module relies on each one of the other modules. So, coupling is all about the relation between modules. Tightly coupled systems have a number of undesirable properties:
+
+Changes in one module tend to have a ripple effect on other modules. (So it's hard to make isolated changes.)
+It will be hard to test a module in isolation.
+It will be hard to reuse a module in an alternative context.
+
+**Cohesion** is a measure of how strongly-related or focused the responsibilities of a single module are. Systems with minimal cohesion have a number of undesirable properties:
+
+(When applied to source code) code tends to be less readable.
+Code is likely to be less reusable in alternative contexts.
+Complexity is high. (It's hard to figure out what belongs where and why.)
+As a consequence, you should minimize coupling and maximize cohesion when designing your modules.
+
+
 ## Serialization:
 
 https://www.oracle.com/technical-resources/articles/java/serializationapi.html
