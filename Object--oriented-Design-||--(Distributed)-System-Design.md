@@ -17,6 +17,8 @@
 - [Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
 
 - [Saga-pattern](https://www.baeldung.com/cs/saga-pattern-microservices)
+- [Service mesh](https://www.nginx.com/blog/what-is-a-service-mesh/)
+- [API Gateway](https://www.nginx.com/learn/api-gateway)
 
 
 https://medium.com/design-microservices-architecture-with-patterns
