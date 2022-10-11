@@ -512,3 +512,14 @@ Deploy a security testing tool that identifies static and dynamic applications v
 Must read blogs om Serialization:
 
 https://www.digitalocean.com/community/tutorials/serialization-in-java#serialization-with-inheritance
+
+
+
+---------------------------------------------
+# Java useful tools & Libs;
+
+- Java Object Layout (JOL) : calculate java object size 
+
+JOL (Java Object Layout) is the tiny toolbox to analyze object layout in JVMs. These tools are using Unsafe, JVMTI, and Serviceability Agent (SA) heavily to decode the actual object layout, footprint, and references. This makes JOL much more accurate than other tools relying on heap dumps, specification assumptions, etc.
+
+https://github.com/openjdk/jol
