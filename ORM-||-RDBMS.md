@@ -1,3 +1,11 @@
+# JPA
+- [Optimistic-locking](https://www.baeldung.com/jpa-optimistic-locking)
+- [Pessimistic-locking](https://www.baeldung.com/jpa-pessimistic-locking)
+
+
+---------------------------------------------------------------------------------
+
+# RDBMS
 - Sharding data partitioning 
 
    https://www.digitalocean.com/community/tutorials/understanding-database-sharding
