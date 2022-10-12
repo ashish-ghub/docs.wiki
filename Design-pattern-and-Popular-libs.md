@@ -12,6 +12,12 @@
     take the parts that vary and encapsulate them, so that later you can alter or extend the parts that vary without affecting those that don’t.
 - 3. Favor composition over inheritance :  HAS-A can be better than IS-A
 
+Some more principal : 
+- Don't Repeat Yourself (DRY) : The DRY principle is stated as "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system".
+- Curly's Law - Do One Thing
+- Keep It Simple Stupid (KISS)
+
+ https://workat.tech/machine-coding/tutorial/software-design-principles-dry-yagni-eytrxfhz1fla
 
 **SOLID Design principles**
  
