@@ -217,11 +217,10 @@ Both ObjectInputStream and ObjectOutputStream are high level classes that extend
 
 The most important method in ObjectOutputStream is:
 
-public final void writeObject(Object o) throws IOException;
+- public final void writeObject(Object o) throws IOException;
 This method takes a serializable object and converts it into a sequence (stream) of bytes. Similarly, the most important method in ObjectInputStream is:
 
-public final Object readObject() 
-  throws IOException, ClassNotFoundException;
+- public final Object readObject() throws IOException, ClassNotFoundException;
 This method can read a stream of bytes and convert it back into a Java object. It can then be cast back to the original object.
 
 Let's illustrate serialization with a Person class. **Note that static fields belong to a class (as opposed to an object) and are not serialized. Also, note that we can use the keyword transient to ignore class fields during serialization**:
@@ -239,24 +238,19 @@ Let's illustrate serialization with a Person class. **Note that static fields be
 The test below shows an example of saving an object of type Person to a local file, and then reading the value back in:
 
      @Test 
-     public void whenSerializingAndDeserializing_ThenObjectIsTheSame() () 
-       throws IOException, ClassNotFoundException { 
+     public void whenSerializingAndDeserializing_ThenObjectIsTheSame() throws IOException, ClassNotFoundException { 
          Person person = new Person();
          person.setAge(20);
          person.setName("Joe");
          
-         FileOutputStream fileOutputStream
-           = new FileOutputStream("yourfile.txt");
-         ObjectOutputStream objectOutputStream 
-           = new ObjectOutputStream(fileOutputStream);
+         FileOutputStream fileOutputStream = new FileOutputStream("yourfile.txt");
+         ObjectOutputStream objectOutputStream  = new ObjectOutputStream(fileOutputStream);
          objectOutputStream.writeObject(person);
          objectOutputStream.flush();
          objectOutputStream.close();
          
-         FileInputStream fileInputStream
-           = new FileInputStream("yourfile.txt");
-         ObjectInputStream objectInputStream
-           = new ObjectInputStream(fileInputStream);
+         FileInputStream fileInputStream = new FileInputStream("yourfile.txt");
+         ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
          Person p2 = (Person) objectInputStream.readObject();
          objectInputStream.close(); 
       
@@ -267,7 +261,6 @@ The test below shows an example of saving an object of type Person to a local fi
 We used ObjectOutputStream for saving the state of this object to a file using FileOutputStream. The file “yourfile.txt” is created in the project directory. This file is then loaded using FileInputStream. ObjectInputStream picks this stream up and converts it into a new object called p2.
 
 Finally, we'll test the state of the loaded object, and ensure it matches the state of the original object.
-
 
 
 Note that we have to explicitly cast the loaded object to a Person type.
@@ -289,7 +282,6 @@ If one of the fields in a serializable object consists of an array of objects, t
 
 3.2. Serial Version UID
 The JVM associates a version (long) number with each serializable class. We use it to verify that the saved and loaded objects have the same attributes, and thus are compatible on serialization.
-
 
 
 Most IDEs can generate this number automatically, and it's based on the class name, attributes, and associated access modifiers. Any changes result in a different number, and can cause an InvalidClassException.
