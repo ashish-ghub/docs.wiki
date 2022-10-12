@@ -514,6 +514,13 @@ Must read blogs om Serialization:
 https://www.digitalocean.com/community/tutorials/serialization-in-java#serialization-with-inheritance
 
 
+### Java Non blocking IO
+
+- https://anmolsehgal.medium.com/non-blocking-io-java-nio-b18e53a92bad
+- https://www.geeksforgeeks.org/difference-between-java-io-and-java-nio/
+- https://www.baeldung.com/java-io-vs-nio
+
+
 
 ---------------------------------------------
 # Java useful tools & Libs;
