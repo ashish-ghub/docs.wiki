@@ -17,6 +17,7 @@
 - [Circuit Breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
 
 - [Saga-pattern](https://www.baeldung.com/cs/saga-pattern-microservices)
+    [Distributed Transaction good video] (https://www.youtube.com/watch?v=S4FnmSeRpAY)
 - [Service mesh](https://www.nginx.com/blog/what-is-a-service-mesh/)
 - [API Gateway](https://www.nginx.com/learn/api-gateway)
 
