@@ -1,7 +1,7 @@
 # Architecture 
 
 - [newsletters must read](https://memilavi.com/newsletters)
-- [Exploring architecture building game] (https://www.infoq.com/articles/exploring-architecture-building-game/)
+- [Exploring architecture building game](https://www.infoq.com/articles/exploring-architecture-building-game/)
 - [minimum-viable-architecture](https://www.infoq.com/articles/minimum-viable-architecture/)
 
 # System Design : 
