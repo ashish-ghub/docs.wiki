@@ -114,7 +114,7 @@ Exception is the superclass of all checked exceptions whereas RuntimeException i
 
 Checked exceptions are error scenarios that require to be handled in the code, or else you will get compile time error. For example, if you use FileReader to read a file, it throws FileNotFoundException and we must catch it in the try-catch block or throw it again to the caller method. Unchecked exceptions are mostly caused by poor programming, for example, NullPointerException when invoking a method on an object reference without making sure that it’s not null. For example, I can write a method to remove all the vowels from the string. It’s the caller’s responsibility to make sure not to pass a null string. I might change the method to handle these scenarios but ideally, the caller should take care of this.
 
-5. Basic notes
+**5. Basic notes**
 -  A java file can have one public class and and other non public external class(s) without access specifier (i.e. default access specifier)
 -  A Java class can have public structure like interface, enum , class  
 -  Abstract class does not need to implement interface method it can be done by class extending abstract class
@@ -182,6 +182,14 @@ public class BasicTest implements Task<String>{
     }
 
 }
+
+
+**6. String vs StringBuffer vs StringBuilder**
+
+String is immutable whereas StringBuffer and StringBuilder are mutable classes.
+StringBuffer is thread-safe and synchronized whereas StringBuilder is not. That’s why StringBuilder is faster than StringBuffer.
+String concatenation operator (+) internally uses StringBuffer or StringBuilder class.
+For String manipulations in a non-multi threaded environment, we should use StringBuilder else use StringBuffer class
 
 
 **Coupling  and Cohesion** 
