@@ -314,6 +314,18 @@ Here, not only the code is correct, it's also cleaner and much shorter.
 
 
 
+public class ListHelper<E> {
+public List<E> list =
+Collections.synchronizedList(new ArrayList<E>());
+...
+public synchronized boolean putIfAbsent(E x) {
+boolean absent = !list.contains(x);
+if (absent)
+list.add(x);
+return absent;
+}
+
+
 - ArrayList Vs CopyOnWriteArray 
 
 Both ArrayList and CopyOnWriteArray implement List interface. But There are lots of differences between ArrayList and CopyOnWriteArrayList:
