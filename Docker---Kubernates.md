@@ -32,14 +32,17 @@ few useful command for docker :
 
 # Kubernates:
 
- 
 **1. Kubernetes best practices**
 
 https://cloud.google.com/blog/products/containers-kubernetes/your-guide-kubernetes-best-practices
    
-**2. Commands : 
+**2. Commands :**
 
 https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands
+
+**3. Kubernetes articles**
+
+https://dzone.com/articles/five-myths-of-kubernetes
 
 
 ## Trouble shooting : 
