@@ -25,3 +25,12 @@ https://medium.com/@.midi/java-interview-series-security-826436fbd272
 
 - container-security
 https://www.paloaltonetworks.com/cyberpedia/what-is-container-security
+
+**- DDOS attacks:**
+  https://www.imperva.com/learn/ddos/syn-flood/
+
+  https://www.cloudflare.com/learning/ddos/syn-flood-ddos-attack/
+
+**- SSL**
+
+https://www.imperva.com/learn/performance/cdn-and-ssl-tls/
