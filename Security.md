@@ -27,6 +27,9 @@ https://medium.com/@.midi/java-interview-series-security-826436fbd272
 https://www.paloaltonetworks.com/cyberpedia/what-is-container-security
 
 **- DDOS attacks:**
+
+  https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/mitigation-techniques.html
+
   https://www.imperva.com/learn/ddos/syn-flood/
 
   https://www.cloudflare.com/learning/ddos/syn-flood-ddos-attack/
