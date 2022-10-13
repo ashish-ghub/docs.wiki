@@ -8,7 +8,9 @@ https://ponyfoo.com/articles/json-web-tokens-vs-session-cookies
 - SSL
 https://deliciousbrains.com/ssl-certificate-authority-for-local-https-development/
 
-
+- [oauth2 vs jwt](https://supertokens.com/blog/oauth-vs-jwt)
+- [oauth2 vs session-management](https://supertokens.com/blog/oauth-2-vs-session-management)
+- [Best way to manage user sessions](https://supertokens.com/blog/the-best-way-to-securely-manage-user-sessions)
 
 ---------------------------------------------------------------
 
