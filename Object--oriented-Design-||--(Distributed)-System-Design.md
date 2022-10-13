@@ -1,3 +1,8 @@
+# Architecture 
+
+- [newsletters must read](https://memilavi.com/newsletters)
+
+
 # System Design : 
  
 - https://github.com/donnemartin/system-design-primer/tree/master/solutions/system_design
