@@ -520,6 +520,21 @@ https://www.digitalocean.com/community/tutorials/serialization-in-java#serializa
 - https://www.geeksforgeeks.org/difference-between-java-io-and-java-nio/
 - https://www.baeldung.com/java-io-vs-nio
 
+----------------------------------------------------
+
+#Java internals, JVM
+
+- Memory model : 
+   - https://www.youtube.com/watch?v=qADk_tj4wY8
+   - https://shipilev.net/blog/2014/safe-public-construction/
+
+- Java Spec: 
+   - https://docs.oracle.com/javase/specs/
+
+- Other good article : 
+  https://shipilev.net/
+
+
 
 
 ---------------------------------------------
