@@ -255,8 +255,12 @@ Strategy lets the algorithm vary independently from clients that use it.
 
 - logic for object creation needs to encapsulated, as remove code duplication , central place to manage and in future if need to add new Implementation type only one place to change , client logic remains same
 
+- Ref: https://refactoring.guru/design-patterns/factory-method
+
 
 **3. Abstract Factory:** 
+
+Abstract Factory is a creational design pattern that lets you produce families of related objects without specifying their concrete classes
 
 
 -----------------------------------------------------------------------------------------------------------
