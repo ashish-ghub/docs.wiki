@@ -73,9 +73,9 @@ https://komodor.com/learn/how-to-fix-oomkilled-exit-code-137/
 
 -  To enable access logs on spring boot based running container without code change and rebuild of image 
 
-kubectl set env deployment/eaa-platform-oauth2-pm -c eaa-platform-oauth2 SERVER_TOMCAT_ACCESSLOG_ENABLED=true
+kubectl set env deployment/platform-oauth2-server -c platform-oauth2 SERVER_TOMCAT_ACCESSLOG_ENABLED=true
 
 - to enable headers to log in access log file 
 
-kubectl set env deployment/eaa-platform-oauth2-pm -c eaa-platform-oauth2 SERVER_TOMCAT_ACCESSLOG_PATTERN='%{X-Forwarded-Proto}i %{X-Forwarded-Prefix}i %{X-Forwarded-Ssl}i %{X-Forwarded-Host}i %{X-Forwarded-Port}i %h %l %u %t "%r" %s %b'
+kubectl set env deployment/platform-oauth2-server -c platform-oauth2 SERVER_TOMCAT_ACCESSLOG_PATTERN='%{X-Forwarded-Proto}i %{X-Forwarded-Prefix}i %{X-Forwarded-Ssl}i %{X-Forwarded-Host}i %{X-Forwarded-Port}i %h %l %u %t "%r" %s %b'
 
