@@ -5,22 +5,22 @@ https://docs.docker.com/engine/reference/builder/
 
 few useful command for docker :
 
-- 1) install and run redis standalone in docker desktop 
+**1)** install and run redis standalone in docker desktop 
 
-**docker run --name my-redis -p 6379:6379 -d redis**
+        **docker run --name my-redis -p 6379:6379 -d redis**
 
-- 2) Because of security and keeping docker image small in size we keep very light version of operating system base image so to debug we need some of the linux command on issue container how to do that :  
+**2)** Because of security and keeping docker image small in size we keep very light version of operating system base image so to debug we need some of the linux command on issue container how to do that :  
 
-- 2a) find binary at bastion host
+ - 2a) find binary at bastion host
       $> which netstat 
       $> /usr/bin/netstat
 
-- 2b) copy binaries from bastion host to issue container 
+ - 2b) copy binaries from bastion host to issue container 
 
 
 ~/environment $ kubectl cp /usr/bin/netstat <pod name here>:/opt/com/script -c <container name>
 
-- 2c) run command 
+ - 2c) run command 
   
 /opt/com/script> ./netstat -nlp | grep :5556
 
