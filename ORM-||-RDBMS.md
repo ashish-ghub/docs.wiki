@@ -21,3 +21,7 @@
   https://www.freecodecamp.org/news/database-indexing-at-a-glance-bb50809d48bd/ 
 
   https://medium.com/must-know-computer-science/system-design-indexes-f6ad3de9925d
+
+- Transaction management :- good doc:
+
+   https://docs.oracle.com/cd/B19306_01/server.102/b14220/consist.htm#i5702
