@@ -33,5 +33,7 @@ lock management :
 -----------------
 
 http://www.dba-oracle.com/t_locked_rows_user_locks.htm
+
 http://www.dba-oracle.com/t_row_locks_vs_table_locks.htm
+
 http://www.dba-oracle.com/t_deadlock.htm
