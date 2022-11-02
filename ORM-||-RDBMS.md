@@ -25,3 +25,13 @@
 - Transaction management :- good doc:
 
    https://docs.oracle.com/cd/B19306_01/server.102/b14220/consist.htm#i5702
+-------------------
+
+Oracle:
+
+lock management : 
+-----------------
+
+http://www.dba-oracle.com/t_locked_rows_user_locks.htm
+http://www.dba-oracle.com/t_row_locks_vs_table_locks.htm
+http://www.dba-oracle.com/t_deadlock.htm
