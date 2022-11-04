@@ -28,6 +28,27 @@
 - [API Gateway](https://www.nginx.com/learn/api-gateway)
 
 
+
+ **[Making Your Microservices Resilient and Fault Tolerant](https://dzone.com/articles/making-your-microservices-resilient-and-fault-tole-1)**
+
+  Identify Failure Scenarios
+
+  Avoid Cascading Failures
+  In a nutshell — Do not hammer a service with additional requests which is already down. Please give the service time to recover.
+  
+  Avoid Single Points of Failure
+
+ Handle Failures Gracefully and Allow for Fast Degradation
+
+What Are the Design Patterns to Ensure Service Resiliency?
+
+Circuit Breaker Pattern, Retry Design Pattern,  Timeout Design Pattern
+
+
+
+----------------------------------------------
+
+
 https://medium.com/design-microservices-architecture-with-patterns
 
 https://medium.com/design-microservices-architecture-with-patterns/service-registry-pattern-75f9c4e50d09
