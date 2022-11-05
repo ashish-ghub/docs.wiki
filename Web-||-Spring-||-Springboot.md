@@ -154,8 +154,13 @@ https://www.mygreatlearning.com/blog/spring-boot-interview-questions/
 
 ----------------------------------------------------------------------------------------------------------------
 
-# Spring flux
+## Spring flux
 
 - https://docs.spring.io/spring-framework/docs/current/reference/html/web-reactive.html#webflux
 - https://www.reactive-streams.org/
 - https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/Flow.html
+
+
+## Spring elastic integration:
+
+https://reflectoring.io/spring-boot-elasticsearch/
