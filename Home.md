@@ -101,13 +101,17 @@ What is issue with this below code ?
           }
        }
 
-
+-------------------------------------------
 **Trouble shooting **
 
 - Deadlock identification, mitigations
 - Application slow analysis
 - Memory leaks identification
 - what you do to remote debug a docker running container 
+
+
+[performance issue troubleshooting](https://docs.oracle.com/cd/E19261-01/820-2768/gehxm/index.html)
+
 
 
 -XX:+**HeapDumpOnOutOfMemoryError** -**XX:HeapDumpPath**=/opt/com/data/heapdump/heapdump-reporter-pm-23-9ptwc.dump -XX:InitialHeapSize=14000000000 -XX:MaxHeapSize=14000000000 -XX:+PrintCommandLineFlags -XX:+PrintGC -XX:+PrintGCApplicationConcurrentTime -XX:+PrintGCApplicationStoppedTime -XX:+PrintGCDateStamps -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintHeapAtGC -XX:+PrintSafepointStatistics -XX:+PrintTenuringDistribution -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseParallelGC
