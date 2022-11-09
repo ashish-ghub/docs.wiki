@@ -31,19 +31,21 @@
 
  **[Making Your Microservices Resilient and Fault Tolerant](https://dzone.com/articles/making-your-microservices-resilient-and-fault-tole-1)**
 
-  Identify Failure Scenarios
+ 1. Identify Failure Scenarios
 
-  Avoid Cascading Failures
+ 2. Avoid Cascading Failures
   In a nutshell — Do not hammer a service with additional requests which is already down. Please give the service time to recover.
   
-  Avoid Single Points of Failure
+ 3. Avoid Single Points of Failure
 
- Handle Failures Gracefully and Allow for Fast Degradation
+ 4. Handle Failures Gracefully and Allow for Fast Degradation
 
-What Are the Design Patterns to Ensure Service Resiliency?
+ 5. What Are the Design Patterns to Ensure Service Resiliency?
 
-Circuit Breaker Pattern, Retry Design Pattern,  Timeout Design Pattern
+    Circuit Breaker Pattern, Retry Design Pattern,  Timeout Design Pattern
 
+
+**[Database per Service Or Shared Db](https://www.baeldung.com/cs/microservices-db-design)**
 
 
 ----------------------------------------------
