@@ -46,3 +46,4 @@ https://www.imperva.com/learn/performance/cdn-and-ssl-tls/
 
 - https://infosecwriteups.com/how-i-got-10-000-from-github-for-bypassing-filtration-of-html-tags-db31173c8b37
 - https://weekly.infosecwriteups.com/
+- https://www.youtube.com/c/HackerOneTV
