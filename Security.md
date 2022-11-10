@@ -40,3 +40,9 @@ https://www.paloaltonetworks.com/cyberpedia/what-is-container-security
 **- SSL**
 
 https://www.imperva.com/learn/performance/cdn-and-ssl-tls/
+
+
+**Attacks and bounty:**
+
+- https://infosecwriteups.com/how-i-got-10-000-from-github-for-bypassing-filtration-of-html-tags-db31173c8b37
+- https://weekly.infosecwriteups.com/
