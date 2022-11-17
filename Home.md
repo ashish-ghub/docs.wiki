@@ -3,8 +3,12 @@
 
 https://github.com/wuyichen24
 
+
 **Java:**
 ## https://github.com/learning-zone/java-interview-questions
+
+**Trouble shooting thread dumps**
+https://www.baeldung.com/java-analyze-thread-dumps
 
 **java 8**
 
