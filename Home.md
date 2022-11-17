@@ -8,7 +8,9 @@ https://github.com/wuyichen24
  - https://github.com/learning-zone/java-interview-questions
 
 **Trouble shooting thread dumps**
-https://www.baeldung.com/java-analyze-thread-dumps
+- https://www.baeldung.com/java-analyze-thread-dumps
+- [New info in java stack from jdk11 onwards](https://bugs.openjdk.org/browse/JDK-8200720)
+- http://www.mastertheboss.com/java/how-to-inspect-a-thread-dump-like-a-pro/
 
 **java 8**
 
