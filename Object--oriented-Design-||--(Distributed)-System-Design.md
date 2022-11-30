@@ -29,6 +29,8 @@
 
 
 
+ **[Designing microservices architecture for failure](https://blog.risingstack.com/designing-microservices-architecture-for-failure/) Must Read !!!**
+
  **[Making Your Microservices Resilient and Fault Tolerant](https://dzone.com/articles/making-your-microservices-resilient-and-fault-tole-1)**
 
  1. Identify Failure Scenarios
