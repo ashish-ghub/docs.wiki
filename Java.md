@@ -207,6 +207,8 @@ Code is likely to be less reusable in alternative contexts.
 Complexity is high. (It's hard to figure out what belongs where and why.)
 As a consequence, you should minimize coupling and maximize cohesion when designing your modules.
 
+**java-weak-reference**
+https://www.baeldung.com/java-weak-reference
 
 ## Serialization:
 
