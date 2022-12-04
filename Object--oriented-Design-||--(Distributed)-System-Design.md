@@ -15,7 +15,7 @@
 # Domain Driven Design:
 
 - [Bounded-Contexts](https://www.baeldung.com/java-modules-ddd-bounded-contexts)
-
+- [ddd-aggregates](https://www.baeldung.com/spring-persisting-ddd-aggregates)
 
  ## pattern-microservices
 
