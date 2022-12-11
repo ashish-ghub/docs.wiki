@@ -52,6 +52,7 @@ https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands
 
 https://dzone.com/articles/five-myths-of-kubernetes
 
+**4. [Docker Compose File to Kubernetes Resources](https://kubernetes.io/docs/tasks/configure-pod-container/translate-compose-kubernetes/)**
 
 ## Trouble shooting : 
 
