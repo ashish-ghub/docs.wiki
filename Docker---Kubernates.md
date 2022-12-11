@@ -25,6 +25,14 @@ few useful command for docker :
 /opt/com/script> ./netstat -nlp | grep :5556
 
 
+****3. kafka-docker-setup****
+https://www.baeldung.com/ops/kafka-docker-setup
+
+**4. UBI images:**
+
+- https://www.redhat.com/en/blog/introducing-red-hat-universal-base-image
+- https://developer.ibm.com/learningpaths/universal-application-image/
+
 --------------------------------------------------------------------
 
 **1. https://spring.io/guides/topicals/spring-boot-docker/**
