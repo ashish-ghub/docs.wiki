@@ -7,6 +7,7 @@
 
 https://portswigger.net/web-security/oauth/grant-types
 
+- [ID Tokens vs Access Tokens](https://auth0.com/blog/id-token-access-token-what-is-the-difference)
 
 ### Spring security : 
 https://docs.spring.io/spring-security/reference/servlet/exploits/index.html
