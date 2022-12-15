@@ -1,7 +1,8 @@
 # Web:
 
-- Session and JWT:
-https://machinesaredigging.com/2013/10/29/how-does-a-web-session-work/
+**Session and JWT:**
+- [how-does-a-web-session-work](https://machinesaredigging.com/2013/10/29/how-does-a-web-session-work/)
+- [ID Tokens vs Access Tokens](https://auth0.com/blog/id-token-access-token-what-is-the-difference)
 
 https://ponyfoo.com/articles/json-web-tokens-vs-session-cookies
 
