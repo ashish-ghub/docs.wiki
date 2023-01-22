@@ -12,3 +12,8 @@ https://www.youtube.com/watch?v=2RfBHqDWa60
 https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html
 
 
+----------------------------------------------------------------------
+
+#Kafka :
+
+[Video Tutorial for kafka](https://developer.confluent.io/learn-kafka/)
