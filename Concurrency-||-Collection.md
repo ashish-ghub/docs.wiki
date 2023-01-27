@@ -52,6 +52,41 @@ Some examples of operations that would leverage the async nature of Future are:
 2. manipulating large data structures (big data)
 3. remote method calls (downloading files, HTML scrapping, web services).
 
+Sample:
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class CacheLoader {
+
+    private ExecutorService executor = Executors.newSingleThreadExecutor();
+
+    public Future<Cache> loadCache() {
+        return executor.submit(() -> {
+            // Perform the time-consuming task of loading the cache
+            Cache cache = new Cache();
+            // load data into cache here
+            return cache;
+        });
+    }
+
+    public static void main(String[] args) throws Exception {
+        CacheLoader cacheLoader = new CacheLoader();
+        Future<Cache> cacheFuture = cacheLoader.loadCache();
+
+        // Do other tasks while the cache is loading
+        // ...
+
+        // Retrieve the cache when it's ready
+        Cache cache = cacheFuture.get();
+
+        // Use the cache
+        // ...
+     }
+  }
+
+
 
 **Java 8 LongAdders: The Right Way To Manage Concurrent Counters:**
 
