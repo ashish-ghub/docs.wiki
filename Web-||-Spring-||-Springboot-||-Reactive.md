@@ -143,7 +143,11 @@ The solution makes it easy to share session data between services in the cloud w
 **@ConfigurationProperties vs. @Value**
 
 The @Value annotation is a core container feature, and it does not provide the same features as type-safe configuration properties. The following table summarizes the features that are supported by @ConfigurationProperties and @Value:
+------------------------
 
+**Spring-boot-memory-performance**
+
+https://spring.io/blog/2015/12/10/spring-boot-memory-performance
 
 ------------------------
 
