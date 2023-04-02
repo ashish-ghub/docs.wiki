@@ -1,4 +1,8 @@
 
+**dsa-interviews-java**
+ https://www.scaler.com/topics/course/dsa-interviews-java/video/539/
+
+
 ### LinkedList:( Java implementation java.util.LinkedList)
 
 https://www.geeksforgeeks.org/what-is-linked-list
