@@ -34,7 +34,7 @@ https://www.baeldung.com/ops/kafka-docker-setup
 - https://developer.ibm.com/learningpaths/universal-application-image/
 
 
-***5. Helm:***
+**5. Helm:**
 https://www.youtube.com/watch?v=x77NzZxj670&list=PLSwo-wAGP1b8svO5fbAr7ko2Buz6GuH1g
 --------------------------------------------------------------------
 
