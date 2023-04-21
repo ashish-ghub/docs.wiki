@@ -35,7 +35,8 @@ https://www.baeldung.com/ops/kafka-docker-setup
 
 
 **5. Helm:**
-https://www.youtube.com/watch?v=x77NzZxj670&list=PLSwo-wAGP1b8svO5fbAr7ko2Buz6GuH1g
+
+- https://www.youtube.com/watch?v=x77NzZxj670&list=PLSwo-wAGP1b8svO5fbAr7ko2Buz6GuH1g
 --------------------------------------------------------------------
 
 **1. https://spring.io/guides/topicals/spring-boot-docker/**
