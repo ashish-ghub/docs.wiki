@@ -1,46 +1,63 @@
 Java 8 introduced several important functional interfaces in the java.util.function package that serve as the building blocks for functional programming and lambda expressions. Here are the main functional interfaces provided by Java 8:
 
-Consumer:
+**Consumer:**
 
 Interface: Consumer<T>
 Represents an operation that accepts a single input argument and returns no result.
-Contains the void accept(T t) method.
-Predicate:
+Contains the method.
+**void accept(T t)**
 
-Interface: Predicate<T>
+
+**Predicate:**
+
+Interface: **Predicate<T>**
 Represents a boolean-valued function that takes an argument of type T and returns a boolean.
-Contains the boolean test(T t) method.
-Function:
+Contains the method **boolean test(T t)** 
 
-Interface: Function<T, R>
+
+**Function:**
+
+Interface: **Function<T, R>**
 Represents a function that takes an argument of type T and returns a result of type R.
-Contains the R apply(T t) method.
-Supplier:
+Contains the **R apply(T t)** method.
 
-Interface: Supplier<T>
+**Supplier:**
+
+Interface: **Supplier<T>**
+
 Represents a supplier of results (values) of type T.
-Contains the T get() method.
-UnaryOperator:
 
-Interface: UnaryOperator<T>
+Contains the method  **T get()** 
+
+**UnaryOperator:**
+
+Interface: **UnaryOperator<T>**
 Represents an operation on a single operand that produces a result of the same type as the operand.
 Extends Function<T, T>.
-BinaryOperator:
+
+
+**BinaryOperator:**
 
 Interface: BinaryOperator<T>
 Represents an operation upon two operands of the same type, producing a result of the same type as the operands.
-Extends BiFunction<T, T, T>.
-BiConsumer:
+**Extends BiFunction<T, T, T>**
+
+
+**BiConsumer:**
 
 Interface: BiConsumer<T, U>
 Represents an operation that accepts two input arguments and returns no result.
-Contains the void accept(T t, U u) method.
-BiPredicate:
+Contains the **void accept(T t, U u)** method.
+
+
+**BiPredicate:**
 
 Interface: BiPredicate<T, U>
 Represents a boolean-valued function that takes two arguments of types T and U and returns a boolean.
-Contains the boolean test(T t, U u) method.
-BiFunction:
+Contains the method **boolean test(T t, U u)** 
+
+
+**BiFunction:**
 
 Interface: BiFunction<T, U, R>
 Represents a function that takes two arguments of types T and U and returns a result of type R.
