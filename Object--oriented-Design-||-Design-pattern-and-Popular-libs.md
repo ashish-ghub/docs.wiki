@@ -1,5 +1,5 @@
 ## Design pattern
-
+- https://www.youtube.com/watch?v=NU_1StN5Tkk ( basic of object oriented concept and 2 design pattern) 
 - https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
 - https://ronnieschaniel.medium.com/object-oriented-design-patterns-explained-using-practical-examples-84807445b092
 
