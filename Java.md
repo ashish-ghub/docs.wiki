@@ -528,7 +528,8 @@ https://www.digitalocean.com/community/tutorials/serialization-in-java#serializa
 ----------------------------------------------------
 
 ### Java release, internals, JVM
-- java features:
+- java features releases:
+   - https://www.oracle.com/java/technologies/javase/8-whats-new.html
    - https://www.oracle.com/java/technologies/javase/9-relnotes.html
    - https://www.oracle.com/java/technologies/javase/10-relnote-issues.html#NewFeature
    - https://www.oracle.com/java/technologies/javase/11-relnote-issues.html#NewFeature
@@ -537,7 +538,12 @@ https://www.digitalocean.com/community/tutorials/serialization-in-java#serializa
    - https://www.oracle.com/java/technologies/javase/14-relnote-issues.html
    - https://www.oracle.com/java/technologies/javase/15-relnote-issues.html
    - https://www.oracle.com/java/technologies/javase/16-relnote-issues.html
+
    - https://www.oracle.com/java/technologies/javase/17-relnote-issues.html
+       1) JEP 409: Sealed Classes: https://openjdk.org/jeps/409
+       2) JEP 406: Pattern Matching for switch (Preview) : https://openjdk.org/jeps/406
+       3) JEP 412: Foreign Function & Memory API (Incubator): https://openjdk.org/jeps/412
+
    - https://www.oracle.com/java/technologies/javase/18-relnote-issues.html
    - https://www.oracle.com/java/technologies/javase/19-relnote-issues.html
    - https://www.oracle.com/java/technologies/javase/20-relnote-issues.html
