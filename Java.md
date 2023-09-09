@@ -527,7 +527,21 @@ https://www.digitalocean.com/community/tutorials/serialization-in-java#serializa
 
 ----------------------------------------------------
 
-#Java internals, JVM
+### Java release, internals, JVM
+- java features:
+   - https://www.oracle.com/java/technologies/javase/9-relnotes.html
+   - https://www.oracle.com/java/technologies/javase/10-relnote-issues.html#NewFeature
+   - https://www.oracle.com/java/technologies/javase/11-relnote-issues.html#NewFeature
+   - https://www.oracle.com/java/technologies/javase/12-relnote-issues.html#NewFeature
+   - https://www.oracle.com/java/technologies/javase/13-relnote-issues.html
+   - https://www.oracle.com/java/technologies/javase/14-relnote-issues.html
+   - https://www.oracle.com/java/technologies/javase/15-relnote-issues.html
+   - https://www.oracle.com/java/technologies/javase/16-relnote-issues.html
+   - https://www.oracle.com/java/technologies/javase/17-relnote-issues.html
+   - https://www.oracle.com/java/technologies/javase/18-relnote-issues.html
+   - https://www.oracle.com/java/technologies/javase/19-relnote-issues.html
+   - https://www.oracle.com/java/technologies/javase/20-relnote-issues.html
+
 
 - Memory model : 
    - https://www.youtube.com/watch?v=qADk_tj4wY8
