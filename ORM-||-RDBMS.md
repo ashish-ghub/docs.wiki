@@ -8,6 +8,8 @@
 # RDBMS
 - Sharding data partitioning 
 
+  https://docs.oracle.com/en/database/oracle/oracle-database/19/shard/oracle-sharding-architecture-and-concepts1.html#GUID-9C13DCC4-0018-4049-94D8-70F518008504  [good oracle sharding docs must read]
+
    https://aws.amazon.com/blogs/database/sharding-with-amazon-relational-database-service/
 
    https://www.digitalocean.com/community/tutorials/understanding-database-sharding
