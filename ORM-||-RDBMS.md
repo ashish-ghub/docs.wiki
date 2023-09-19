@@ -8,9 +8,15 @@
 # RDBMS
 - Sharding data partitioning 
 
+   https://aws.amazon.com/blogs/database/sharding-with-amazon-relational-database-service/
+
    https://www.digitalocean.com/community/tutorials/understanding-database-sharding
 
    https://medium.com/must-know-computer-science/system-design-sharding-data-partitioning-b7201596aafa
+   
+   https://medium.com/slalom-build/optimistically-locking-your-spring-boot-web-services-187662eb8a91
+   
+   https://www.baeldung.com/jpa-optimistic-locking
 
 - Partitioning types
 
