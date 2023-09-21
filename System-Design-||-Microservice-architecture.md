@@ -12,6 +12,31 @@
 
 - https://github.com/wuyichen24/system-design-knowledge
 
+
+**Want to learn system design, focus on the following fundamentals:**
+ 
+1- Database
+ACID, Data Partitioning and Sharding, SQL vs. NoSQL - https://lnkd.in/gaXpCD_f
+
+2- Proxies, Load Balancer, API Gateway
+Forward vs Reverse Proxies - https://lnkd.in/gfzyT42k
+
+3- Messaging Systems
+Queues, Pub-Sub - https://lnkd.in/gJjfRs3k
+
+4- API
+REST vs. GraphQL vs. gRPC - https://lnkd.in/gwhq6XCZ
+
+5- Replication
+Synchronous vs. Asynchronous vs. Semi-synchronous replication - https://lnkd.in/g3bp5cfD
+
+6- Caching
+Cache Replacement Policies, Cache Invalidation Strategies, CDN - https://lnkd.in/gMSr8wTg
+
+7- CAP and PACELC Theorems - https://lnkd.in/gDWwbu9q
+
+
+
 # Domain Driven Design:
 
 - [Bounded-Contexts](https://www.baeldung.com/java-modules-ddd-bounded-contexts)
