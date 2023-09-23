@@ -1,5 +1,8 @@
+On Architecture: 
+
 * https://aws.amazon.com/architecture
 * https://aws.amazon.com/solutions
+* https://www.primevideotech.com/video-streaming/scaling-up-the-prime-video-audio-video-monitoring-service-and-reducing-costs-by-90
 * https://d1.awsstatic.com/architecture-diagrams/ArchitectureDiagrams/svoc_data_platform_travel_ra.pdf?did=wp_card&trk=wp_card
 
 
