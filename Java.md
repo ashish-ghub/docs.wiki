@@ -549,7 +549,8 @@ https://www.digitalocean.com/community/tutorials/serialization-in-java#serializa
    - https://www.oracle.com/java/technologies/javase/20-relnote-issues.html
 
    - https://www.oracle.com/java/technologies/javase/21-relnote-issues.html 
-
+  
+ Main features:
    1. Record Patterns [See JEP 440](https://openjdk.org/jeps/440)
 
 Enhance the Java programming language with record patterns to deconstruct record values. Record patterns and type patterns can be nested to enable a powerful, declarative, and composable form of data navigation and processing.
