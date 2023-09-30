@@ -270,7 +270,7 @@ Abstract Factory is a creational design pattern that lets you produce families o
 https://www.tutorialspoint.com/object_oriented_analysis_design/index.htm
 
 ------------------------------
-- **DDD (domain driven design)**
+## DDD (domain driven design)
 
 - [microservice based DD great example](https://github.com/mploed/ddd-with-spring)
 - [DDD by example must see](https://github.com/ddd-by-examples/)
@@ -340,7 +340,7 @@ https://guava.dev/releases/17.0/api/docs/com/google/common/cache/CacheBuilder.ht
 
 
 
-
+## Examples
 -------------------
 Decorator design pattern 
 -----------------------------
