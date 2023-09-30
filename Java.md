@@ -550,26 +550,29 @@ https://www.digitalocean.com/community/tutorials/serialization-in-java#serializa
 
    - https://www.oracle.com/java/technologies/javase/21-relnote-issues.html 
   
- Main features:
-   1. Record Patterns [See JEP 440](https://openjdk.org/jeps/440)
+      Main features jdk 21 :
+        1. Record Patterns [See JEP 440](https://openjdk.org/jeps/440)
 
-Enhance the Java programming language with record patterns to deconstruct record values. Record patterns and type patterns can be nested to enable a powerful, declarative, and composable form of data navigation and processing.
+          Enhance the Java programming language with record patterns to deconstruct record values. Record patterns and type patterns can be nested to 
+          enable a powerful, declarative, and composable form of data navigation and processing.
 
-   2. Pattern Matching for switch [See JEP 441](https://openjdk.org/jeps/441)
+       2. Pattern Matching for switch [See JEP 441](https://openjdk.org/jeps/441)
 
-Enhance the Java programming language with pattern matching for switch expressions and statements. Extending pattern matching to switch allows an expression to be tested against a number of patterns, each with a specific action, so that complex data-oriented queries can be expressed concisely and safely.
+           Enhance the Java programming language with pattern matching for switch expressions and statements. Extending pattern matching to switch 
+           allows an expression to be tested against a number of patterns, each with a specific action, so that complex data-oriented queries can be 
+           expressed concisely and safely.
 
-   3. Virtual Threads [See JEP 444](https://openjdk.org/jeps/444)
+       3. Virtual Threads [See JEP 444](https://openjdk.org/jeps/444)
 
-Introduce virtual threads to the Java Platform. Virtual threads are lightweight threads that dramatically reduce the effort of writing, maintaining, and observing high-throughput concurrent applications.
+           Introduce virtual threads to the Java Platform. Virtual threads are lightweight threads that dramatically reduce the effort of writing, maintaining, and observing high-throughput concurrent applications.
 
-   4. Sequenced Collections [See JEP 431](https://openjdk.org/jeps/431)
+       4. Sequenced Collections [See JEP 431](https://openjdk.org/jeps/431)
 
-Introduce new interfaces to represent collections with a defined encounter order. Each such collection has a well-defined first element, second element, and so forth, up to the last element. It also provides uniform APIs for accessing its first and last elements, and for processing its elements in reverse order.
+           Introduce new interfaces to represent collections with a defined encounter order. Each such collection has a well-defined first element, second element, and so forth, up to the last element. It also provides uniform APIs for accessing its first and last elements, and for processing its elements in reverse order.
 
-  5. Generational ZGC [See JEP 439](https://openjdk.org/jeps/439)
+       5. Generational ZGC [See JEP 439](https://openjdk.org/jeps/439)
 
-Improve application performance by extending the Z Garbage Collector ([ZGC](https://openjdk.org/jeps/377)) to maintain separate [generations](https://en.wikipedia.org/wiki/Tracing_garbage_collection#Generational_GC_(ephemeral_GC)) for young and old objects. This will allow ZGC to collect young objects — which tend to die young — more frequently.
+          Improve application performance by extending the Z Garbage Collector ([ZGC](https://openjdk.org/jeps/377)) to maintain separate [generations](https://en.wikipedia.org/wiki/Tracing_garbage_collection#Generational_GC_(ephemeral_GC)) for young and old objects. This will allow ZGC to collect young objects — which tend to die young — more frequently.
 
 -----------------------------
 
