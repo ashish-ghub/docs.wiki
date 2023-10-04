@@ -86,7 +86,9 @@ public class CacheLoader {
      }
   }
 
+***
 
+**[java8 -completablefuture useful article must read](https://reflectoring.io/java-completablefuture/)**
 
 **Java 8 LongAdders: The Right Way To Manage Concurrent Counters:**
 
