@@ -1,5 +1,8 @@
 # Architecture 
-
+- [This is My Architecture by Amazon Web Services](https://youtube.com/playlist?list=PLhr1KZpdzukdeX8mQ2qO73bg6UKQHYsHb)
+- [Linkedin blog on desing](https://www.linkedin.com/newsletters/systems-that-scale-6879018679527321600/)
+- [Distributed System Playlist MIT OCW](https://youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB)
+- [Gaurav Sen's System Design Playlist](https://youtube.com/playlist?list=PLMCXHnjXnTnvo6alSjVkgxV-VH6EPyvoX)
 - [newsletters must read](https://memilavi.com/newsletters)
 - [Exploring architecture building game](https://www.infoq.com/articles/exploring-architecture-building-game/)
 - [minimum-viable-architecture](https://www.infoq.com/articles/minimum-viable-architecture/)
