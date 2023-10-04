@@ -172,23 +172,23 @@ However you need to make defensive copies of mutable objects, like Date:
 
 **Choosing between synchronized and ReentrantLock**
 
-ReentrantLock is an advanced tool for situations where intrinsic locking is not practical. Use it if you need its advanced features: timed, polled, or interruptible lock acquisition, fair queueing, or non-block-structured locking. Otherwise, prefer synchronized.
+- ReentrantLock is an advanced tool for situations where intrinsic locking is not practical. Use it if you need its advanced features: timed, polled, or interruptible lock acquisition, fair queueing, or non-block-structured locking. Otherwise, prefer synchronized.
 
-ReentrantLock provides the same locking and memory semantics as intrinsic
+- ReentrantLock provides the same locking and memory semantics as intrinsic
 locking, as well as additional features such as timed lock waits, interruptible
 lock waits, fairness, and the ability to implement non-block-structured locking.
 The performance of ReentrantLock appears to dominate that of intrinsic locking,
 winning slightly on Java 6 and dramatically on Java 5.0. So why not deprecate
 synchronized and encourage all new concurrent code to use ReentrantLock?
 
-**Intrinsic locks still have significant advantages over explicit locks**.  Reentrant-
+- **Intrinsic locks still have significant advantages over explicit locks**.  Reentrant-
 Lock is definitely a more dangerous tool than synchronization; if you forget to
 wrap the unlock call in a finally block, your code will probably appear to run
 properly, but you’ve created a time bomb that may well hurt innocent bystanders.
 Save ReentrantLock for situations in which you need something ReentrantLock
 provides that intrinsic locking doesn’t.
 
-**ReentrantLock is an advanced tool for situations where intrinsic locking**
+- **ReentrantLock is an advanced tool for situations where intrinsic locking**
 **is not practical.** Use it if you need its advanced features: timed, polled,
 or interruptible lock acquisition, fair queueing, or non-block-structured
 locking. Otherwise, prefer synchronized.
@@ -210,7 +210,10 @@ locks.
 
 
 
+
 **Semaphore :  Semaphore limit the number of concurrent threads accessing a specific resource.**
+***
+
  
 Use-case : To limit the resource utilization 1) allow N no of parallel computation  or 2) allow N user to login to system
 
