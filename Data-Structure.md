@@ -55,6 +55,7 @@ source code java util:
 
 ## Binary Tree
 
+[Binary Tree Algorithms for Technical Interviews - Full Course youtube](https://www.youtube.com/watch?v=fAAZixBzIAI)
 - introduction 
 
 https://www.geeksforgeeks.org/introduction-to-binary-tree-data-structure-and-algorithm-tutorials/
@@ -70,3 +71,6 @@ https://www.geeksforgeeks.org/binary-tree-set-3-types-of-binary-tree/?ref=lbp
 - Binary tree diameter 
 
 https://www.geeksforgeeks.org/diameter-of-a-binary-tree/?ref=lbp
+
+## Graph
+[Graph Algorithms for Technical Interviews - Full Course Youtube](https://www.youtube.com/watch?v=tWVWeAqZ0WU&t=15s)
