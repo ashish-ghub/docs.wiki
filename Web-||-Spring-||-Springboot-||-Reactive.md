@@ -126,6 +126,30 @@ public class CircularDependencyB {
     }
 }
 
+-> How to create Factory for payment service to choose right service based on user selection parameter 
+
+@Service
+public class LazyPaymentServiceFactory implements PaymentServiceFactory {
+
+    @Autowired
+    @Lazy
+    private PayPalPaymentService payPalPaymentService;
+
+    @Autowired
+    @Lazy
+    private StripePaymentService stripePaymentService;
+
+    @Override
+    public PaymentService createPaymentService(String paymentServiceName) {
+        if ("paypal".equals(paymentServiceName)) {
+            return payPalPaymentService;
+        } else if ("stripe".equals(paymentServiceName)) {
+            return stripePaymentService;
+        }
+        // Handle other payment services as needed
+        throw new IllegalArgumentException("Unsupported payment service: " + paymentServiceName);
+    }
+}
 
 
 **Spring Session**: (cloud or distributed way of session management)
