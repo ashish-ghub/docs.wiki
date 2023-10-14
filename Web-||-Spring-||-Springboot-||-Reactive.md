@@ -128,8 +128,7 @@ public class CircularDependencyB {
 
 -> How to create Factory for payment service to choose right service based on user selection parameter 
 
-@Service
-public class LazyPaymentServiceFactory implements PaymentServiceFactory {
+ `@Service public class LazyPaymentServiceFactory implements PaymentServiceFactory {`
 
     @Autowired
     @Lazy
