@@ -213,6 +213,13 @@ As a consequence, you should minimize coupling and maximize cohesion when design
 **java-weak-reference**
 https://www.baeldung.com/java-weak-reference
 
+
+**What's the reason why Java doesn't allow us to do**
+private T[] elements = new T[initialCapacity]; //compilation error
+
+It's because Java's arrays (unlike generics) contain, at runtime, information about its component type. So you must know the component type when you create the array. Since you don't know what T is at runtime, you can't create the array.
+
+
 ## Serialization:
 
 https://www.oracle.com/technical-resources/articles/java/serializationapi.html
