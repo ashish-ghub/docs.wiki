@@ -211,6 +211,8 @@ lock acquisitions cannot be tied to specific stack frames, as they can with intr
 locks.
 
 
+**High performing caching**
+- https://www.alibabacloud.com/blog/java-high-performance-local-cache-practices_599804
 
 
 **Semaphore :  Semaphore limit the number of concurrent threads accessing a specific resource.**
