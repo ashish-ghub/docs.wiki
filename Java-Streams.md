@@ -63,3 +63,48 @@ Interface: BiFunction<T, U, R>
 Represents a function that takes two arguments of types T and U and returns a result of type R.
 Contains the R apply(T t, U u) method.
 These functional interfaces provide a way to work with lambda expressions and streams more effectively and expressively. They are the foundation of Java's functional programming capabilities introduced in Java 8.
+
+
+Java Optional:
+
+https://www.oracle.com/technical-resources/articles/java/java8-optional.html 
+
+Issue with null check to get some value:
+```
+String version = "UNKNOWN";
+if(computer != null){
+   Soundcard soundcard = computer.getSoundcard();
+   if(soundcard != null){
+      USB usb = soundcard.getUSB();
+        if(usb != null){
+          version = usb.getVersion();
+    }
+ }
+```
+How to fix it :
+=================
+```
+ public class Computer {
+   private Optional<Soundcard> soundcard;   
+   public Optional<Soundcard> getSoundcard() { ... }
+   ...
+ }
+
+public class Soundcard {
+  private Optional<USB> usb;
+  public Optional<USB> getUSB() { ... }
+}
+
+public class USB{
+  public String getVersion(){ ... }
+}
+```
+
+**Better code with this:**
+
+```
+String name = computer.flatMap(Computer::getSoundcard)
+                          .flatMap(Soundcard::getUSB)
+                          .map(USB::getVersion)
+                          .orElse("UNKNOWN");
+```
