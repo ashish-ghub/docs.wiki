@@ -170,7 +170,11 @@ https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.h
 
 https://codahale.com/you-cant-sacrifice-partition-tolerance/
 
+[Degrees of CAP theorem, use cases video](https://www.youtube.com/watch?v=kwCFHLbIhak&list=PLTCrU9sGyburBw9wNOHebv9SjlE4Elv5a&index=20)
+
 ![cap](https://martin.kleppmann.com/2015/05/cap-availability.png)
+
+
 
  Introduction : 
      Eric Brewer, states that any distributed data store can provide only two of the following three guarantees:
