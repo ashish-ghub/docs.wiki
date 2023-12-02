@@ -1,7 +1,11 @@
 
 **dsa-interviews-java**
- https://www.scaler.com/topics/course/dsa-interviews-java/video/539/
+ https://www.scaler.com/topics/course/dsa-beginners-java/
 
+** https://www.scaler.com/topics/course/dsa-interviews-java/video/539/ **[must go once]
+
+**trie-data-structure**
+https://www.scaler.com/topics/data-structures/trie-data-structure/
 
 ### LinkedList:( Java implementation java.util.LinkedList)
 
