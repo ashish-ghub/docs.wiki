@@ -2,7 +2,10 @@
 **dsa-interviews-java**
  https://www.scaler.com/topics/course/dsa-beginners-java/
 
-** https://www.scaler.com/topics/course/dsa-interviews-java/video/539/ **[must go once]
+[**must go once**] https://www.scaler.com/topics/course/dsa-interviews-java/video/539/ 
+
+[**DSA Blog**] https://www.scaler.com/topics/data-structures/
+
 
 **trie-data-structure**
 https://www.scaler.com/topics/data-structures/trie-data-structure/
@@ -77,4 +80,6 @@ https://www.geeksforgeeks.org/binary-tree-set-3-types-of-binary-tree/?ref=lbp
 https://www.geeksforgeeks.org/diameter-of-a-binary-tree/?ref=lbp
 
 ## Graph
-[Graph Algorithms for Technical Interviews - Full Course Youtube](https://www.youtube.com/watch?v=tWVWeAqZ0WU&t=15s)
+[Video: Graph Algorithms for Technical Interviews - Full Course Youtube](https://www.youtube.com/watch?v=tWVWeAqZ0WU&t=15s)
+
+[Article: BFS](https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/)
