@@ -83,3 +83,57 @@ https://www.geeksforgeeks.org/diameter-of-a-binary-tree/?ref=lbp
 [Video: Graph Algorithms for Technical Interviews - Full Course Youtube](https://www.youtube.com/watch?v=tWVWeAqZ0WU&t=15s)
 
 [Article: BFS](https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/)
+
+
+
+## Programing Questions:
+
+1. Sliding Window - https://lnkd.in/gu5eKzGD
+
+2. Interval Merge - https://lnkd.in/gtSsv3dA
+
+3. Island or Flood Fill - https://lnkd.in/gU6QBHyD
+
+4. Two Pointers - https://lnkd.in/g9spPPDk
+
+5. Cyclic Sort - https://lnkd.in/g9spPPDk
+
+6. In-place Reversal of a LinkedList - https://lnkd.in/g9spPPDk
+
+7. Tree Breadth-First Search - https://lnkd.in/g9spPPDk
+
+8. Tree Depth First Search - https://lnkd.in/g9spPPDk
+
+9. Two Heaps - https://lnkd.in/g9spPPDk
+
+10. Subsets - https://lnkd.in/gvdeUAPj
+
+11. Modified Binary Search - https://lnkd.in/g9spPPDk
+
+12. Bitwise XOR - https://lnkd.in/g9spPPDk
+
+13. Top ‘K’ Elements - https://lnkd.in/g9spPPDk
+
+14. K-way Merge - https://lnkd.in/gxhz9_Uh
+
+15. 0/1 Knapsack - https://lnkd.in/g9spPPDk
+
+16. Unbounded Knapsack - https://lnkd.in/g9spPPDk
+
+17. Fibonacci Numbers - https://lnkd.in/g9spPPDk
+
+18. Palindromic Subsequence - https://lnkd.in/g9spPPDk
+
+19. Longest Common Substring - https://lnkd.in/g9spPPDk
+
+20. Topological Sort - https://lnkd.in/gPE4sfcd
+
+21. Multi-threading - https://lnkd.in/g9spPPDk
+
+22. Fast & Slow Pointers - https://lnkd.in/g4_T9TWK
+
+23. Backtracking - https://lnkd.in/g9spPPDk
+
+24. Union Find - https://lnkd.in/g9spPPDk
+
+25. Monotonic Stack - https://lnkd.in/g9spPPDk
