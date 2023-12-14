@@ -1,3 +1,16 @@
+Low level design:
+
+* [Coffee machine low level design:](https://www.cs.unibo.it/~cianca/wwwpages/ids/esempi/coffee.pdf)
+
+* [Snake and Ladder Low level design](https://www.interviewbit.com/low-level-design-interview-questions/)
+
+* [Low Level Design video PL](https://www.youtube.com/watch?v=8cL9KbHS5kE&list=PLTCrU9sGybupCpY20eked6blbHI4zZ55k&index=19)
+
+* [Git low level design code](https://github.com/InterviewReady/Low-Level-Design/tree/main)
+
+
+
+
 ## Design pattern
 - https://www.youtube.com/watch?v=NU_1StN5Tkk ( basic of object oriented concept and 2 design pattern) 
 - https://www.youtube.com/playlist?list=PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc
