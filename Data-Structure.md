@@ -6,6 +6,9 @@
 
 [**DSA Blog**] https://www.scaler.com/topics/data-structures/
 
+https://shirsh94.medium.com/top-100-interview-programming-questions-that-asks-many-times-5c5bf36449ab
+
+
 
 **trie-data-structure**
 https://www.scaler.com/topics/data-structures/trie-data-structure/
