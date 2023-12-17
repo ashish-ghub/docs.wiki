@@ -1,5 +1,9 @@
 Low level design:
 
+* [Nice Git code repo multiple low level design from amazon](https://github.com/niteshkumartiwari/LLD-Practice/tree/main)
+
+* [Low level design pdf] (https://github.com/monukumar98/Crux-Jan-Live22/blob/master/Object-Oriented%20Basics%20-%20Grokking%20the%20Object%20Oriented%20Design%20Interview.pdf) 
+
 * [Coffee machine low level design:](https://www.cs.unibo.it/~cianca/wwwpages/ids/esempi/coffee.pdf)
 
 * [Snake and Ladder Low level design](https://www.interviewbit.com/low-level-design-interview-questions/)
