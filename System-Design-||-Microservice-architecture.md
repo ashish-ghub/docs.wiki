@@ -198,6 +198,11 @@ The system continues to operate despite an arbitrary number of messages being dr
 
    **ZooKeeper** is a CP system with regard to the CAP theorem. This implies that it sacrifices availability in order to achieve consistency and partition tolerance. In other words, if it cannot guarantee correct behavior it will not respond to queries.
 
+------------
+**GOOD Blogs**
+- [timeouts retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter)
+
+
 
 --------------------------------------------------------------------------------------------------
 
