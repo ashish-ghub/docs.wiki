@@ -177,7 +177,11 @@ https://spring.io/blog/2015/12/10/spring-boot-memory-performance
 ## Spring boot interview question:
 https://www.mygreatlearning.com/blog/spring-boot-interview-questions/
 
+--------------------------------------
+## Spring boot rest, JPA
 
+**Too long list of @RequestParams bind to object**
+    http://dolszewski.com/spring/how-to-bind-requestparam-to-object/#google_vignette
 
 
 ----------------------------------------------------------------------------------------------------------------
