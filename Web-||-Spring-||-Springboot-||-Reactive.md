@@ -149,7 +149,12 @@ public class CircularDependencyB {
         throw new IllegalArgumentException("Unsupported payment service: " + paymentServiceName);
     }
 }
+---------------------
+Spring boot design pattern.
+ 
+https://jackynote.medium.com/top-5-design-patterns-in-java-spring-boot-best-practices-and-examples-002c45d3d331
 
+---------------------------
 
 **Spring Session**: (cloud or distributed way of session management)
 -----------------------------------------------------------------
