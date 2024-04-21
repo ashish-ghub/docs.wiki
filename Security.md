@@ -3,9 +3,10 @@
 
 ### Oauth2 
 
-- grant-types
+- [Explain it to Me Like I’m 5: Oauth2 and OpenID](https://www.youtube.com/watch?v=5th6CSQTdpM)
+- [Enable Authentication and Authorization with Azure Active Directory and Spring Security](https://www.youtube.com/watch?v=fZKU-eS6gOg)
 
-https://portswigger.net/web-security/oauth/grant-types
+- [grant-types](https://portswigger.net/web-security/oauth/grant-types)
 
 - [ID Tokens vs Access Tokens](https://auth0.com/blog/id-token-access-token-what-is-the-difference)
 
