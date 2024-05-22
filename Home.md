@@ -44,7 +44,56 @@ https://www.interviewbit.com/linux-interview-questions/
 5. want to sort employee basis on salary
 6. add clone functionality to Employee
 7. What is concurrent hash map ? how it works ?
-8. What is the difference between thread and process ? inter thread communication  and inter-process communication
+8. What is the difference between thread and process? inter thread communication and inter-process communication
+
+
+
+9. how to implement retry basic retry mechanism  
+ 	`int maxRetries = 3;`
+	`int retryCount = 0;`
+	
+	`while (retryCount < maxRetries) {`
+	`try {`
+		`// Your operation here`
+		`break; // Exit loop on success`
+	`} catch (Exception e) {`
+		`// Handle exception (log, wait)`
+		`retryCount++;`
+	`}`
+	`}`
+	
+	`if (retryCount == maxRetries) {`
+	`// Handle all retries failed scenario`
+	`}   ` 
+    
+
+
+10. what is the issue with simple retry and what are better way ?
+
+There are a couple of issues with a simple retry mechanism that just repeats an operation a fixed number of times:
+
+**Increased Load**: If multiple clients retry simultaneously after a failure, it can overload the system even further. This can worsen the original problem and make recovery more difficult.
+**Inefficiency**: Retries might happen too frequently, wasting resources if the underlying issue isn't resolved quickly.
+
+                  Simple Retry	             Exponential Backoff with Jitter
+Load on System	  Can overload	               Lower load due to distributed retries
+Efficiency	  Inefficient retries possible	More efficient retries
+Configuration	   Limited	                Flexible configuration (attempts, delay)
+Exception Handling  All exceptions retried	Specific exceptions retried
+
+
+**Here are better ways to implement retries with backoff:**
+
+**Exponential Backoff:** This strategy increases the wait time between retries exponentially. This gives the service more time to recover with each attempt and avoids overwhelming it with retries.
+
+**Random Jitter: ** In addition to exponential backoff, introducing a random amount of wait time (jitter) can further prevent retry collisions. This ensures clients don't all retry at the exact same moment after the backoff period.
+
+**Configurable Retry Attempts:**  The ability to define the maximum number of retries allows you to control how persistent the retry behavior is.
+
+Specific Exception Handling:  Not all exceptions warrant retries.  Ideally, you should only retry for transient exceptions that might resolve themselves on a subsequent attempt.
+
+
+
 
 **Security : **
 
