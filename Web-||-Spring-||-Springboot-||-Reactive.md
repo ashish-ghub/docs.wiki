@@ -188,6 +188,16 @@ https://www.mygreatlearning.com/blog/spring-boot-interview-questions/
 **Too long list of @RequestParams bind to object**
     http://dolszewski.com/spring/how-to-bind-requestparam-to-object/#google_vignette
 
+**JPA locks**
+ https://www.baeldung.com/java-jpa-transaction-locks
+
+## Spring Transaction and events
+
+ https://ishansoninitj.medium.com/using-spring-application-events-within-transactional-contexts-11b41e764aab
+
+ https://spring.io/blog/2023/10/24/a-use-case-for-transactions-adapting-to-transactional-outbox-pattern
+
+ https://medium.com/thefreshwrites/best-practices-for-using-transactional-in-spring-boot-7baafba397ad
 
 ----------------------------------------------------------------------------------------------------------------
 ## Reactive Programming 
