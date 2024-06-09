@@ -181,6 +181,10 @@ https://spring.io/blog/2015/12/10/spring-boot-memory-performance
 
 ## Spring boot interview question:
 https://www.mygreatlearning.com/blog/spring-boot-interview-questions/
+--------------------------------------
+## Spring Application even and Externalising event to db or message broker using spring modulith 
+- https://www.youtube.com/watch?v=5YdjBWSGtbE&list=RDCMUC7yfnfvEUlXUIfm8rGLwZdA&index=4
+- https://docs.spring.io/spring-modulith/reference/1.1/events.html
 
 --------------------------------------
 ## Spring boot rest, JPA
