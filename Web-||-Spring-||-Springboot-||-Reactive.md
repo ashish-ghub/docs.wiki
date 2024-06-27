@@ -179,6 +179,12 @@ https://spring.io/blog/2015/12/10/spring-boot-memory-performance
 
 ------------------------
 
+**Spring-boot-batch processing**
+
+https://medium.com/@YounessBout/part-03-increase-spring-batch-performance-through-parallel-steps-ee3a08900431
+
+---------------------------
+
 ## Spring boot interview question:
 
 - https://www.mygreatlearning.com/blog/spring-boot-interview-questions/
