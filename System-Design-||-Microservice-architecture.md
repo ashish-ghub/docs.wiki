@@ -234,17 +234,17 @@ engineering blogs that will help to improve at system design
 
 1. Engineering @ Meta: https://lnkd.in/gc9xnZQ8
 2. OpenAI Software Engineering: https://lnkd.in/g3wFsZk7
-3. Nextflix Tech: https://lnkd.in/gq-SWapT
-4. Stripe Engineering: https://lnkd.in/g4JqgY39
-5. Uber Engineering: https://lnkd.in/gvga-NEg
-6. Airbnb Tech: https://lnkd.in/gy3RF5ih
-7. Figma Engineering: https://lnkd.in/gFbvV8Mk
+3. Nextflix Tech: https://netflixtechblog.com/
+4. Stripe Engineering: https://stripe.com/blog/engineering
+5. Uber Engineering: https://www.uber.com/en-IN/blog/
+6. Airbnb Tech: https://medium.com/airbnb-engineering
+7. Figma Engineering: https://www.figma.com/blog/engineering/
 8. Dropbox Tech: https://dropbox.tech/
-9. LinkedIn Engineering: https://lnkd.in/g5eMavet
-10. Instagram Engineering: https://lnkd.in/grE9bRCy
-11. Spotify Engineering: https://lnkd.in/gje__jGu
+9. LinkedIn Engineering: https://engineering.linkedin.com/
+10. Instagram Engineering: https://engineering.fb.com/tag/instagram/
+11. Spotify Engineering: https://engineering.atspotify.com/
 12. MongoDB Engineering: https://lnkd.in/grsAiuvS
-13. Twitter Engineering: https://lnkd.in/gVVcSYNf
+13. Twitter Engineering: https://blog.x.com/engineering/en_us
 14. Engineering @ Ramp: https://lnkd.in/gw_kd2Vj
 15. Instacart Tech: https://lnkd.in/gdGN9SrY
 16. Stack Overflow Engineering: https://lnkd.in/gENW-7Wh
