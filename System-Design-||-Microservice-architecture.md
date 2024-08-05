@@ -247,11 +247,11 @@ engineering blogs that will help to improve at system design
 13. Twitter Engineering: https://blog.x.com/engineering/en_us
 14. Engineering @ Ramp: https://lnkd.in/gw_kd2Vj
 15. Instacart Tech: https://lnkd.in/gdGN9SrY
-16. Stack Overflow Engineering: https://lnkd.in/gENW-7Wh
-17. Paypal Tech: https://lnkd.in/gxj9Mx64
-18. Rippling Engineering: https://lnkd.in/ge6K-UkG
-19. Notion Tech: https://lnkd.in/gCUUi2UC
-20. Pinterest Engineering: https://lnkd.in/gnfrme2Z
+
+16. Paypal Tech: https://lnkd.in/gxj9Mx64
+
+17. Notion Tech: https://www.notion.so/blog/topic/tech
+18. Pinterest Engineering: https://medium.com/pinterest-engineering
 
 
  
