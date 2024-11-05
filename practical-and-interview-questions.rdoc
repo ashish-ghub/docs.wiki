@@ -1,3 +1,92 @@
+1. Which data structure is suitable for implementing a LIFO (Last-In, First-Out) behavior?
+a) Queue
+b) ((*Stack*))
+c) LinkedList
+d) HashMap
+
+2. Which data structure provides constant-time complexity for search, insertion, and deletion of elements?
+a) LinkedList
+b) TreeSet
+c) ((*HashMap*))
+d) ArrayList
+
+3. Which data structure is used to efficiently store key-value pairs?
+a) LinkedList
+b) HashSet
+c) TreeMap
+d) ((*HashMap*))
+
+4. What is the purpose of the synchronized keyword in Java?
+a) It prevents the creation of multiple threads.
+b) ((*It ensures that only one thread can access a shared resource at a time.*))
+c) It increases the performance of multithreaded programs.
+d) It enables parallel execution of threads.
+
+5. Which concurrent collection class in Java provides a thread-safe implementation of a queue?
+a) ArrayList
+b) PriorityQueue
+c) ((*LinkedBlockingQueue*))
+d) HashSet
+
+6. What is a deadlock in Java concurrency?
+a) It occurs when a thread is waiting indefinitely for a lock or resource that is held by another thread.
+b) It happens when multiple threads access a shared resource simultaneously.
+c) It refers to the termination of a thread without completing its task.
+d) It occurs when a thread is terminated forcibly by an external process.
+
+7. Which Java API is commonly used for creating and consuming RESTful web services?
+a) JDBC
+b) RMI
+c) JMS
+d) JAX-RS
+
+8. What is the purpose of serialization in Java distributed systems?
+a) It is used for encrypting network communications.
+b) ((*It allows objects to be converted into a stream of bytes for transmission over a network.*))
+c) It ensures that distributed systems are fault-tolerant.
+d) It enables load balancing in distributed systems.
+
+9. Which Java library is commonly used for remote method invocation?
+a) JAXB
+b) JAX-WS
+c) RMI
+d) JMS
+
+10. What is the purpose of distributed caching in Java distributed systems?
+a) It allows for efficient data replication across multiple servers.
+b) It provides fault tolerance and high availability of data.
+c) ((*It enables load balancing and improves performance.*))
+d) It ensures secure communication between distributed components.
+
+
+
+Answers:
+
+1. b) Stack
+2. c) HashMap
+3. d) HashMap
+4. b) It ensures that only one thread can access a shared resource at a time.
+5. c) LinkedBlockingQueue
+6. a) It occurs when a thread is waiting indefinitely for a lock or resource that is held by another thread.
+7. d) JAX-RS
+8. b) It allows objects to be converted into a stream of bytes for transmission over a network.
+9. c) RMI
+10. c) It enables load balancing and improves performance.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 == Coding Questions and Puzzle:
 
 https://www.interviewbit.com/coding-interview-questions/
