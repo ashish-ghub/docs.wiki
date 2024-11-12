@@ -195,6 +195,42 @@ String concatenation operator (+) internally uses StringBuffer or StringBuilder 
 For String manipulations in a non-multi threaded environment, we should use StringBuilder else use StringBuffer class
 
 
+**7. What is the difference between Future and CompletableFuture ?**
+
+Answer: Future is an interface representing a result of an asynchronous computation, allowing you to check if the task is completed and retrieve the result. However, it has limitations like lack of chaining, manual completion, and blocking to retrieve results (with get()).
+CompletableFuture, introduced in Java 8, extends Future with more functionalities, including non-blocking operations, callback support, and chaining with thenApply(), thenAccept(), etc. It allows for better composition of multiple asynchronous operations.
+
+**8. How do you handle exceptions with CompletableFuture ?**
+
+Answer: You can handle exceptions in CompletableFuture using methods like exceptionally, handle, or whenComplete. Each allows you to handle or log exceptions and even provide a fallback result if an exception occurs.
+
+`CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
+
+    if (Math.random() > 0.5) throw new RuntimeException("Oops!");
+
+    return "Success";
+  }).exceptionally(ex -> "Failed due to: " + ex.getMessage());`
+
+
+**9. How would you combine two CompletableFuture tasks?**
+Answer: You can combine CompletableFuture tasks using methods like thenCombine, thenCompose, or allOf. For instance, thenCombine combines results of two independent tasks, while thenCompose is useful for dependent tasks where one task’s output is used as the input for the next.
+
+
+`CompletableFuture<Integer> future1 = CompletableFuture.supplyAsync(() -> 5);`
+
+`CompletableFuture<Integer> future2 = CompletableFuture.supplyAsync(() -> 10);`
+
+`CompletableFuture<Integer> result = future1.thenCombine(future2, Integer::sum);`
+
+
+**10. What are some limitations of Future that CompletableFuture addresses?**
+
+Answer: Future lacks the ability to:
+Cancel tasks effectively without blocking.
+Chain dependent tasks and execute them asynchronously.
+Handle results and exceptions through callbacks. Completable Future addresses these limitations with its extensive API, supporting chained processing, non-blocking calls, and exception handling.
+
+
 **Coupling  and Cohesion** 
 
 **Coupling** is the degree to which each program module relies on each one of the other modules. So, coupling is all about the relation between modules. Tightly coupled systems have a number of undesirable properties:
