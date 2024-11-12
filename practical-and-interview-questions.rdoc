@@ -97,6 +97,38 @@ Answers:
 
 https://www.interviewbit.com/coding-interview-questions/
 
+For an array {3, 2, 1, 5, 6, 4} and k = 2, the output will be:
+
+csharp
+Copy code
+The 2th largest element is 5
+
+
+public class KthLargestElement {
+
+    public static int findKthLargest(int[] nums, int k) {
+        // Min-heap with size k to store the k largest elements
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>(k);
+
+        // Iterate through the array
+        for (int num : nums) {
+            minHeap.offer(num); // Add current element to the heap
+            if (minHeap.size() > k) { // If heap size exceeds k, remove the smallest element
+                minHeap.poll();
+            }
+        }
+
+        // The root of the heap will be the Kth largest element
+        return minHeap.peek();
+    }
+
+    public static void main(String[] args) {
+        int[] nums = {3, 2, 1, 5, 6, 4};
+        int k = 2;
+        System.out.println("The " + k + "th largest element is " + findKthLargest(nums, k));
+    }
+}
+
 
 
 Problem 1: Reverse a Linked List
