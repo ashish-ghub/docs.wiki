@@ -140,6 +140,37 @@ If priority on simplicity and performance: synchronized blocks may suffice for s
 
 
 
+**2. Inventory Management System with Stock Updates**
+**Scenario: You are designing an inventory management system where multiple threads update product stock levels. Each thread may increment or decrement the stock based on sales or restocks.**
+
+
+i) What synchronization method would you choose to prevent lost updates, and why?
+
+To keep stock counts accurate with multiple threads updating simultaneously:
+
+Atomic Variables: If the stock updates involve simple addition/subtraction, using AtomicInteger or AtomicLong for the stock count can help, as these types support atomic operations without locking, reducing contention.
+
+Locks for Complex Operations: If each update involves more complex logic (e.g., checking availability before decrementing), use a ReentrantLock to ensure that only one thread modifies the stock at a time. This ensures that no other thread can interfere during complex operations.
+
+Optimistic Locking: If the underlying storage is a database, optimistic locking can help. Here, a version number on the stock record ensures that updates succeed only if no other thread has modified the stock.
+
+
+
+To prevent lost updates, synchronization around stock modifications is essential:
+
+synchronized Block: Wrapping stock updates in a synchronized block will lock the stock update code so only one thread can access it at a time. It’s simple to implement and works well if updates are not too frequent.
+
+Read-Write Lock: A ReentrantReadWriteLock is helpful if there are many readers but fewer writers. It allows multiple threads to read stock data concurrently, but only one thread can modify it at a time.
+
+Choosing the Mechanism: If stock updates are infrequent compared to reads, the ReentrantReadWriteLock would be the best choice to reduce contention. Otherwise, a ReentrantLock or synchronized block would work well for simplicity.
+
+ii) Suppose a high volume of stock updates is causing performance bottlenecks. What adjustments could you make to improve performance without sacrificing data integrity?
+
+Batching: If possible, batch updates instead of updating stock every time an item is sold or restocked. This reduces lock contention and I/O operations.
+
+Asynchronous Processing: Use a queue to collect stock updates and have a separate thread or a pool of threads process the updates. This way, threads that interact with customers (e.g., order processing) aren’t slowed by stock updates.
+
+Lock Stripping: If different threads are modifying stock for different products, use separate locks for each product. This is called lock stripping and can reduce contention.
 
 
 
