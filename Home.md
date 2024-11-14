@@ -91,6 +91,54 @@ Exception Handling  All exceptions retried	Specific exceptions retried
 **Configurable Retry Attempts:**  The ability to define the maximum number of retries allows you to control how persistent the retry behavior is.
 
 Specific Exception Handling:  Not all exceptions warrant retries.  Ideally, you should only retry for transient exceptions that might resolve themselves on a subsequent attempt.
+--------------------------------------------------------------------------------
+
+
+# **Scenario based question**
+
+1. Real-Time Data Processing in a Financial System
+Scenario: Your team is building a system to process real-time transactions from multiple sources in a high-frequency trading application. You need to ensure that transactions are processed in the order they arrive, but that high priority transactions are handled immediately.
+
+Questions:
+
+1. How would you design a multithreaded architecture to process these transactions efficiently?
+
+1. Explain how you would handle transaction order while ensuring priority transactions are handled as soon as they arrive.
+
+
+For a high-frequency trading application, we need a balance between maintaining transaction order and processing high-priority transactions instantly. Here’s one way to approach this:
+
+Use a Priority Blocking Queue: Transactions can be stored in a PriorityBlockingQueue. This queue allows transactions to be prioritized, so that high-priority transactions are processed before others.
+
+Transaction Consumers: Multiple threads can act as consumers, taking transactions from the queue and processing them. Each consumer thread polls the queue and processes the highest-priority transaction available.
+
+Handling Transaction Order: To maintain order for transactions of the same priority, we can use a timestamp. For example, each transaction is given a timestamp when it enters the system. Within each priority level, transactions are processed by timestamp.
+
+
+1. How would you handle race conditions if multiple threads are updating shared resources (e.g., a shared ledger)?
+
+Updating a shared resource like a ledger can be tricky. Here are some strategies:
+
+Synchronization: Use synchronized blocks around critical sections that access the shared ledger. This ensures only one thread can update it at a time, preventing data inconsistencies.
+
+Reentrant Locks: Consider using a ReentrantLock, especially if you need more advanced lock capabilities like tryLock() or if you need to unlock the resource in different parts of the code.
+
+Atomic Operations: For basic increments or decrements, use AtomicInteger or AtomicLong if only numeric operations are required. They are lightweight and can prevent synchronization overhead.
+
+
+
+1. If you could only use one synchronization mechanism (e.g., locks, synchronized, or ConcurrentLinkedQueue), which would you choose and why?
+
+
+If we could use only one synchronization mechanism:
+
+If priority on correctness: ReentrantLock could be ideal because it gives more control, especially if we need to handle complex interactions between threads.
+
+If priority on simplicity and performance: synchronized blocks may suffice for simple critical sections since they offer easier-to-read code and are optimized in the JVM for single-lock cases.
+
+
+
+
 
 
 
