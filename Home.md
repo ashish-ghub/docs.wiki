@@ -49,54 +49,54 @@ https://www.interviewbit.com/linux-interview-questions/
 
 9) When should I use a CompletionService over an ExecutorService?
 
-You should use a CompletionService over an ExecutorService when you need to efficiently process results as they become available, regardless of the order in which tasks were submitted. Here are specific scenarios and use cases where CompletionService is preferable:
+You should use a **`CompletionService`** over an **`ExecutorService`** when you need to efficiently process **results as they become available**, regardless of the order in which tasks were submitted. Here are specific scenarios and use cases where **`CompletionService`** is preferable:
 
-**Key Scenarios for Using CompletionService**
+---
 
-**Results in Completion Order:**
+### **Key Scenarios for Using `CompletionService`**
 
-If you want to handle the results as soon as tasks complete, rather than waiting for all tasks to finish, CompletionService is ideal.
-For example:
-Processing web scraping tasks where you consume each result as soon as a page is scraped.
-Handling database queries that return at different times.
+1. **Results in Completion Order**:
+   - If you want to handle the results **as soon as tasks complete**, rather than waiting for all tasks to finish, `CompletionService` is ideal. 
+   - For example:
+     - Processing web scraping tasks where you consume each result as soon as a page is scraped.
+     - Handling database queries that return at different times.
 
-**Dynamic Result Processing:**
+2. **Dynamic Result Processing**:
+   - If the time required to process results varies between tasks, you can consume results dynamically with `CompletionService`, keeping your program responsive.
+   - Example: Aggregating responses from multiple APIs that have variable response times.
 
-If the time required to process results varies between tasks, you can consume results dynamically with CompletionService, keeping your program responsive.
-Example: Aggregating responses from multiple APIs that have variable response times.
+3. **Optimizing Throughput**:
+   - With `CompletionService`, you can start consuming and processing results immediately without waiting for all tasks to complete.
+   - This helps in reducing the memory footprint by processing and discarding results incrementally.
 
-**Optimizing Throughput:**
+4. **Polling for Results**:
+   - Use `CompletionService` if you need to **poll for results** but do not want to block the calling thread unnecessarily.
+   - The `poll()` method allows you to check for completed tasks without blocking.
 
-With CompletionService, you can start consuming and processing results immediately without waiting for all tasks to complete.
-This helps in reducing the memory footprint by processing and discarding results incrementally.
+5. **Simpler Result Management**:
+   - When using `ExecutorService`, you would need to track all submitted `Future` objects and iterate through them to check if they are done. 
+   - `CompletionService` automatically handles this by maintaining an internal queue of completed tasks.
 
-**Polling for Results:**
+---
 
-Use CompletionService if you need to poll for results but do not want to block the calling thread unnecessarily.
-The poll() method allows you to check for completed tasks without blocking.
-Simpler Result Management:
+### **When to Stick with `ExecutorService`**
 
-When using ExecutorService, you would need to track all submitted Future objects and iterate through them to check if they are done.
-CompletionService automatically handles this by maintaining an internal queue of completed tasks.
+1. **Task Submission and Waiting for All Results**:
+   - If your workflow requires **submitting tasks and waiting for all of them to complete** before proceeding, then `ExecutorService` (along with `invokeAll`) might be simpler.
 
-**When to Stick with ExecutorService**
+2. **Sequential Result Processing**:
+   - If results need to be processed in the exact order of task submission, `ExecutorService` is a better fit because `CompletionService` processes tasks based on completion order.
 
-**Task Submission and Waiting for All Results:**
+3. **Custom Complex Logic**:
+   - If you need more control over task execution, result collection, or specific synchronization requirements, `ExecutorService` gives you more flexibility.
 
-If your workflow requires submitting tasks and waiting for all of them to complete before proceeding, then ExecutorService (along with invokeAll) might be simpler.
+---
 
-**Sequential Result Processing:**
+### **Practical Examples**
 
-If results need to be processed in the exact order of task submission, ExecutorService is a better fit because CompletionService processes tasks based on completion order.
-
-**Custom Complex Logic:**
-
-If you need more control over task execution, result collection, or specific synchronization requirements, ExecutorService gives you more flexibility.
-Practical Examples
-Using CompletionService:
+#### **Using `CompletionService`:**
 Process tasks in the order they complete:
-
-
+```java
 import java.util.concurrent.*;
 
 public class CompletionServiceExample {
@@ -122,13 +122,13 @@ public class CompletionServiceExample {
         executor.shutdown();
     }
 }
+```
 
+---
 
-
-Using ExecutorService:
+#### **Using `ExecutorService`:**
 Wait for all tasks to complete and process results in submission order:
-
-
+```java
 import java.util.concurrent.*;
 
 public class ExecutorServiceExample {
@@ -153,8 +153,27 @@ public class ExecutorServiceExample {
         executor.shutdown();
     }
 }
+```
 
+---
 
+### **Key Differences**
+
+| **Feature**                  | **CompletionService**                                        | **ExecutorService**                                           |
+|------------------------------|-------------------------------------------------------------|--------------------------------------------------------------|
+| **Result Order**              | Based on task completion (dynamic).                        | Based on task submission (static).                          |
+| **Result Access**             | Non-blocking `poll()` or blocking `take()` for completed.  | Must iterate over `Future` objects and use `isDone()` or `get()`. |
+| **Ease of Incremental Processing** | Simple, results are queued as tasks finish.              | Requires manual polling or synchronization for incremental results. |
+| **Flexibility**               | Best for dynamic, unordered result processing.             | Best for static or sequential result handling.               |
+
+---
+
+### **Final Recommendation**
+
+- Use **`CompletionService`** when **completion order** is more important than submission order, and you want to process results as they are available.
+- Stick with **`ExecutorService`** when you need **submission order** or want to **block until all tasks finish** for simpler workflows.
+
+------------------------------------
 
 Q. how to implement retry basic retry mechanism  
  	`int maxRetries = 3;`
