@@ -332,3 +332,148 @@ The `Library` class is composed of `Book` and `Staff` objects to manage its inte
 
 ---
 
+
+
+# **Java Collection Scenario-Based Questions and Answers**
+
+
+---
+
+## **Top K Frequent Words Using Java Streams**
+
+Given a list of lists of strings `words` and an integer `k`, return the `k` most frequent words. 
+The answer should be sorted by frequency from highest to lowest. If two words have the same frequency, 
+then the word with the lexicographically smaller order should appear first.
+
+---
+
+## **Example Input**
+
+```text
+Input: words = [["i", "love"], ["leetcode", "i"], ["love", "coding"]], k = 2
+```
+
+## **Expected Output**
+
+```text
+Output: ["i", "love"]
+```
+
+## **Explanation**
+
+- `"i"` and `"love"` are the two most frequent words.
+- `"i"` appears 2 times.
+- `"love"` appears 2 times.
+- `"leetcode"` and `"coding"` appear only once.
+- Since `"i"` and `"love"` have the same frequency, the lexicographical order is used.
+
+---
+
+## **Solution**
+
+```java
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class TopKFrequentWordsStream {
+
+    public static List<String> topKFrequent(List<List<String>> wordsList, int k) {
+        // Flatten the list of lists into a single list
+        List<String> words = wordsList.stream()
+                                      .flatMap(List::stream)
+                                      .collect(Collectors.toList());
+
+        // Step 1: Count the frequency of each word using Streams
+        Map<String, Long> wordCount = words.stream()
+                                           .collect(Collectors.groupingBy(word -> word, Collectors.counting()));
+
+        // Step 2: Sort words by frequency and lexicographical order
+        return wordCount.entrySet()
+                        .stream()
+                        .sorted((entry1, entry2) -> {
+                            int freqCompare = Long.compare(entry2.getValue(), entry1.getValue()); // Sort by frequency
+                            if (freqCompare == 0) {
+                                return entry1.getKey().compareTo(entry2.getKey()); // Lexicographical order
+                            }
+                            return freqCompare;
+                        })
+                        .map(Map.Entry::getKey)
+                        .limit(k) // Take top k elements
+                        .collect(Collectors.toList());
+    }
+
+    public static void main(String[] args) {
+        List<List<String>> words = Arrays.asList(
+            Arrays.asList("i", "love"),
+            Arrays.asList("leetcode", "i"),
+            Arrays.asList("love", "coding")
+        );
+        int k = 2;
+
+        List<String> result = topKFrequent(words, k);
+        System.out.println(result); // Output: [i, love]
+    }
+}
+```
+
+---
+
+## **Explanation**
+
+1. **Flattening the List**:
+   - The list of lists is flattened into a single list using `flatMap`.
+   - Example: `[["i", "love"], ["leetcode", "i"], ["love", "coding"]]` becomes `["i", "love", "leetcode", "i", "love", "coding"]`.
+
+2. **Word Count**:
+   - A frequency map is created using `Collectors.groupingBy` and `Collectors.counting()`.
+
+3. **Sorting**:
+   - Words are sorted first by frequency (in descending order).
+   - If frequencies are the same, words are sorted lexicographically (alphabetical order).
+
+4. **Result Extraction**:
+   - The top `k` words are selected using `limit(k)` and returned.
+
+---
+
+## **Example Walkthrough**
+
+### Input:
+
+```text
+words = [["i", "love"], ["leetcode", "i"], ["love", "coding"]], k = 2
+```
+
+### Steps:
+
+1. **Flattened List**:
+   ```text
+   ["i", "love", "leetcode", "i", "love", "coding"]
+   ```
+
+2. **Word Count**:
+   ```text
+   {"i": 2, "love": 2, "leetcode": 1, "coding": 1}
+   ```
+
+3. **Sorted Words**:
+   ```text
+   ["i", "love", "coding", "leetcode"]
+   ```
+
+4. **Top K**:
+   ```text
+   ["i", "love"]
+   ```
+
+---
+
+## **Complexity**
+
+- **Time Complexity**:
+  - \( O(n \log n) \), where \( n \) is the total number of words after flattening the list.
+
+- **Space Complexity**:
+  - \( O(n) \) for the frequency map and sorted list.
+
+---
