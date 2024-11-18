@@ -38,15 +38,13 @@ https://www.interviewbit.com/linux-interview-questions/
 **Java**
 
 1. What is dynamic polymorphism ?
-2. What is immutable class ? example , use cases
+2. What is immutable class? example, use cases
 3. Write a immutable class for a Employee has String name, int id, Date doj, Float salary, hobbies List<String>
 4. what changes needs be done in this class to use it as key in hashmap
 5. want to sort employee basis on salary
 6. add clone functionality to Employee
-7. What is concurrent hash map ? how it works ?
+7. What is concurrent hash map? how it works ?
 8. What is the difference between thread and process? inter thread communication and inter-process communication
-
-
 
 9. how to implement retry basic retry mechanism  
  	`int maxRetries = 3;`
@@ -92,85 +90,6 @@ Exception Handling  All exceptions retried	Specific exceptions retried
 
 Specific Exception Handling:  Not all exceptions warrant retries.  Ideally, you should only retry for transient exceptions that might resolve themselves on a subsequent attempt.
 --------------------------------------------------------------------------------
-
-
-# **Scenario based question**
-
-1. Real-Time Data Processing in a Financial System
-Scenario: Your team is building a system to process real-time transactions from multiple sources in a high-frequency trading application. You need to ensure that transactions are processed in the order they arrive, but that high priority transactions are handled immediately.
-
-Questions:
-
-1. How would you design a multithreaded architecture to process these transactions efficiently?
-
-1. Explain how you would handle transaction order while ensuring priority transactions are handled as soon as they arrive.
-
-
-For a high-frequency trading application, we need a balance between maintaining transaction order and processing high-priority transactions instantly. Here’s one way to approach this:
-
-Use a Priority Blocking Queue: Transactions can be stored in a PriorityBlockingQueue. This queue allows transactions to be prioritized, so that high-priority transactions are processed before others.
-
-Transaction Consumers: Multiple threads can act as consumers, taking transactions from the queue and processing them. Each consumer thread polls the queue and processes the highest-priority transaction available.
-
-Handling Transaction Order: To maintain order for transactions of the same priority, we can use a timestamp. For example, each transaction is given a timestamp when it enters the system. Within each priority level, transactions are processed by timestamp.
-
-
-1. How would you handle race conditions if multiple threads are updating shared resources (e.g., a shared ledger)?
-
-Updating a shared resource like a ledger can be tricky. Here are some strategies:
-
-Synchronization: Use synchronized blocks around critical sections that access the shared ledger. This ensures only one thread can update it at a time, preventing data inconsistencies.
-
-Reentrant Locks: Consider using a ReentrantLock, especially if you need more advanced lock capabilities like tryLock() or if you need to unlock the resource in different parts of the code.
-
-Atomic Operations: For basic increments or decrements, use AtomicInteger or AtomicLong if only numeric operations are required. They are lightweight and can prevent synchronization overhead.
-
-
-
-1. If you could only use one synchronization mechanism (e.g., locks, synchronized, or ConcurrentLinkedQueue), which would you choose and why?
-
-
-If we could use only one synchronization mechanism:
-
-If priority on correctness: ReentrantLock could be ideal because it gives more control, especially if we need to handle complex interactions between threads.
-
-If priority on simplicity and performance: synchronized blocks may suffice for simple critical sections since they offer easier-to-read code and are optimized in the JVM for single-lock cases.
-
-
-
-
-
-**2. Inventory Management System with Stock Updates**
-**Scenario: You are designing an inventory management system where multiple threads update product stock levels. Each thread may increment or decrement the stock based on sales or restocks.**
-
-
-i) What synchronization method would you choose to prevent lost updates, and why?
-
-To keep stock counts accurate with multiple threads updating simultaneously:
-
-Atomic Variables: If the stock updates involve simple addition/subtraction, using AtomicInteger or AtomicLong for the stock count can help, as these types support atomic operations without locking, reducing contention.
-
-Locks for Complex Operations: If each update involves more complex logic (e.g., checking availability before decrementing), use a ReentrantLock to ensure that only one thread modifies the stock at a time. This ensures that no other thread can interfere during complex operations.
-
-Optimistic Locking: If the underlying storage is a database, optimistic locking can help. Here, a version number on the stock record ensures that updates succeed only if no other thread has modified the stock.
-
-
-
-To prevent lost updates, synchronization around stock modifications is essential:
-
-synchronized Block: Wrapping stock updates in a synchronized block will lock the stock update code so only one thread can access it at a time. It’s simple to implement and works well if updates are not too frequent.
-
-Read-Write Lock: A ReentrantReadWriteLock is helpful if there are many readers but fewer writers. It allows multiple threads to read stock data concurrently, but only one thread can modify it at a time.
-
-Choosing the Mechanism: If stock updates are infrequent compared to reads, the ReentrantReadWriteLock would be the best choice to reduce contention. Otherwise, a ReentrantLock or synchronized block would work well for simplicity.
-
-ii) Suppose a high volume of stock updates is causing performance bottlenecks. What adjustments could you make to improve performance without sacrificing data integrity?
-
-Batching: If possible, batch updates instead of updating stock every time an item is sold or restocked. This reduces lock contention and I/O operations.
-
-Asynchronous Processing: Use a queue to collect stock updates and have a separate thread or a pool of threads process the updates. This way, threads that interact with customers (e.g., order processing) aren’t slowed by stock updates.
-
-Lock Stripping: If different threads are modifying stock for different products, use separate locks for each product. This is called lock stripping and can reduce contention.
 
 
 
