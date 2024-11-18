@@ -347,29 +347,20 @@ then the word with the lexicographically smaller order should appear first.
 
 ---
 
-## **Example Input**
+**Example Input**
 
 ```text
-Input: words = [["i", "love"], ["leetcode", "i"], ["love", "coding"]], k = 2
+Input: words = [["i", "love"], ["java", "i"], ["love", "coding"]], k = 2
 ```
 
-## **Expected Output**
+**Expected Output**
 
 ```text
 Output: ["i", "love"]
 ```
 
-## **Explanation**
 
-- `"i"` and `"love"` are the two most frequent words.
-- `"i"` appears 2 times.
-- `"love"` appears 2 times.
-- `"leetcode"` and `"coding"` appear only once.
-- Since `"i"` and `"love"` have the same frequency, the lexicographical order is used.
-
----
-
-## **Solution**
+ **Solution**
 
 ```java
 import java.util.*;
@@ -417,23 +408,6 @@ public class TopKFrequentWordsStream {
 ```
 
 ---
-
-## **Explanation**
-
-1. **Flattening the List**:
-   - The list of lists is flattened into a single list using `flatMap`.
-   - Example: `[["i", "love"], ["leetcode", "i"], ["love", "coding"]]` becomes `["i", "love", "leetcode", "i", "love", "coding"]`.
-
-2. **Word Count**:
-   - A frequency map is created using `Collectors.groupingBy` and `Collectors.counting()`.
-
-3. **Sorting**:
-   - Words are sorted first by frequency (in descending order).
-   - If frequencies are the same, words are sorted lexicographically (alphabetical order).
-
-4. **Result Extraction**:
-   - The top `k` words are selected using `limit(k)` and returned.
-
 ---
 
 ## **Example Walkthrough**
@@ -444,34 +418,10 @@ public class TopKFrequentWordsStream {
 words = [["i", "love"], ["leetcode", "i"], ["love", "coding"]], k = 2
 ```
 
-### Steps:
-
-1. **Flattened List**:
-   ```text
-   ["i", "love", "leetcode", "i", "love", "coding"]
-   ```
-
-2. **Word Count**:
-   ```text
-   {"i": 2, "love": 2, "leetcode": 1, "coding": 1}
-   ```
-
-3. **Sorted Words**:
-   ```text
-   ["i", "love", "coding", "leetcode"]
-   ```
-
-4. **Top K**:
-   ```text
-   ["i", "love"]
-   ```
-
----
-
 ## **Complexity**
 
 - **Time Complexity**:
-  - \( O(n \log n) \), where \( n \) is the total number of words after flattening the list.
+  - \( O(n log n) \), where \( n \) is the total number of words after flattening the list.
 
 - **Space Complexity**:
   - \( O(n) \) for the frequency map and sorted list.
