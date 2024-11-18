@@ -695,6 +695,115 @@ Efficient Data Serialization: Optimize the serialization and deserialization pro
 
 
 
+--------------
+
+# scenario-based question with a solution focusing on **`Future`** and **`CompletionService`** in Java:
+
+---
+
+## **Scenario: Efficiently Processing Multiple Tasks with Results**
+
+---
+
+### **Problem Statement**
+
+You are tasked with processing a batch of independent tasks in parallel. Each task involves making an external API call that returns some data after a delay. Your goal is to:
+
+1. **Submit** all tasks for execution.
+2. **Retrieve results as they complete** (in the order of task completion, not submission).
+3. Ensure the solution is thread-safe and efficient.
+
+Write a Java program using `ExecutorCompletionService` to solve this problem.
+
+---
+
+### **Solution**
+
+The `ExecutorCompletionService` is ideal for this use case because it allows you to retrieve completed tasks as they finish, instead of waiting for all tasks to complete.
+
+```java
+import java.util.concurrent.*;
+import java.util.*;
+
+public class CompletionServiceExample {
+
+    public static void main(String[] args) throws InterruptedException {
+        int numberOfTasks = 5;
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+        CompletionService<String> completionService = new ExecutorCompletionService<>(executor);
+
+        // Step 1: Submit tasks
+        for (int i = 1; i <= numberOfTasks; i++) {
+            int taskId = i; // Final variable for use in lambda
+            completionService.submit(() -> {
+                Thread.sleep(1000 * taskId); // Simulate API delay
+                return "Task " + taskId + " result";
+            });
+        }
+
+        // Step 2: Retrieve results as tasks complete
+        List<String> results = new ArrayList<>();
+        for (int i = 0; i < numberOfTasks; i++) {
+            Future<String> completedTask = completionService.take(); // Wait for a task to complete
+            try {
+                results.add(completedTask.get());
+            } catch (ExecutionException e) {
+                System.err.println("Task execution failed: " + e.getMessage());
+            }
+        }
+
+        // Shutdown the executor
+        executor.shutdown();
+
+        // Output the results
+        System.out.println("Results in completion order: " + results);
+    }
+}
+```
+
+---
+
+### **Explanation**
+
+1. **ExecutorCompletionService**:
+   - It combines an `Executor` with a `BlockingQueue`.
+   - Tasks are submitted to the executor for execution, and their results are placed in the queue as they complete.
+
+2. **Submitting Tasks**:
+   - Each task is simulated to have a different delay using `Thread.sleep`.
+   - The `submit` method is used to execute tasks asynchronously.
+
+3. **Retrieving Results**:
+   - The `take` method blocks until the next completed task result is available.
+   - The `get` method retrieves the result of the completed task.
+
+4. **Thread Safety**:
+   - The `ExecutorCompletionService` handles task execution and result queuing safely in a multithreaded environment.
+
+---
+
+### **Output Example**
+
+```text
+Results in completion order: [Task 1 result, Task 2 result, Task 3 result, Task 4 result, Task 5 result]
+```
+
+---
+
+### **Complexity**
+
+- **Time Complexity**:
+  - Task submission: \( O(n) \), where \( n \) is the number of tasks.
+  - Result retrieval: \( O(n) \), as we iterate over completed tasks.
+- **Space Complexity**:
+  - \( O(n) \) for the result list and internal queue.
+
+---
+
+
+
+
+
 
 ## **Scenario 7: Complex Data Aggregation with Concurrent Data Structures**
 
@@ -1024,4 +1133,5 @@ Explanation:
 Cache Entry with Expiry: Each cache entry has an associated expiration time. When the get method is called, it checks if the cache entry has expired.
 Scheduled Cleanup: A ScheduledExecutorService is used to periodically clean up expired cache entries.
 TTL (Time-To-Live): Each entry has a TTL, and after the TTL expires, the entry is removed.
+
 
