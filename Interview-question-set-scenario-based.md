@@ -410,15 +410,15 @@ public class TopKFrequentWordsStream {
 ---
 ---
 
-## **Example Walkthrough**
+**Example Walkthrough**
 
-### Input:
+ Input:
 
 ```text
 words = [["i", "love"], ["leetcode", "i"], ["love", "coding"]], k = 2
 ```
 
-## **Complexity**
+ **Complexity**
 
 - **Time Complexity**:
   - \( O(n log n) \), where \( n \) is the total number of words after flattening the list.
