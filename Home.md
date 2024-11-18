@@ -46,7 +46,117 @@ https://www.interviewbit.com/linux-interview-questions/
 7. What is concurrent hash map? how it works ?
 8. What is the difference between thread and process? inter thread communication and inter-process communication
 
-9. how to implement retry basic retry mechanism  
+
+9) When should I use a CompletionService over an ExecutorService?
+
+You should use a CompletionService over an ExecutorService when you need to efficiently process results as they become available, regardless of the order in which tasks were submitted. Here are specific scenarios and use cases where CompletionService is preferable:
+
+**Key Scenarios for Using CompletionService**
+
+**Results in Completion Order:**
+
+If you want to handle the results as soon as tasks complete, rather than waiting for all tasks to finish, CompletionService is ideal.
+For example:
+Processing web scraping tasks where you consume each result as soon as a page is scraped.
+Handling database queries that return at different times.
+
+**Dynamic Result Processing:**
+
+If the time required to process results varies between tasks, you can consume results dynamically with CompletionService, keeping your program responsive.
+Example: Aggregating responses from multiple APIs that have variable response times.
+
+**Optimizing Throughput:**
+
+With CompletionService, you can start consuming and processing results immediately without waiting for all tasks to complete.
+This helps in reducing the memory footprint by processing and discarding results incrementally.
+
+**Polling for Results:**
+
+Use CompletionService if you need to poll for results but do not want to block the calling thread unnecessarily.
+The poll() method allows you to check for completed tasks without blocking.
+Simpler Result Management:
+
+When using ExecutorService, you would need to track all submitted Future objects and iterate through them to check if they are done.
+CompletionService automatically handles this by maintaining an internal queue of completed tasks.
+
+**When to Stick with ExecutorService**
+
+**Task Submission and Waiting for All Results:**
+
+If your workflow requires submitting tasks and waiting for all of them to complete before proceeding, then ExecutorService (along with invokeAll) might be simpler.
+
+**Sequential Result Processing:**
+
+If results need to be processed in the exact order of task submission, ExecutorService is a better fit because CompletionService processes tasks based on completion order.
+
+**Custom Complex Logic:**
+
+If you need more control over task execution, result collection, or specific synchronization requirements, ExecutorService gives you more flexibility.
+Practical Examples
+Using CompletionService:
+Process tasks in the order they complete:
+
+
+import java.util.concurrent.*;
+
+public class CompletionServiceExample {
+    public static void main(String[] args) throws InterruptedException, ExecutionException {
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+        CompletionService<String> completionService = new ExecutorCompletionService<>(executor);
+
+        // Submit tasks
+        for (int i = 1; i <= 5; i++) {
+            final int taskId = i;
+            completionService.submit(() -> {
+                Thread.sleep(taskId * 1000); // Simulate variable task duration
+                return "Result from Task " + taskId;
+            });
+        }
+
+        // Consume results as they complete
+        for (int i = 1; i <= 5; i++) {
+            Future<String> result = completionService.take(); // Blocks until a task completes
+            System.out.println(result.get());
+        }
+
+        executor.shutdown();
+    }
+}
+
+
+
+Using ExecutorService:
+Wait for all tasks to complete and process results in submission order:
+
+
+import java.util.concurrent.*;
+
+public class ExecutorServiceExample {
+    public static void main(String[] args) throws InterruptedException, ExecutionException {
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+        List<Future<String>> futures = new ArrayList<>();
+
+        // Submit tasks
+        for (int i = 1; i <= 5; i++) {
+            final int taskId = i;
+            futures.add(executor.submit(() -> {
+                Thread.sleep(taskId * 1000); // Simulate variable task duration
+                return "Result from Task " + taskId;
+            }));
+        }
+
+        // Consume results in submission order
+        for (Future<String> future : futures) {
+            System.out.println(future.get()); // Blocks until the task is done
+        }
+
+        executor.shutdown();
+    }
+}
+
+
+
+Q. how to implement retry basic retry mechanism  
  	`int maxRetries = 3;`
 	`int retryCount = 0;`
 	
@@ -66,7 +176,7 @@ https://www.interviewbit.com/linux-interview-questions/
     
 
 
-10. what is the issue with simple retry and what are better way ?
+Q. what is the issue with simple retry and what are better way ?
 
 There are a couple of issues with a simple retry mechanism that just repeats an operation a fixed number of times:
 
