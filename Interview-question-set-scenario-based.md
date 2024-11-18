@@ -532,6 +532,103 @@ Results in completion order: [Task 1 result, Task 2 result, Task 3 result, Task 
 ---
 
 
+Yes, another way to efficiently process multiple tasks with results is by using **`CompletableFuture`**. It provides a more modern and flexible approach for asynchronous programming in Java, leveraging functional programming constructs.
+
+### **Solution Using `CompletableFuture`**
+
+Here’s how you can process tasks efficiently with results in completion order using `CompletableFuture` and a `List` of futures.
+
+---
+
+### **Code Implementation**
+
+```java
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.Collectors;
+
+public class CompletableFutureExample {
+
+    public static void main(String[] args) throws InterruptedException {
+        int numberOfTasks = 5;
+        ExecutorService executor = Executors.newFixedThreadPool(3);
+
+        // Step 1: Create a list of CompletableFutures
+        List<CompletableFuture<String>> futures = new ArrayList<>();
+
+        for (int i = 1; i <= numberOfTasks; i++) {
+            int taskId = i; // Final variable for use in lambda
+            futures.add(CompletableFuture.supplyAsync(() -> {
+                try {
+                    Thread.sleep(1000 * taskId); // Simulate API delay
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new RuntimeException(e);
+                }
+                return "Task " + taskId + " result";
+            }, executor));
+        }
+
+        // Step 2: Collect results in completion order
+        List<String> results = futures.stream()
+                                      .map(CompletableFuture::join) // Wait for each future to complete
+                                      .collect(Collectors.toList());
+
+        // Shutdown the executor
+        executor.shutdown();
+
+        // Output the results
+        System.out.println("Results in completion order: " + results);
+    }
+}
+```
+
+---
+
+### **Explanation**
+
+1. **Creating Tasks**:
+   - Use `CompletableFuture.supplyAsync` to execute tasks asynchronously.
+   - Specify a custom `Executor` for controlled thread pool management.
+
+2. **Collecting Results**:
+   - The `stream` of `CompletableFuture` instances allows us to transform and aggregate results.
+   - The `join` method is called on each `CompletableFuture` to wait for the result.
+
+3. **Efficiency**:
+   - No explicit polling or waiting mechanisms are needed.
+   - Results are collected in completion order because of the `stream`.
+
+---
+
+### **Advantages Over `CompletionService`**
+
+- **Declarative Code**: `CompletableFuture` uses functional programming constructs, making the code more concise and expressive.
+- **Flexible Composition**: You can chain tasks, handle exceptions, or trigger callbacks using methods like `thenApply`, `handle`, or `exceptionally`.
+- **Built-in Parallel Streams**: The `join` method leverages the natural ordering of futures in a stream.
+
+---
+
+### **Output Example**
+
+```text
+Results in completion order: [Task 1 result, Task 2 result, Task 3 result, Task 4 result, Task 5 result]
+```
+
+---
+
+### **Comparison of Approaches**
+
+| Feature                   | ExecutorCompletionService          | CompletableFuture        |
+|---------------------------|-------------------------------------|--------------------------|
+| **Ease of Use**           | Imperative and explicit            | Declarative and modern   |
+| **Result Order**          | Completion order                   | Completion order         |
+| **Chaining Tasks**        | Not directly supported             | Supported out-of-the-box |
+| **Error Handling**        | Requires manual try-catch blocks   | Built-in exception handling |
+
+---
+
+Would you like this solution in a GitHub Wiki `.md` file for download?
 
 
 
