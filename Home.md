@@ -53,7 +53,7 @@ You should use a **`CompletionService`** over an **`ExecutorService`** when you 
 
 10) what is the issue in current code how you can improve it 
 
-public static String getDepartmentName(Employee employee) {
+  public static String getDepartmentName(Employee employee) {
         if (employee != null) {
             Department department = employee.getDepartment();
             if (department != null) {
@@ -64,7 +64,14 @@ public static String getDepartmentName(Employee employee) {
             }
         }
         return "Unknown Department";
-    }
+   }
+  
+   public static String getDepartmentName(Employee employee) {
+         return Optional.ofNullable(employee) // Wrap the employee in an Optional
+                 .map(Employee::getDepartment) // Get the department if the employee exists
+                 .map(Department::getName) // Get the name if the department exists
+                 .orElse("Unknown Department"); // Default value if any of the above is null
+     }
 
 
 
