@@ -51,6 +51,23 @@ https://www.interviewbit.com/linux-interview-questions/
 
 You should use a **`CompletionService`** over an **`ExecutorService`** when you need to efficiently process **results as they become available**, regardless of the order in which tasks were submitted. Here are specific scenarios and use cases where **`CompletionService`** is preferable:
 
+10) what is the issue in current code how you can improve it 
+
+public static String getDepartmentName(Employee employee) {
+        if (employee != null) {
+            Department department = employee.getDepartment();
+            if (department != null) {
+                String name = department.getName();
+                if (name != null) {
+                    return name;
+                }
+            }
+        }
+        return "Unknown Department";
+    }
+
+
+
 ---
 
 ### **Key Scenarios for Using `CompletionService`**
