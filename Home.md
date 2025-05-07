@@ -37,13 +37,22 @@ https://www.interviewbit.com/linux-interview-questions/
 
 **Java**
 
-1. What is dynamic polymorphism ?
-2. What is immutable class? example, use cases
-3. Write a immutable class for a Employee has String name, int id, Date doj, Float salary, hobbies List<String>
-4. what changes needs be done in this class to use it as key in hashmap
-5. want to sort employee basis on salary
+> What is dynamic polymorphism?
+
+> What changes needs be done in department class to use it as key in Hashmap<Department, List<Employee>
+   i) Why are both equals() and hashCode() necessary?
+   ii) If equals() is overridden but hashCode() is not
+   iii) Let's say the Department class has a mutable attribute, for example, employeeCount. If the employeeCount changes after a Department object is used as a key in the HashMap, what potential issues could arise, and how would you mitigate them?
+ What is immutable class? example, use cases, write an immutable class for a Employee has String name, int id, Date doj, Float salary, hobbies List<String>
+
+> You need to design an API where you need to send countries in response what data structure you will chose?
+> What if we want India as first country and rest as alphabetical order in UI Please share solution
+
+>. Explain how to create and use parallel streams in Java. What are the potential benefits and drawbacks of using parallel streams? When would you consider using them?
+
+5. Want to sort employee basis on salary
 6. add clone functionality to Employee
-7. What is concurrent hash map? how it works ?
+7. What is concurrent hash map? how it works?
 8. What is the difference between thread and process? inter thread communication and inter-process communication
 
 
