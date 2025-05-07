@@ -55,11 +55,15 @@ https://www.interviewbit.com/linux-interview-questions/
 * What is the difference between thread and process? inter thread communication and inter-process communication
 
 
-9) When should I use a CompletionService over an ExecutorService?
+* When should I use a CompletionService over an ExecutorService?
 
 You should use a **`CompletionService`** over an **`ExecutorService`** when you need to efficiently process **results as they become available**, regardless of the order in which tasks were submitted. Here are specific scenarios and use cases where **`CompletionService`** is preferable:
 
-10) what is the issue in current code how you can improve it 
+
+* What is concurrent modification exception in java? Why does it happen?
+
+
+* What is the issue in current code how you can improve it 
 
 ### Code Snippet 1:
 
@@ -86,7 +90,36 @@ public static String getDepartmentName(Employee employee) {
 ```
 
 
-11) what is concurrent modification exception in java? Why does it happen?
+## Answer 
+* Sorting problem 
+
+```java
+The core of the Comparator interface is the compare (T o1, T o2) method. 
+This method takes two objects of type T as arguments and returns an integer value that indicates their relative order:
+
+Negative integer: If o1 should come before o2.
+Zero: If o1 is considered equal to o2 for the purpose of ordering.
+Positive integer: If o1 should come after o2.
+
+
+  Comparator<String> customOrderComparator = (country1, country2) -> {
+            if (country1.equals("India")) {
+                return -1; // India comes before anything else
+            }
+            if (country2.equals("India")) {
+                return 1;  // Anything else comes after India
+            }
+            // For all other countries, sort alphabetically (case-insensitive)
+            return country1.compareToIgnoreCase(country2);
+        };
+
+        // Sort the list using the custom Comparator
+        countryList.sort(customOrderComparator);
+```
+
+
+* **concurrent modification exception**
+
 
 The ConcurrentModificationException is thrown by an object's iterator if it detects that the underlying collection has been structurally modified while the iteration is in progress, except through the iterator's own remove() or add() methods (in the case of ListIterator).
 
