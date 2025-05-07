@@ -35,7 +35,7 @@ https://www.interviewbit.com/linux-interview-questions/
 
 ---------------------------------------------
 
-**Java**
+### **Java** 10 mins
 
 * What is dynamic polymorphism?
 
@@ -50,17 +50,16 @@ https://www.interviewbit.com/linux-interview-questions/
 
 * Explain how to create and use parallel streams in Java. What are the potential benefits and drawbacks of using parallel streams? When would you consider using them?
 
-* add clone functionality to Employee
-* What is concurrent hash map? how it works?
-* What is the difference between thread and process? inter thread communication and inter-process communication
+* What is concurrent modification exception in java? Why does it happen?
 
+* What is concurrent hash map? how it works?
+
+* What is the difference between thread and process? inter thread communication and inter-process communication
 
 * When should I use a CompletionService over an ExecutorService?
 
 You should use a **`CompletionService`** over an **`ExecutorService`** when you need to efficiently process **results as they become available**, regardless of the order in which tasks were submitted. Here are specific scenarios and use cases where **`CompletionService`** is preferable:
 
-
-* What is concurrent modification exception in java? Why does it happen?
 
 
 * What is the issue in current code how you can improve it 
@@ -88,8 +87,17 @@ public static String getDepartmentName(Employee employee) {
                    .orElse("Unknown Department"); // Default value if any of the above is null
 }
 ```
+## Spring Boot and Micro service (10 mins)
 
 
+## Coding problem (15 mins)
+
+
+## Design problem (15 mins)
+
+
+
+---------------------------------------------------------------------------------
 ## Answer 
 * Sorting problem 
 
