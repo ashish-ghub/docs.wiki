@@ -1,99 +1,238 @@
-1. Which data structure is suitable for implementing a LIFO (Last-In, First-Out) behavior?
-{a) Queue b) ((*Stack*)) c) LinkedList d) HashMap}
-
-
-2. Which data structure provides constant-time complexity for search, insertion, and deletion of elements?
-
-a) LinkedList
-b) TreeSet
-c) ((*HashMap*))
-d) ArrayList
-
-
-3. Which data structure is used to efficiently store key-value pairs?
-
-a) LinkedList
-b) HashSet
-c) TreeMap
-d) ((*HashMap*))
 
 
 
-4. What is the purpose of the synchronized keyword in Java?
-
-a) It prevents the creation of multiple threads.
-b) ((*It ensures that only one thread can access a shared resource at a time.*))
-c) It increases the performance of multithreaded programs.
-d) It enables parallel execution of threads.
+=== == Coding Questions and Puzzle:
 
 
-5. Which concurrent collection class in Java provides a thread-safe implementation of a queue?
+* Java design CustomReadWriteLock 
 
-a) ArrayList
-b) PriorityQueue
-c) ((*LinkedBlockingQueue*))
-d) HashSet
+** Core Components **
 
-6. What is a deadlock in Java concurrency?
-a) It occurs when a thread is waiting indefinitely for a lock or resource that is held by another thread.
-b) It happens when multiple threads access a shared resource simultaneously.
-c) It refers to the termination of a thread without completing its task.
-d) It occurs when a thread is terminated forcibly by an external process.
+State Management: We need to keep track of the current state of the lock:
 
-7. Which Java API is commonly used for creating and consuming RESTful web services?
-a) JDBC
-b) RMI
-c) JMS
-d) JAX-RS
+Number of active readers.
+Whether a writer has acquired the lock.
+Potentially, a queue of waiting readers and writers to ensure fairness (optional, but important for preventing starvation).
+Acquire Read Lock: A method that allows a thread to acquire a read lock.
 
-8. What is the purpose of serialization in Java distributed systems?
-a) It is used for encrypting network communications.
-b) ((*It allows objects to be converted into a stream of bytes for transmission over a network.*))
-c) It ensures that distributed systems are fault-tolerant.
-d) It enables load balancing in distributed systems.
+It should succeed immediately if no writer holds the lock and there are no waiting writers with higher priority.
+Multiple threads can acquire the read lock simultaneously.
+If a writer holds the lock or there are waiting writers, the requesting reader should block until the write lock is released and any higher-priority waiting writers have acquired the lock.
+Release Read Lock: A method that allows a thread to release a read lock it previously acquired.
 
-9. Which Java library is commonly used for remote method invocation?
-a) JAXB
-b) JAX-WS
-c) RMI
-d) JMS
+It should decrement the count of active readers.
+When the last reader releases the lock, it should notify any waiting writers.
+Acquire Write Lock: A method that allows a thread to acquire a write lock.
 
-10. What is the purpose of distributed caching in Java distributed systems?
-a) It allows for efficient data replication across multiple servers.
-b) It provides fault tolerance and high availability of data.
-c) ((*It enables load balancing and improves performance.*))
-d) It ensures secure communication between distributed components.
+It should succeed only if no readers or writers currently hold the lock.
+If any readers or writers hold the lock, the requesting writer should block until all locks are released.
+Only one writer can hold the lock at any given time.
+Release Write Lock: A method that allows a thread to release a write lock it previously acquired.
+
+It should set the state indicating that no writer holds the lock.
+It should then notify waiting readers and/or writers based on a chosen policy (e.g., fairness, prioritizing writers).
 
 
+```Java 
+public class CustomReadWriteLock {
 
-Answers:
+    private int readingReaders = 0;
+    private int writingWriters = 0;
+    private int waitingWriters = 0;
 
-1. b) Stack
-2. c) HashMap
-3. d) HashMap
-4. b) It ensures that only one thread can access a shared resource at a time.
-5. c) LinkedBlockingQueue
-6. a) It occurs when a thread is waiting indefinitely for a lock or resource that is held by another thread.
-7. d) JAX-RS
-8. b) It allows objects to be converted into a stream of bytes for transmission over a network.
-9. c) RMI
-10. c) It enables load balancing and improves performance.
+    public synchronized void readLock() throws InterruptedException {
+        while (writingWriters > 0 || waitingWriters > 0) {
+            wait(); // Wait if there are writers (active or waiting)
+        }
+        readingReaders++;
+    }
+
+    public synchronized void readUnlock() {
+        readingReaders--;
+        if (readingReaders == 0) {
+            notifyAll(); // Wake up waiting writers
+        }
+    }
+
+    public synchronized void writeLock() throws InterruptedException {
+        waitingWriters++;
+        while (readingReaders > 0 || writingWriters > 0) {
+            wait(); // Wait if there are readers or writers
+        }
+        waitingWriters--;
+        writingWriters = 1; // Only one writer at a time
+    }
+
+    public synchronized void writeUnlock() {
+        writingWriters = 0;
+        notifyAll(); // Wake up waiting readers and writers
+    }
+
+    // Example Usage (same as before, adapted for this lock)
+    private static class ReadWriteData {
+        private final CustomReadWriteLock rwLock = new CustomReadWriteLock();
+        private String data = "Initial Data";
+
+        public String readData() throws InterruptedException {
+            rwLock.readLock();
+            try {
+                System.out.println(Thread.currentThread().getName() + " acquiring read lock. Data: " + data);
+                // Simulate reading operation
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw e;
+                }
+                System.out.println(Thread.currentThread().getName() + " finished reading.");
+                return data;
+            } finally {
+                rwLock.readUnlock();
+            }
+        }
+
+        public void writeData(String newData) throws InterruptedException {
+            rwLock.writeLock();
+            try {
+                System.out.println(Thread.currentThread().getName() + " acquiring write lock. Current Data: " + data + ", New Data: " + newData);
+                // Simulate writing operation
+                try {
+                    Thread.sleep(200);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw e;
+                }
+                this.data = newData;
+                System.out.println(Thread.currentThread().getName() + " wrote data: " + data);
+            } finally {
+                rwLock.writeUnlock();
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        ReadWriteData example = new ReadWriteData();
+
+        Runnable reader1 = () -> {
+            try {
+                String readResult = example.readData();
+                System.out.println("Reader 1: " + readResult);
+            } catch (InterruptedException e) {
+                System.out.println("Reader 1 Interrupted");
+            }
+        };
+        Runnable reader2 = () -> {
+            try {
+                String readResult = example.readData();
+                System.out.println("Reader 2: " + readResult);
+            } catch (InterruptedException e) {
+                System.out.println("Reader 2 Interrupted");
+            }
+        };
+        Runnable writer1 = () -> {
+            try {
+                example.writeData("Updated Data 1");
+            } catch (InterruptedException e) {
+                System.out.println("Writer 1 Interrupted");
+            }
+        };
+        Runnable writer2 = () -> {
+            try {
+                example.writeData("Updated Data 2");
+            } catch (InterruptedException e) {
+                System.out.println("Writer 2 Interrupted");
+            }
+        };
+        Runnable reader3 = () -> {
+            try {
+                String readResult = example.readData();
+                System.out.println("Reader 3: " + readResult);
+            } catch (InterruptedException e) {
+                System.out.println("Reader 3 Interrupted");
+            }
+        };
+
+        Thread t1 = new Thread(reader1, "Reader-1");
+        Thread t2 = new Thread(reader2, "Reader-2");
+        Thread t3 = new Thread(writer1, "Writer-1");
+        Thread t4 = new Thread(reader3, "Reader-3");
+        Thread t5 = new Thread(writer2, "Writer-2");
+
+        t1.start();
+        t2.start();
+        t3.start();
+        t4.start();
+        t5.start();
+
+        //Interrupt main thread.
+        Thread.sleep(300);
+        t1.interrupt();
+        t2.interrupt();
+        t3.interrupt();
+        t4.interrupt();
+        t5.interrupt();
+    }
+}
+```
 
 
+* Expiry cache design
 
+```Java 
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 
+public class ExpiringCache<K, V> {
+    private final ConcurrentHashMap<K, CacheEntry<V>> cache = new ConcurrentHashMap<>();
 
+    private static class CacheEntry<T> {
+        T value;
+        long expiryTime;
 
+        CacheEntry(T value, long ttl) {
+            this.value = value;
+            this.expiryTime = System.currentTimeMillis() + ttl;
+        }
 
+        boolean isExpired() {
+            return System.currentTimeMillis() > expiryTime;
+        }
+    }
 
+    public void put(K key, V value, long ttl) {
+        if (ttl <= 0) {
+            cache.remove(key);
+        } else {
+            cache.put(key, new CacheEntry<>(value, ttl));
+        }
+    }
 
+    public V get(K key) {
+        CacheEntry<V> entry = cache.get(key);
+        if (entry == null) {
+            return null;
+        }
+        if (entry.isExpired()) {
+            cache.remove(key);
+            return null;
+        }
+        return entry.value;
+    }
 
+    public static void main(String[] args) throws InterruptedException {
+        ExpiringCache<String, String> cache = new ExpiringCache<>();
 
+        cache.put("user1", "John Doe", TimeUnit.SECONDS.toMillis(5));
+        System.out.println("Get user1: " + cache.get("user1")); // Output: John Doe
 
+        Thread.sleep(3000);
+        System.out.println("Get user1 after 3 seconds: " + cache.get("user1")); // Output: John Doe
 
-
-
-== Coding Questions and Puzzle:
+        Thread.sleep(3000);
+        System.out.println("Get user1 after 6 seconds: " + cache.get("user1")); // Output: null
+    }
+}
+```
 
 https://www.interviewbit.com/coding-interview-questions/
 
@@ -104,6 +243,7 @@ Copy code
 The 2th largest element is 5
 
 
+```Java
 public class KthLargestElement {
 
     public static int findKthLargest(int[] nums, int k) {
@@ -129,7 +269,7 @@ public class KthLargestElement {
     }
 }
 
-
+```
 
 Problem 1: Reverse a Linked List
 Write a function to reverse a singly linked list.
@@ -1159,3 +1299,98 @@ This can be done by this query –
 
 Employee( empid, salary, departId,)
 Department(departId, deparment name )
+
+
+
+1. Which data structure is suitable for implementing a LIFO (Last-In, First-Out) behavior?
+{a) Queue b) ((*Stack*)) c) LinkedList d) HashMap}
+
+
+2. Which data structure provides constant-time complexity for search, insertion, and deletion of elements?
+
+a) LinkedList
+b) TreeSet
+c) ((*HashMap*))
+d) ArrayList
+
+
+3. Which data structure is used to efficiently store key-value pairs?
+
+a) LinkedList
+b) HashSet
+c) TreeMap
+d) ((*HashMap*))
+
+
+
+4. What is the purpose of the synchronized keyword in Java?
+
+a) It prevents the creation of multiple threads.
+b) ((*It ensures that only one thread can access a shared resource at a time.*))
+c) It increases the performance of multithreaded programs.
+d) It enables parallel execution of threads.
+
+
+5. Which concurrent collection class in Java provides a thread-safe implementation of a queue?
+
+a) ArrayList
+b) PriorityQueue
+c) ((*LinkedBlockingQueue*))
+d) HashSet
+
+6. What is a deadlock in Java concurrency?
+a) It occurs when a thread is waiting indefinitely for a lock or resource that is held by another thread.
+b) It happens when multiple threads access a shared resource simultaneously.
+c) It refers to the termination of a thread without completing its task.
+d) It occurs when a thread is terminated forcibly by an external process.
+
+7. Which Java API is commonly used for creating and consuming RESTful web services?
+a) JDBC
+b) RMI
+c) JMS
+d) JAX-RS
+
+8. What is the purpose of serialization in Java distributed systems?
+a) It is used for encrypting network communications.
+b) ((*It allows objects to be converted into a stream of bytes for transmission over a network.*))
+c) It ensures that distributed systems are fault-tolerant.
+d) It enables load balancing in distributed systems.
+
+9. Which Java library is commonly used for remote method invocation?
+a) JAXB
+b) JAX-WS
+c) RMI
+d) JMS
+
+10. What is the purpose of distributed caching in Java distributed systems?
+a) It allows for efficient data replication across multiple servers.
+b) It provides fault tolerance and high availability of data.
+c) ((*It enables load balancing and improves performance.*))
+d) It ensures secure communication between distributed components.
+
+
+
+Answers:
+
+1. b) Stack
+2. c) HashMap
+3. d) HashMap
+4. b) It ensures that only one thread can access a shared resource at a time.
+5. c) LinkedBlockingQueue
+6. a) It occurs when a thread is waiting indefinitely for a lock or resource that is held by another thread.
+7. d) JAX-RS
+8. b) It allows objects to be converted into a stream of bytes for transmission over a network.
+9. c) RMI
+10. c) It enables load balancing and improves performance.
+
+
+
+
+
+
+
+
+
+
+
+
