@@ -37,18 +37,18 @@ https://www.interviewbit.com/linux-interview-questions/
 
 **Java**
 
-> What is dynamic polymorphism?
+* What is dynamic polymorphism?
 
-> What changes needs be done in department class to use it as key in Hashmap<Department, List<Employee>
+* What changes needs be done in department class to use it as key in Hashmap<Department, List<Employee>
    i) Why are both equals() and hashCode() necessary?
    ii) If equals() is overridden but hashCode() is not
    iii) Let's say the Department class has a mutable attribute, for example, employeeCount. If the employeeCount changes after a Department object is used as a key in the HashMap, what potential issues could arise, and how would you mitigate them?
  What is immutable class? example, use cases, write an immutable class for a Employee has String name, int id, Date doj, Float salary, hobbies List<String>
 
-> You need to design an API where you need to send countries in response what data structure you will chose?
-> What if we want India as first country and rest as alphabetical order in UI Please share solution
+* You need to design an API where you need to send countries in response what data structure you will chose?
+* What if we want India as first country and rest as alphabetical order in UI Please share solution
 
->. Explain how to create and use parallel streams in Java. What are the potential benefits and drawbacks of using parallel streams? When would you consider using them?
+* Explain how to create and use parallel streams in Java. What are the potential benefits and drawbacks of using parallel streams? When would you consider using them?
 
 5. Want to sort employee basis on salary
 6. add clone functionality to Employee
