@@ -60,7 +60,8 @@ https://www.interviewbit.com/linux-interview-questions/
 
 You should use a **`CompletionService`** over an **`ExecutorService`** when you need to efficiently process **results as they become available**, regardless of the order in which tasks were submitted. Here are specific scenarios and use cases where **`CompletionService`** is preferable:
 
-*
+* What is the issue in current code how you can improve it 
+( Integer -> Atomic  and  AtomicInteger quantity = itemQuantities.computeIfAbsent(item, k -> new AtomicInteger(0));
 
 ```java
 import java.util.concurrent.Executors;
