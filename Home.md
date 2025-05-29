@@ -60,6 +60,94 @@ https://www.interviewbit.com/linux-interview-questions/
 
 You should use a **`CompletionService`** over an **`ExecutorService`** when you need to efficiently process **results as they become available**, regardless of the order in which tasks were submitted. Here are specific scenarios and use cases where **`CompletionService`** is preferable:
 
+*
+
+```java
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+public class ItemQuantityTracker {
+
+    private final Map<String, Integer> itemQuantities = new ConcurrentHashMap<>();
+
+    /**
+     * Updates the total quantity for a given item.
+     */
+    public void updateItemQuantity(String item, int quantityToAdd) {
+        // Current implementation for updating quantity:
+        Integer currentQuantity = itemQuantities.get(item);
+
+        if (currentQuantity == null) { 
+            itemQuantities.put(item, quantityToAdd);
+        } else {
+            itemQuantities.put(item, currentQuantity + quantityToAdd);
+        }
+    }
+
+    public Map<String, Integer> getItemQuantities() {
+        return itemQuantities;
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        ItemQuantityTracker tracker = new ItemQuantityTracker();
+        ExecutorService executor = Executors.newFixedThreadPool(5);
+
+        // Simulate multiple concurrent orders
+        for (int i = 0; i < 100; i++) { 
+            executor.submit(() -> {
+                tracker.updateItemQuantity("Laptop", 1);
+                tracker.updateItemQuantity("Mouse", 2);
+                if (Math.random() < 0.2) { // Simulate less frequent items
+                    tracker.updateItemQuantity("Keyboard", 1);
+                }
+            });
+        }
+
+        executor.shutdown();
+        executor.awaitTermination(5, TimeUnit.SECONDS); 
+    }
+}
+```
+
+
+* What is the issue in current code how you can improve it (AtomicInteger -> totalAggregatedPrice) 
+
+```java
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class StockAggregator {
+
+    // This is the shared total price from all sources
+    private int totalAggregatedPrice = 0; 
+
+    public void aggregatePrice(int price) {
+        totalAggregatedPrice += price; 
+        System.out.println("Aggregated price: " + totalAggregatedPrice + " by " + Thread.currentThread().getName());
+    }
+
+    public int getTotalAggregatedPrice() {
+        return totalAggregatedPrice;
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        StockAggregator aggregator = new StockAggregator();
+        ExecutorService executor = Executors.newFixedThreadPool(5); 
+
+        for (int i = 0; i < 100; i++) {
+            final int priceToAdd = i + 1; // Prices from 1 to 100
+            executor.submit(() -> aggregator.aggregatePrice(priceToAdd)); 
+        }
+
+        executor.shutdown();
+        executor.awaitTermination(1, TimeUnit.MINUTES); 
+
+        System.out.println("\nFinal Total Aggregated Price: " + aggregator.getTotalAggregatedPrice()); 
+    }
+}
+```
 
 
 * What is the issue in current code how you can improve it 
@@ -87,6 +175,7 @@ public static String getDepartmentName(Employee employee) {
                    .orElse("Unknown Department"); // Default value if any of the above is null
 }
 ```
+
 ## Spring Boot and Micro service (10 mins)
 
 
@@ -847,3 +936,60 @@ Action and Event are two main components of SQL triggers when certain actions ar
 
 ----------------------------
 
+```Java
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger; // Import AtomicInteger
+
+public class ItemQuantityTrackerAtomicValues {
+
+    // Map stores AtomicInteger as values for atomic updates
+    private final Map<String, AtomicInteger> itemQuantities = new ConcurrentHashMap<>();
+
+    public void updateItemQuantity(String item, int quantityToAdd) {
+
+        // Atomically gets the AtomicInteger for the key, or creates a new one with 0 if absent.
+        // This part uses ConcurrentHashMap's atomic computeIfAbsent.
+
+        AtomicInteger quantity = itemQuantities.computeIfAbsent(item, k -> new AtomicInteger(0));
+
+        // This operation is thread-safe on the AtomicInteger itself.
+        quantity.addAndGet(quantityToAdd);
+    }
+
+    public Map<String, Integer> getItemQuantities() {
+        // When retrieving for display, convert AtomicInteger to int for cleaner output.
+        // This iteration itself might not be strictly consistent across all values if map is
+        // simultaneously modified, but individual values will be correctly captured.
+        Map<String, Integer> finalQuantities = new ConcurrentHashMap<>(); // Or HashMap if consistency isn't needed
+        itemQuantities.forEach((item, atomicQuantity) -> finalQuantities.put(item, atomicQuantity.get()));
+        return finalQuantities;
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        ItemQuantityTrackerAtomicValues tracker = new ItemQuantityTrackerAtomicValues();
+        ExecutorService executor = Executors.newFixedThreadPool(5);
+
+        for (int i = 0; i < 1000; i++) { // Increased iterations for clearer results
+            executor.submit(() -> {
+                tracker.updateItemQuantity("Laptop", 1);
+                tracker.updateItemQuantity("Mouse", 2);
+                if (Math.random() < 0.2) {
+                    tracker.updateItemQuantity("Keyboard", 1);
+                }
+            });
+        }
+
+        executor.shutdown();
+        executor.awaitTermination(5, TimeUnit.SECONDS);
+
+        // Expected counts:
+        // Laptop: 1000
+        // Mouse: 2000
+        // Keyboard: approx 200
+    }
+}
+```
