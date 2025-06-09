@@ -2,11 +2,14 @@
 
 1) _Reset to good commit id_
 
-$ **git reset --hard <commit id>**
+$ **git reset --hard _commitId_**
 
 ```HEAD is now at cd7f84b OCO-4891: Added JUnits```
 
-2) **git log --oneline to check where head is pointing **
+2) To check where head is pointing
+
+**$git log --oneline**
+
 ```
 cd7f84b (HEAD -> feature/OCO-4891) OCO-4891: Added JUnits
 44a5d66 OCO-4891: Added JUnits
